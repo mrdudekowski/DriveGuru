@@ -1,0 +1,7 @@
+.route-line { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); padding: 0; margin: 0; list-style: none; }
+.route-line li { border-top: 2px solid var(--color-divider); padding: var(--space-6) var(--space-6) 0 0; }
+.route-line li[aria-current='step'] { border-color: var(--color-graphite); }
+.route-line__number { display: block; margin-bottom: var(--space-6); font-size: .875rem; font-weight: 700; }
+.route-line h3 { font-size: 1.375rem; }
+.route-line p { margin-top: var(--space-4); }
+@media (max-width: 48rem) { .route-line { grid-template-columns: 1fr; } .route-line li { padding-bottom: var(--space-8); } }

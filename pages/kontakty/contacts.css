@@ -1,0 +1,44 @@
+.contacts-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.contacts-intro { padding-block: clamp(4rem, 9vw, 8rem) 3rem; }
+.contacts-intro h1 { margin-top: 1.5rem; }
+.contacts-intro h1 span { color: var(--color-dark-secondary); }
+.contacts-intro__bottom { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-top: 3rem; }
+.contacts-intro__bottom p { max-width: 31rem; font-size: 1.2rem; }
+.contacts-phone { font-size: clamp(1.2rem, 2.8vw, 2.4rem); letter-spacing: -.04em; font-weight: 700; white-space: nowrap; }
+.contacts-channels { display: flex; gap: 1rem 2rem; flex-wrap: wrap; margin-top: 2rem; }
+.contacts-office { border-top: 1px solid var(--color-divider); }
+.contacts-office__heading { display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
+.contacts-office__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.contacts-office figure { margin: 0; }
+.contacts-office img { width: 100%; height: auto; }
+.contacts-office figcaption { margin-top: 1rem; max-width: 29rem; font-size: .875rem; color: var(--color-dark-secondary); }
+.contacts-office address, .contacts-autodrome address { font-style: normal; }
+.contacts-office address > *, .contacts-autodrome address > * { display: block; }
+.contacts-office address strong { margin-block: .5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; letter-spacing: -.04em; }
+.contacts-hours, .contacts-directions { margin-top: 2.5rem; }
+.contacts-hours h3, .contacts-directions h3 { font-size: 1.1rem; letter-spacing: -.02em; }
+.contacts-hours ul { padding: 0; margin: 1rem 0 0; list-style: none; }
+.contacts-hours li + li { margin-top: .4rem; }
+.contacts-directions > p { margin-top: 1rem; max-width: 29rem; }
+.contacts-maps { display: flex; align-items: start; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.contacts-maps .button-primary { gap: .75rem; }
+.contacts-directions .contacts-map-note { font-size: .8rem; color: var(--color-dark-secondary); }
+.contacts-autodrome { background: var(--color-graphite); color: var(--color-white); }
+.contacts-autodrome__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.contacts-autodrome h2 { margin-top: 1.5rem; max-width: 12ch; }
+.contacts-autodrome address { margin-top: 2.5rem; }
+.contacts-autodrome address strong { font-size: 1.5rem; font-weight: 500; }
+.contacts-autodrome address span { margin-top: .5rem; color: var(--color-light-muted); }
+.contacts-autodrome__layout > div:last-child { max-width: 30rem; }
+.contacts-autodrome__layout > div:last-child p { color: var(--color-light-secondary); font-size: 1.2rem; }
+.contacts-autodrome a { display: inline-block; margin-top: 2rem; }
+.contacts-finish { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.contacts-finish h2 { margin-top: 1.5rem; }
+.contacts-finish > div:last-child p { max-width: 31rem; font-size: 1.1rem; }
+.contacts-finish a { display: table; margin-top: 1.5rem; }
+@media (max-width: 48rem) {
+  .contacts-intro__bottom, .contacts-office__heading { display: block; }
+  .contacts-phone { display: inline-block; margin-top: 2rem; }
+  .contacts-office__heading h2 { margin-top: 1.5rem; }
+  .contacts-office__layout, .contacts-autodrome__layout, .contacts-finish { grid-template-columns: 1fr; }
+}

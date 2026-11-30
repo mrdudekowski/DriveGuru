@@ -1,0 +1,116 @@
+/* Homepage “Why us” — an image-led editorial bento. Source copy remains in source-sections/pochemu.html. */
+.home-page #pochemu .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(18rem, .8fr);
+  align-items: center;
+  column-gap: var(--space-8);
+  row-gap: var(--space-6);
+}
+.home-page #pochemu .sec-head { max-width: none; margin: 0; }
+.home-page #pochemu .sec-head > .eyebrow { margin-bottom: var(--space-2); color: var(--color-light-muted); }
+.home-page #pochemu .sec-head h2 { max-width: 18ch; margin: 0; font-family: var(--font-display); font-synthesis: none; font-weight: var(--font-weight-display-section); letter-spacing: var(--font-tracking-display-section); font-size: clamp(2.25rem, 4.2vw, 4rem); line-height: 1.04; text-wrap: balance; }
+.home-page #pochemu .sec-head > p { margin: var(--space-3) 0 0; color: var(--color-light-secondary); font-size: var(--text-body-size); }
+.home-page #pochemu .home-trust-row { align-self: center; margin: 0; padding: 0; border: 0; }
+.home-page #pochemu .home-trust-row .trust-strip { justify-content: flex-end; gap: var(--space-4) var(--space-6); }
+.home-page #pochemu .home-trust-row .chip { gap: var(--space-2); color: var(--color-paper); font-size: var(--text-small-size); font-weight: 600; text-decoration: none; }
+.home-page #pochemu .home-trust-row .chip .d { width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-yellow); }
+.home-page #pochemu .home-trust-row .chip svg { width: 1rem; height: 1rem; color: var(--color-yellow); }
+.home-page #pochemu .feats.why-bento {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--bento-row-height);
+  gap: var(--bento-gap);
+  margin-top: var(--space-4);
+}
+.home-page #pochemu .why-card {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--card-padding-editorial);
+  border: var(--border-width) solid var(--color-card-border-on-dark);
+  border-radius: var(--radius-card);
+  background: var(--color-graphite);
+  isolation: isolate;
+}
+.home-page #pochemu .why-card--instructors { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.home-page #pochemu .why-card--district { grid-column: 5 / span 2; grid-row: 1; }
+.home-page #pochemu .why-card--practice { grid-column: 5 / span 2; grid-row: 2; }
+.home-page #pochemu .why-card--first-aid { grid-column: 1 / span 2; grid-row: 3; }
+.home-page #pochemu .why-card--rental { grid-column: 3 / span 2; grid-row: 3; }
+.home-page #pochemu .why-card--schedule { grid-column: 5 / span 2; grid-row: 3; }
+.home-page #pochemu .why-card::after { position: absolute; z-index: -1; inset: 0; content: ''; background: var(--image-card-overlay); }
+.home-page #pochemu .why-card__media { position: absolute; z-index: -2; inset: 0; margin: 0; overflow: hidden; }
+.home-page #pochemu .why-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.home-page #pochemu .why-card--instructors .why-card__media img { object-position: center 50%; }
+.home-page #pochemu .why-card--first-aid .why-card__media img { object-position: center 54%; }
+.home-page #pochemu .why-card--schedule::after { background: linear-gradient(105deg, #010101 0%, rgb(1 1 1 / 88%) 48%, rgb(1 1 1 / 28%) 100%); }
+.home-page #pochemu .why-card__media--clock { inset: auto var(--space-4) var(--space-4) auto; width: min(64%, 13rem); aspect-ratio: 1; }
+.home-page #pochemu .why-card__media--clock svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--color-yellow); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
+.home-page #pochemu .why-card > :not(.why-card__media) { position: relative; z-index: 1; }
+
+.home-page #pochemu .why-card .ic { display: none; }
+.home-page #pochemu .why-card h3 { max-width: 19ch; margin: 0; color: var(--color-paper); font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.home-page #pochemu .why-card p { max-width: 50ch; margin: 0; color: var(--color-light-secondary); font-size: clamp(.875rem, 1vw, 1rem); line-height: 1.55; }
+.home-page #pochemu .why-card a { color: var(--color-yellow); font-weight: 700; }
+.home-page #pochemu .why-card--instructors h3 { max-width: 13ch; font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.02; }
+.home-page #pochemu .why-card--instructors p { max-width: 37ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-page #pochemu .why-card { display: flex; flex-direction: column; justify-content: flex-end; }
+  .home-page #pochemu .why-card:not([data-why-expanded='true']) p { position: absolute; inset-inline: var(--card-padding-editorial); inset-block-end: var(--card-padding-editorial); opacity: 0; pointer-events: none; transition: opacity var(--card-copy-hide-duration) var(--card-copy-hide-easing); }
+  .home-page #pochemu .why-card[data-why-expanded='true'] { justify-content: flex-end; }
+  .home-page #pochemu .why-card[data-why-expanded='true'] p { position: relative; inset: auto; opacity: 1; pointer-events: auto; transition: opacity var(--card-copy-reveal-duration) var(--card-copy-reveal-easing); }
+}
+.home-page #pochemu .why-card a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-on-dark); outline-offset: var(--focus-ring-offset); }
+
+@media (max-width: 63.999rem) {
+  .home-page #pochemu .wrap { grid-template-columns: minmax(0, 1fr) minmax(15rem, .75fr); }
+  .home-page #pochemu .feats.why-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(13rem, auto); }
+  .home-page #pochemu .why-card--instructors { grid-column: 1 / -1; grid-row: auto; min-height: clamp(21rem, 48vw, 29rem); }
+  .home-page #pochemu .why-card--district,
+  .home-page #pochemu .why-card--practice,
+  .home-page #pochemu .why-card--first-aid,
+  .home-page #pochemu .why-card--rental { grid-column: span 1; grid-row: auto; min-height: 17rem; }
+  .home-page #pochemu .why-card--schedule { grid-column: 1 / -1; grid-row: auto; min-height: 14rem; }
+}
+@media (max-width: 47.999rem) {
+  .home-page #pochemu .wrap { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+  .home-page #pochemu .sec-head h2 { max-width: 13ch; font-size: clamp(2.25rem, 10vw, 3.25rem); }
+  .home-page #pochemu .sec-head > p { max-width: 38ch; }
+  .home-page #pochemu .home-trust-row { grid-column: 1; padding-block: var(--space-3); border-block: 1px solid var(--color-divider-on-dark); }
+  .home-page #pochemu .home-trust-row .trust-strip { justify-content: flex-start; gap: var(--space-2) var(--space-4); }
+  .home-page #pochemu .home-trust-row .chip { min-height: var(--control-height-compact); font-size: var(--text-meta-size); }
+  .home-page #pochemu .feats.why-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--bento-gap); margin-top: var(--space-2); }
+  .home-page #pochemu .why-card,
+  .home-page #pochemu .why-card--instructors,
+  .home-page #pochemu .why-card--district,
+  .home-page #pochemu .why-card--practice,
+  .home-page #pochemu .why-card--first-aid,
+  .home-page #pochemu .why-card--rental,
+  .home-page #pochemu .why-card--schedule { grid-column: 1; grid-row: auto; min-height: 15rem; padding: var(--space-6); }
+  .home-page #pochemu .why-card--instructors { min-height: 25rem; }
+  .home-page #pochemu .why-card--instructors h3 { max-width: 12ch; font-size: clamp(2.25rem, 11vw, 3.25rem); }
+  .home-page #pochemu .why-card h3 { max-width: 17ch; font-size: 1.375rem; }
+  .home-page #pochemu .why-card p { max-width: 40ch; font-size: .9375rem; }
+  .home-page #pochemu .why-card--schedule { min-height: 14rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-page #pochemu .why-card { transition: transform var(--control-transition-duration) var(--transition-easing); }
+  .home-page #pochemu .why-card:hover { transform: translateY(-2px); }
+  .home-page #pochemu .why-card__media img { transition: transform var(--media-transition-duration) var(--transition-easing); }
+  .home-page #pochemu .why-card:hover .why-card__media img { transform: scale(1.025); }
+  .home-page #pochemu .why-card--instructors:hover .why-card__media img { transform: none; }
+}
+
+
+
+
+
+
+

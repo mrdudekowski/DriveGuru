@@ -1,0 +1,309 @@
+/* Route-only editorial system for /obuchenie/. Source markup and copy remain authoritative. */
+.training-page #etapy,
+.training-page #online {
+  scroll-margin-top: 6rem;
+}
+
+.training-page #etapy {
+  --color-dark-secondary: var(--color-light-secondary);
+  --color-divider: rgb(247 246 241 / 24%);
+  --smoke: var(--color-light-secondary);
+  --paper: var(--color-paper);
+  --void: var(--color-graphite);
+  background: var(--color-graphite);
+  color: var(--color-paper);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.training-page #etapy .wrap,
+.training-page #online .wrap {
+  width: min(100%, var(--content-width));
+}
+
+.training-page #etapy .sec-head {
+  max-width: 52rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.training-page #etapy .sec-head > .eyebrow {
+  margin-bottom: var(--space-4);
+  color: var(--color-light-secondary);
+}
+
+.training-page #etapy .sec-head h1 {
+  max-width: 13ch;
+  color: var(--color-paper);
+  font-size: clamp(2.75rem, 6.8vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.training-page #etapy .training-steps {
+  --training-step-gap: clamp(1.25rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(12.5rem, 1fr));
+  gap: var(--training-step-gap);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-page #etapy .training-steps::before {
+  content: none;
+}
+
+.training-page #etapy .training-steps .feat {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.training-page #etapy .training-steps .feat::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: calc(100% + var(--training-step-gap));
+  border-top: 1px solid var(--color-divider);
+}
+
+.training-page #etapy .training-steps .feat:last-child::after {
+  display: none;
+}
+
+.training-page #etapy .training-steps .feat .eyebrow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 clamp(1.25rem, 2vw, 2rem);
+  border: 1px solid var(--color-yellow);
+  border-radius: 50%;
+  background: var(--color-graphite);
+  color: var(--color-paper);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.training-page #etapy .training-steps .feat h2 {
+  max-width: 16ch;
+  margin: 0 0 var(--space-3);
+  color: var(--color-paper);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.training-page #etapy .training-steps .feat p {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--color-light-secondary);
+  font-size: clamp(.95rem, 1.2vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+.training-page #online {
+  --color-dark-secondary: #6b6d67;
+  --color-divider: #d8d9d2;
+  --smoke: #6b6d67;
+  --paper: var(--color-paper);
+  --void: var(--color-graphite);
+  background: var(--color-paper);
+  color: var(--color-graphite);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.training-page #online .online-card {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, .9fr) minmax(17.5rem, 1.1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.training-page #online .online-card > .eyebrow,
+.training-page #online .online-card > h2,
+.training-page #online .online-card > p {
+  grid-column: 1;
+}
+
+.training-page #online .online-card > .eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-dark-secondary);
+}
+
+.training-page #online .online-card > h2 {
+  max-width: 15ch;
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: clamp(2rem, 4.4vw, 4rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.training-page #online .online-card > p {
+  max-width: 42rem !important;
+  margin: var(--space-6) 0 0 !important;
+  color: var(--color-dark-secondary) !important;
+  font-size: clamp(1rem, 1.35vw, 1.125rem) !important;
+  line-height: 1.7;
+}
+
+.training-page #online .online-photo {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  min-width: 0;
+  margin: 0;
+}
+
+.training-page #online .online-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 4px;
+}
+
+.training-page #online .online-photo figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-dark-secondary);
+  font-size: .8125rem;
+}
+
+.training-page #online .online-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.training-page #online .oitem {
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-divider);
+}
+
+.training-page #online .oitem h3 {
+  max-width: 24ch;
+  margin: 0 0 var(--space-2);
+  color: var(--color-graphite);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.training-page #online .oitem p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--color-dark-secondary);
+  line-height: 1.65;
+}
+
+@media (width < 48rem) {
+  .training-page #etapy .training-steps {
+    --training-step-gap: 0px;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 0;
+  }
+
+  .training-page #etapy .training-steps::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    right: auto;
+    border-top: 0;
+    border-left: 1px solid var(--color-divider);
+  }
+
+  .training-page #etapy .training-steps .feat::after {
+    display: none;
+  }
+
+  .training-page #etapy .training-steps .feat {
+    min-height: 6.25rem;
+    padding: 0 0 var(--space-8) 4rem;
+  }
+
+  .training-page #etapy .training-steps .feat:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .training-page #etapy .training-steps .feat .eyebrow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+  }
+}
+
+@media (width < 48rem) {
+  .training-page #etapy,
+  .training-page #online {
+    padding-block: clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .training-page #etapy .sec-head {
+    margin-bottom: var(--space-8);
+  }
+
+  .training-page #online .online-card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .training-page #online .online-card > .eyebrow,
+  .training-page #online .online-card > h2,
+  .training-page #online .online-card > p,
+  .training-page #online .online-photo,
+  .training-page #online .online-grid {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .training-page #online .online-photo {
+    margin-top: var(--space-8);
+  }
+
+  .training-page #online .online-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training-page *,
+  .training-page *::before,
+  .training-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,69 @@
+.mobile-bottom-nav { display: none; }
+
+@media (width < 48rem) {
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 80;
+    inset-inline-start: calc(env(safe-area-inset-left, 0px) + var(--space-2));
+    inset-inline-end: calc(env(safe-area-inset-right, 0px) + var(--space-2));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-2));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--mobile-nav-height);
+    padding: var(--space-1);
+    border: 1px solid rgb(1 1 1 / 16%);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-graphite);
+    --focus-ring-color: var(--focus-ring-on-light);
+  }
+
+  .site-header[data-surface='dark'] + .mobile-bottom-nav {
+    border-color: rgb(247 246 241 / 20%);
+    background: var(--color-graphite);
+    color: var(--color-paper);
+    --focus-ring-color: var(--focus-ring-on-dark);
+  }
+
+  @supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+    .mobile-bottom-nav {
+      background: rgb(247 246 241 / 78%);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
+      backdrop-filter: blur(18px) saturate(1.25);
+    }
+
+    .site-header[data-surface='dark'] + .mobile-bottom-nav { background: rgb(1 1 1 / 76%); }
+  }
+
+  .mobile-bottom-nav[data-keyboard-occluded='true'] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .mobile-bottom-nav__link {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-1);
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    font-size: max(11px, .6875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-bottom-nav__link svg { width: 20px; height: 20px; }
+
+  .mobile-bottom-nav__link[aria-current='page'] {
+    font-weight: 800;
+    text-decoration: underline;
+  }
+
+  .mobile-bottom-nav__link:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+}

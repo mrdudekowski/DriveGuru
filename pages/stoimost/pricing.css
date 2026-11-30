@@ -1,0 +1,61 @@
+.pricing-intro { padding-block: var(--space-16); }
+.pricing-eyebrow { font-family: var(--font-display); font-size: .75rem; font-weight: var(--font-weight-display-label); letter-spacing: var(--font-tracking-display-label); margin-bottom: var(--space-6); }
+.pricing-intro h1 { font-family: var(--font-display); font-weight: var(--font-weight-display-primary); font-synthesis: none; line-height: 1.07; font-size: clamp(2.75rem, 5.8vw, 6rem); }
+.pricing-intro > div { display: flex; justify-content: space-between; align-items: end; gap: var(--space-8); margin-top: var(--space-8); }
+.pricing-intro > div > p { color: var(--color-dark-secondary); max-width: 34rem; }
+.pricing-intro > div > a { flex-shrink: 0; }
+.pricing-comparison { padding-bottom: var(--space-24); }
+.pricing-comparison__heading { display: flex; justify-content: space-between; gap: var(--space-8); align-items: end; margin-bottom: var(--space-8); }
+.pricing-comparison h2 { font-size: clamp(2rem, 3.2vw, 3.25rem); font-weight: 500; }
+.pricing-selector { display: flex; flex-wrap: wrap; gap: var(--space-6); padding: 0; border: 0; margin: 0; min-width: 0; }
+.pricing-selector legend { font-size: .75rem; margin-bottom: var(--space-4); }
+.pricing-selector label { display: flex; align-items: center; gap: var(--space-3); min-height: 2.75rem; padding-block: var(--space-2); cursor: pointer; font-size: .875rem; }
+.pricing-selector input { accent-color: var(--color-graphite); width: 1rem; height: 1rem; margin: 0; }
+.pricing-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+.pricing-column { padding-block: var(--space-6) var(--space-8); border-top: 3px solid var(--color-divider); }
+.pricing-column__selection { visibility: hidden; min-height: 1.5rem; font-size: .75rem; font-weight: 700; margin-bottom: var(--space-6); }
+.pricing-column h3 { font-size: 1.25rem; font-weight: 500; }
+.pricing-amount { font-size: clamp(3rem, 5vw, 5rem); letter-spacing: -.065em; line-height: 1.2; margin-block: var(--space-6) var(--space-3); white-space: nowrap; }
+.pricing-hours { font-size: 1.25rem; }
+.pricing-column ul { color: var(--color-dark-secondary); padding-left: 1.1rem; margin-block: var(--space-6) var(--space-8); }
+.pricing-column li { padding-left: var(--space-2); margin-top: var(--space-2); }
+.pricing-comparison:has(input[value='automatic']:checked) .pricing-column--automatic, .pricing-comparison:has(input[value='manual']:checked) .pricing-column--manual { border-color: var(--color-graphite); }
+.pricing-comparison:has(input[value='automatic']:checked) .pricing-column--automatic .pricing-column__selection, .pricing-comparison:has(input[value='manual']:checked) .pricing-column--manual .pricing-column__selection { visibility: visible; }
+.pricing-inclusions { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); padding-block: var(--space-8); border-block: 1px solid var(--color-divider); }
+.pricing-inclusions h3 { font-size: 1.375rem; font-weight: 500; }
+.pricing-inclusions ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-12); padding-left: 1.1rem; margin: 0; font-size: .9375rem; }
+.pricing-inclusions li { padding-left: var(--space-2); }
+.pricing-starter { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); padding-top: var(--space-12); }
+.pricing-starter p:not(.pricing-amount, .pricing-eyebrow) { max-width: 31rem; color: var(--color-dark-secondary); margin-top: var(--space-4); }
+.pricing-starter .pricing-amount { margin-top: 0; font-size: clamp(2.75rem, 4vw, 4rem); }
+.pricing-starter a { display: inline-block; margin-top: var(--space-6); }
+.pricing-payment { background: var(--color-graphite); color: var(--color-white); }
+.pricing-payment > div, .pricing-individual { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+.pricing-payment h2, .pricing-individual h2, .pricing-next h2 { font-weight: 500; font-size: clamp(2.25rem, 4vw, 4rem); }
+.pricing-payment__number { font-size: clamp(2rem, 4vw, 3.75rem); letter-spacing: -.05em; line-height: 1.2; margin-bottom: var(--space-6); }
+.pricing-payment p:not(.pricing-payment__number, .pricing-eyebrow) { color: var(--color-light-secondary); max-width: 33rem; margin-bottom: var(--space-4); }
+.pricing-payment a { display: inline-block; margin-top: var(--space-4); }
+.pricing-individual { scroll-margin-top: var(--space-8); }
+.pricing-individual__amount { font-size: 2rem; letter-spacing: -.04em; margin-bottom: var(--space-4); }
+.pricing-individual p:not(.pricing-individual__amount, .pricing-eyebrow) { color: var(--color-dark-secondary); max-width: 32rem; margin-bottom: var(--space-4); }
+.pricing-individual a { display: inline-block; margin-top: var(--space-3); }
+.pricing-next { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); padding-block: var(--space-12) var(--space-24); border-top: 1px solid var(--color-divider); }
+.pricing-next p { max-width: 31rem; color: var(--color-dark-secondary); margin-bottom: var(--space-6); }
+.pricing-next .button-primary { display: flex; width: fit-content; margin-bottom: var(--space-4); }
+@media (max-width: 65rem) {
+  .pricing-comparison__heading { align-items: start; flex-direction: column; }
+  .pricing-inclusions { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+@media (max-width: 48rem) {
+  .pricing-intro { padding-block: var(--space-12); }
+  .pricing-intro > div { align-items: start; flex-direction: column; gap: var(--space-4); }
+  .pricing-intro > div > p { font-size: .9375rem; }
+  .pricing-columns { grid-template-columns: 1fr; gap: var(--space-4); }
+  .pricing-column { padding-block: var(--space-4) var(--space-8); }
+  .pricing-column__selection { margin-bottom: var(--space-3); }
+  .pricing-amount { margin-top: var(--space-4); }
+  .pricing-inclusions ul { grid-template-columns: 1fr; gap: var(--space-3); }
+  .pricing-starter, .pricing-payment > div, .pricing-individual, .pricing-next { grid-template-columns: 1fr; gap: var(--space-8); }
+  .pricing-comparison { padding-bottom: var(--space-16); }
+  .pricing-next { padding-bottom: var(--space-16); }
+}

@@ -1,0 +1,319 @@
+/* Editorial visit guide for /kontakty/. All styling is route-scoped. */
+.contacts-page {
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-graphite);
+}
+
+.contacts-page .source-content #adresa.sec {
+  padding-block: clamp(var(--space-16), 8vw, var(--space-24));
+}
+
+.contacts-page .source-content #adresa > .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, var(--content-width));
+  padding-inline: var(--page-gutter);
+}
+
+.contacts-page .source-content #adresa .sec-head {
+  max-width: 60rem;
+  margin: 0 0 clamp(var(--space-8), 6vw, var(--space-12));
+}
+
+.contacts-page .source-content #adresa .sec-head > .eyebrow {
+  margin: 0 0 var(--space-4);
+  color: var(--color-dark-secondary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.contacts-page .source-content #adresa .sec-head > h1.source-heading--preserve-h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.contacts-page .source-content #adresa .sec-head > p {
+  max-width: 42rem;
+  margin: var(--space-6) 0 0;
+  color: var(--color-dark-secondary);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.contacts-page .source-content .ofis {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.contacts-page .source-content .ofis-big {
+  grid-column: 1 / span 9;
+  min-width: 0;
+  margin: 0;
+}
+
+.contacts-page .source-content .ofis-big img,
+.contacts-page .source-content .ofis-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+
+.contacts-page .source-content .ofis-big figcaption {
+  max-width: 42rem;
+  margin-top: var(--space-3);
+  color: var(--color-dark-secondary);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.contacts-page .source-content .ofis-row {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: start;
+  gap: var(--grid-gap);
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+
+.contacts-page .source-content .ofis-row figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.contacts-page .source-content .addr-grid {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(var(--space-12), 9vw, var(--space-24));
+}
+
+.contacts-page .source-content .acard {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.1fr);
+  align-items: center;
+  column-gap: clamp(var(--space-8), 8vw, var(--space-16));
+  width: min(100%, 72rem);
+  padding-block: var(--space-6);
+  border-top-color: var(--color-divider);
+}
+
+.contacts-page .source-content .acard > .tag {
+  grid-column: 1;
+  color: var(--color-dark-secondary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.contacts-page .source-content .acard > h2.source-heading--preserve-h3 {
+  grid-column: 1;
+  margin: var(--space-3) 0 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+
+.contacts-page .source-content .acard > p {
+  grid-column: 1;
+  max-width: 36rem;
+  margin: var(--space-3) 0 0;
+  color: var(--color-dark-secondary);
+  line-height: 1.65;
+}
+
+.contacts-page .source-content .acard > .maps {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-left: clamp(var(--space-6), 4vw, var(--space-12));
+  border-left: 1px solid var(--color-divider);
+}
+
+.contacts-page .source-content .maps-lbl {
+  color: var(--color-dark-secondary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.contacts-page .source-content .maps-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.contacts-page .source-content .mapbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9rem;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: transparent;
+  transition: background-color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing);
+}
+
+.contacts-page .source-content .mapbtn:hover {
+  border-color: var(--color-graphite);
+  background: rgb(1 1 1 / 4%);
+}
+
+.contacts-page .source-content .mapbtn img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 1.75rem;
+  object-fit: contain;
+}
+
+.contacts-page .source-content .mapbtn:focus-visible {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-graphite);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--color-paper);
+}
+
+@media (max-width: 64rem) {
+  .contacts-page .source-content .ofis-big { grid-column: 1 / span 10; }
+  .contacts-page .source-content .ofis-row { grid-column: 4 / -1; }
+  .contacts-page .source-content .acard { grid-template-columns: minmax(0, .85fr) minmax(15rem, 1.15fr); column-gap: var(--space-8); }
+  .contacts-page .source-content .mapbtn { min-width: 8rem; }
+}
+
+@media (max-width: 48rem) {
+  .contacts-page .source-content #adresa.sec { padding-block: var(--space-16); }
+  .contacts-page .source-content #adresa .sec-head { margin-bottom: var(--space-8); }
+  .contacts-page .source-content #adresa .sec-head > h1.source-heading--preserve-h2 { max-width: 11ch; font-size: clamp(2.75rem, 10vw, 4.25rem); }
+  .contacts-page .source-content .ofis { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .contacts-page .source-content .ofis-big,
+  .contacts-page .source-content .ofis-row { grid-column: 1; }
+  .contacts-page .source-content .ofis-row { margin-top: 0; }
+  .contacts-page .source-content .addr-grid { margin-top: var(--space-12); }
+  .contacts-page .source-content .acard { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .contacts-page .source-content .acard > .tag,
+  .contacts-page .source-content .acard > h2.source-heading--preserve-h3,
+  .contacts-page .source-content .acard > p,
+  .contacts-page .source-content .acard > .maps { grid-column: 1; }
+  .contacts-page .source-content .acard > .maps {
+    grid-row: auto;
+    margin-top: var(--space-6);
+    padding: var(--space-6) 0 0;
+    border-top: 1px solid var(--color-divider);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .contacts-page .source-content #adresa.sec { padding-block: var(--space-12); }
+  .contacts-page .source-content .ofis-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .contacts-page .source-content .mapbtn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacts-page .source-content .mapbtn { transition: none; }
+}
+
+/* Stage 21 desktop visit rail. Source DOM order remains unchanged. */
+@media (min-width: 75.0625rem) {
+  .contacts-page .source-content #adresa > .wrap {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    gap: var(--grid-gap);
+    width: min(var(--page-width), var(--content-width));
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-inline: var(--page-gutter);
+  }
+
+  .contacts-page .source-content #adresa .sec-head {
+    grid-column: 1 / 13;
+    grid-row: 1;
+  }
+
+  .contacts-page .source-content #adresa .ofis {
+    grid-column: 1 / 8;
+    grid-row: 2 / 4;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: min-content min-content;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .contacts-page .source-content #adresa .ofis-big {
+    grid-column: 1 / 13;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .contacts-page .source-content #adresa .ofis-row {
+    grid-column: 1 / 13;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin-top: var(--space-6);
+  }
+
+  .contacts-page .source-content #adresa .addr-grid {
+    grid-column: 8 / 13;
+    grid-row: 2 / 4;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .contacts-page .source-content #adresa .acard {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    align-items: start;
+  }
+
+  .contacts-page .source-content #adresa .acard > .tag,
+  .contacts-page .source-content #adresa .acard > h2.source-heading--preserve-h3,
+  .contacts-page .source-content #adresa .acard > p,
+  .contacts-page .source-content #adresa .acard > .maps {
+    grid-column: 1;
+  }
+
+  .contacts-page .source-content #adresa .acard > .maps {
+    grid-row: auto;
+    margin-top: var(--space-6);
+    padding: var(--space-6) 0 0;
+    border-top: 1px solid var(--color-divider);
+    border-left: 0;
+  }
+
+  .contacts-page .source-content #adresa .maps-row {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .contacts-page .source-content #adresa .mapbtn:focus-visible {
+    outline: 2px solid var(--color-graphite);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

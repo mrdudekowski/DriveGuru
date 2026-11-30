@@ -1,0 +1,38 @@
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/Onest-VariableFont_wght.ttf') format('truetype'); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Pribylskaia'; src: url('/assets/fonts/Pribylskaia (1).otf') format('opentype'); font-style: normal; font-weight: 400; font-display: swap; }
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-graphite);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: inherit; text-underline-offset: 0.25em; }
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+h1 { font-family: var(--font-display); font-weight: var(--font-weight-display-primary); font-synthesis: none; letter-spacing: var(--font-tracking-display-primary); }
+h1 { font-size: clamp(2.75rem, 6.5vw, 6.5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 4.5rem); }
+h3 { font-size: clamp(1.375rem, 2.5vw, 2rem); }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+:target { scroll-margin-top: var(--space-8); }
+[hidden] { display: none !important; }
+::selection { background: var(--color-yellow); color: var(--color-graphite); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

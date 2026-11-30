@@ -1,0 +1,7 @@
+.photo-feature { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+.photo-feature figure { margin: 0; }
+.photo-feature img { width: 100%; height: auto; }
+.photo-feature figcaption { margin-top: var(--space-3); font-size: .875rem; }
+.photo-feature__copy > * + * { margin-top: var(--space-6); }
+.photo-feature--reverse figure { order: 2; }
+@media (max-width: 48rem) { .photo-feature { grid-template-columns: 1fr; gap: var(--space-6); } .photo-feature--reverse figure { order: initial; } }

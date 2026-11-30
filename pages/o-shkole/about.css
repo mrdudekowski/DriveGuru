@@ -1,0 +1,44 @@
+.about-eyebrow { font-family: var(--font-display); font-size: .8rem; font-weight: var(--font-weight-display-label); letter-spacing: var(--font-tracking-display-label); text-transform: uppercase; }
+.about-intro { background: var(--color-graphite); color: var(--color-white); }
+.about-intro__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 3rem; padding-block: clamp(4rem, 8vw, 7rem); }
+.about-intro h1 { font-size: clamp(2.75rem, 5.7vw, 5.8rem); margin-top: 2rem; }
+.about-intro h1 span { color: var(--color-yellow); }
+.about-intro__layout > div > p:last-of-type { max-width: 30rem; margin-top: 2.5rem; font-size: 1.2rem; color: var(--color-light-secondary); }
+.about-intro a { display: inline-block; margin-top: 2rem; }
+.about-intro figure { margin: 0; max-width: 26rem; justify-self: end; }
+.about-intro img { width: 100%; height: auto; }
+.about-intro figcaption { margin-top: 1rem; font-size: .875rem; color: var(--color-light-muted); }
+.about-story > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; margin-top: 2rem; }
+.about-story h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); }
+.about-story__copy { max-width: 36rem; font-size: 1.15rem; }
+.about-story__copy > p + p { margin-top: 1.5rem; }
+.about-story blockquote { margin: 3rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--color-yellow); }
+.about-story blockquote p { font-size: clamp(1.4rem, 2.1vw, 2rem); line-height: 1.45; letter-spacing: -.025em; }
+.about-story blockquote footer { margin-top: 1.25rem; font-size: .875rem; color: var(--color-dark-secondary); }
+.about-license { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; padding-block: 3rem; border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); }
+.about-license h2 { margin-top: 1.5rem; font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.about-license__number { font-size: clamp(1rem, 1.8vw, 1.5rem); font-weight: 700; overflow-wrap: anywhere; }
+.about-license a { display: inline-block; margin-top: 1.5rem; }
+.about-license__format { display: block; margin-top: .5rem; font-size: .8rem; color: var(--color-dark-secondary); }
+.about-class .photo-feature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.about-class .photo-feature__copy { max-width: 30rem; }
+.about-class .photo-feature__copy > p:not(.about-eyebrow) { font-size: 1.1rem; }
+.about-class .photo-feature__copy > a { display: inline-block; }
+.about-class figcaption { color: var(--color-dark-secondary); }
+.about-practice { background: var(--color-graphite); color: var(--color-white); }
+.about-practice__heading { display: flex; justify-content: space-between; gap: 2rem; align-items: start; }
+.about-practice figure { margin: 3rem 0 0; }
+.about-practice img { width: 100%; height: auto; }
+.about-practice__copy { max-width: 39rem; margin: 2rem 0 0 auto; color: var(--color-light-secondary); font-size: 1.15rem; }
+.about-practice__copy > * + * { margin-top: 1.5rem; }
+.about-practice__copy a { display: inline-block; color: var(--color-white); }
+.about-team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+.about-team h2 { margin-top: 1.5rem; }
+.about-team > div:last-child p { max-width: 29rem; font-size: 1.2rem; }
+.about-team .button-primary { margin-top: 2rem; }
+@media (max-width: 48rem) {
+  .about-intro__layout, .about-story > div, .about-license, .about-class .photo-feature, .about-team { grid-template-columns: 1fr; }
+  .about-intro figure { max-width: 23rem; margin-top: 1rem; }
+  .about-practice__heading { display: block; }
+  .about-practice__heading h2 { margin-top: 1.5rem; }
+}

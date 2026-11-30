@@ -1,0 +1,5 @@
+.editorial-quote { max-width: 65rem; margin: 0; border-left: 3px solid var(--color-yellow); padding-left: var(--space-8); }
+.editorial-quote blockquote { margin: 0; font-size: clamp(1.5rem, 3vw, 2.75rem); line-height: 1.4; letter-spacing: -.025em; }
+.editorial-quote figcaption { margin-top: var(--space-6); }
+.editorial-quote figcaption span { display: block; font-size: .875rem; }
+@media (max-width: 48rem) { .editorial-quote { padding-left: var(--space-6); } }

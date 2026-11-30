@@ -1,0 +1,5 @@
+.section-heading { max-width: 58rem; margin-bottom: var(--space-12); }
+.section-heading__eyebrow { margin-bottom: var(--space-4); font-family: var(--font-display); font-size: .875rem; font-weight: var(--font-weight-display-label); letter-spacing: var(--font-tracking-display-label); }
+.section-heading__intro { max-width: 42rem; margin-top: var(--space-6); }
+
+.section-heading h2 { font-family: var(--font-display); font-synthesis: none; font-weight: var(--font-weight-display-section); letter-spacing: var(--font-tracking-display-section); }

@@ -1,0 +1,62 @@
+<section class="sec patterned band" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">20 секунд · 3 вопроса</div>
+      <h2>Узнай свою цену</h2>
+      <p>Ответь на 3 вопроса — подберём пакет, покажем цену и соберём заявку за тебя.</p>
+    </div>
+
+    <div class="quiz">
+      <div id="quizBody">
+        <div class="quiz-top">
+          <span class="qlbl">Вопрос <span id="stepNum">1</span> из 3</span>
+          <span class="qlbl" id="stepPct">25%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" id="progFill"></div></div>
+        <div class="q-question" id="qText"></div>
+        <div class="q-options" id="qOpts"></div>
+        <button class="quiz-back" id="quizBack">← Назад</button>
+      </div>
+
+      <div class="q-result" id="quizResult">
+        <div class="rlabel">Твоя стоимость обучения</div>
+        <div class="price"><span class="old" id="oldPrice" style="display:none"></span><span id="finalPrice"></span></div>
+        <p class="rdesc" id="resultDesc"></p>
+        <ul class="rincl" id="resultIncl"></ul>
+        <p class="rgroup" id="resultGroup" style="display:none"></p>
+
+        <div class="lead-form">
+          <h4>Куда прислать ответ?</h4>
+          <p class="hint">Оставь имя и телефон — дальше всё сделаем сами.</p>
+          <div class="field" id="fName">
+            <input type="text" id="inName" placeholder="Как тебя зовут" autocomplete="name">
+            <div class="msg">Напиши, пожалуйста, имя</div>
+          </div>
+          <div class="field" id="fPhone">
+            <input type="tel" id="inPhone" placeholder="Телефон для связи" autocomplete="tel" inputmode="tel">
+            <div class="msg">Проверь номер — нужно минимум 10 цифр</div>
+          </div>
+          <input type="text" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+
+          <label class="agree" id="agreeWrap">
+            <input type="checkbox" id="agree">
+            <span class="agree-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="agree-txt">Я&nbsp;даю своё согласие на&nbsp;обработку моих персональных данных на&nbsp;условиях, определённых <a href="politika.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+          </label>
+          <div class="agree-err" id="agreeErr">Отметь согласие, чтобы мы могли с&nbsp;тобой связаться</div>
+
+          <button type="button" id="btnMain" class="btn btn-primary" style="width:100%">Тык — и мы свяжемся сами</button>
+          <p class="reassure">Ответим на любые вопросы. Даже если решишь учиться не у&nbsp;нас.</p>
+
+          <div class="or-line"><span>или напиши сам прямо сейчас</span></div>
+          <div class="send-row">
+            <button type="button" id="btnTg" class="btn btn-tg">Telegram</button>
+            <button type="button" id="btnWa" class="btn btn-wa">WhatsApp</button>
+          </div>
+          <div class="copy-note" id="copyNote"></div>
+        </div>
+        <p class="fine">Заявка ни к чему не обязывает. Ответим и подскажем ближайший поток.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,765 @@
+/* Route-only editorial styling for /stoimost/. Source content and interactions remain authoritative. */
+.pricing-page {
+  color: var(--color-graphite);
+}
+
+.pricing-page .source-content + .source-content {
+  margin-top: 0;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz,
+.pricing-page #ceny {
+  background: var(--color-paper);
+  color: var(--color-graphite);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .wrap,
+.pricing-page #ceny .wrap {
+  width: min(100%, var(--content-width));
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .sec-head {
+  max-width: 54rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .sec-head > .eyebrow,
+.pricing-page #ceny .sec-head > .eyebrow {
+  margin-bottom: var(--space-4);
+  color: var(--color-dark-secondary);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .sec-head h1 {
+  max-width: 12ch;
+  color: var(--color-graphite);
+  font-size: clamp(2.75rem, 6vw, 5.75rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .sec-head > p {
+  max-width: 52ch;
+  margin-top: var(--space-4);
+  color: var(--color-dark-secondary);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quiz .quiz {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .quiz-top,
+.pricing-page .quiz-experience:not(.is-open) #quizBody .progress {
+  grid-column: 1 / -1;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .quiz-top {
+  align-items: center;
+  color: var(--color-dark-secondary);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .progress {
+  height: 2px;
+  margin-block: var(--space-3) var(--space-8);
+  border: 0;
+  background: var(--color-divider);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .progress-fill {
+  height: 2px;
+  background: var(--color-yellow);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-question {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-options {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 4rem;
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-graphite);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt:last-child {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt:hover,
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt:active {
+  color: #5d5511;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt:focus-visible,
+.pricing-page .quiz-experience:not(.is-open) #quizBody #quizBack:focus-visible,
+.pricing-page #ceny button:focus-visible,
+.pricing-page #ceny a:focus-visible,
+.pricing-page #quiz input:focus-visible {
+  outline: 2px solid var(--color-graphite);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--color-yellow);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .q-opt .mk {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  color: var(--color-graphite);
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.pricing-page .quiz-experience #quizBody .q-opt .mk[data-visual-marker="comfort"] {
+  font-size: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23010101' d='M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+}
+
+.pricing-page .quiz-experience.is-open #quizBody .q-opt .mk[data-visual-marker="comfort"] {
+  color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7F6F1' d='M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z'/%3E%3C/svg%3E");
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .quiz-back {
+  grid-column: 1;
+  justify-self: start;
+  min-height: 2.75rem;
+  margin-top: var(--space-6);
+  padding: var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-dark-secondary);
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizBody .quiz-back:hover {
+  color: var(--color-graphite);
+  text-decoration: underline;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .rlabel {
+  color: var(--color-dark-secondary);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .price {
+  margin-block: var(--space-3) var(--space-4);
+  color: var(--color-graphite);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .rdesc {
+  max-width: 58ch;
+  color: var(--color-dark-secondary);
+  line-height: 1.65;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .rincl {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 54rem;
+  margin-block: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .rincl li {
+  display: flex;
+  gap: var(--space-3);
+  max-width: none;
+  color: var(--color-dark-secondary);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .rincl svg {
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 1.8;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .lead-form {
+  max-width: 42rem;
+  margin-top: var(--space-8);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .lead-form h4 {
+  margin-bottom: var(--space-2);
+  color: var(--color-graphite);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 500;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .hint,
+.pricing-page .quiz-experience:not(.is-open) #quizResult .reassure,
+.pricing-page .quiz-experience:not(.is-open) #quizResult .fine {
+  color: var(--color-dark-secondary);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .field {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .field-label {
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .field input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-dark-secondary);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-graphite);
+  font: inherit;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .field input::placeholder {
+  color: var(--color-dark-secondary);
+  opacity: 1;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .msg,
+.pricing-page .quiz-experience:not(.is-open) #quizResult .agree-err {
+  color: var(--color-error);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .agree {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  color: var(--color-dark-secondary);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .agree > input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: .1rem 0 0;
+  accent-color: var(--color-graphite);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .agree-txt {
+  max-width: 58ch;
+  line-height: 1.55;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .btn-primary {
+  min-height: 3.5rem;
+  border: 1px solid var(--color-yellow);
+  border-radius: var(--radius-control);
+  background: var(--color-yellow);
+  color: var(--color-graphite);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .send-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.pricing-page .quiz-experience:not(.is-open) #quizResult .send-row .btn {
+  min-height: 3rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-graphite);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pricing-page #ceny {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.pricing-page #ceny .sec-head {
+  max-width: 58rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.pricing-page #ceny .sec-head h2 {
+  max-width: 15ch;
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.pricing-page #ceny .sec-head > p {
+  max-width: 62ch;
+  margin-top: var(--space-4);
+  color: var(--color-dark-secondary);
+  line-height: 1.65;
+}
+
+.pricing-page #ceny .pay-callout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  max-width: 54rem;
+  margin: 0 0 var(--space-8);
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--color-divider);
+}
+
+.pricing-page #ceny .pc-ic {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  color: var(--color-graphite);
+  font-size: 1.25rem;
+}
+
+.pricing-page #ceny .pay-callout > div:last-child {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pricing-page #ceny .pay-callout b {
+  color: var(--color-graphite);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pricing-page #ceny .pay-callout span {
+  color: var(--color-dark-secondary);
+  line-height: 1.55;
+}
+
+.pricing-page #ceny .pgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  max-width: 68rem !important;
+  margin: 0 0 var(--space-12) !important;
+}
+
+.pricing-page #ceny .pitem {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-divider);
+}
+
+.pricing-page #ceny .pitem > svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 1.6;
+}
+
+.pricing-page #ceny .pitem h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-graphite);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.pricing-page #ceny .pitem p {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--color-dark-secondary);
+  line-height: 1.6;
+}
+
+.pricing-page #ceny .box-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-8) var(--space-6);
+}
+
+.pricing-page #ceny .box-switch button {
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-dark-secondary);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-graphite);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing), color var(--control-transition-duration) var(--transition-easing);
+}
+
+.pricing-page #ceny .box-switch button.active {
+  border-color: var(--color-graphite);
+  background: var(--color-graphite);
+  color: var(--color-paper);
+}
+
+.pricing-page #ceny .prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.pricing-page #ceny .pcard {
+  min-width: 0;
+  padding: var(--space-6) 0 var(--space-8);
+  border: 0;
+  border-top: 2px solid var(--color-divider);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pricing-page #ceny .pcard.featured {
+  border-top-color: var(--color-yellow);
+}
+
+.pricing-page #ceny .pcard .ptag {
+  display: block;
+  min-height: 1.5rem;
+  color: var(--color-dark-secondary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.pricing-page #ceny .pcard h3 {
+  margin: var(--space-2) 0 0;
+  color: var(--color-graphite);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.pricing-page #ceny .pcard .amount {
+  margin-block: var(--space-6);
+  color: var(--color-graphite);
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pricing-page #ceny .pcard .amount > span:last-child {
+  font-size: .55em;
+  letter-spacing: -.03em;
+}
+
+.pricing-page #ceny .pcard ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  color: var(--color-dark-secondary);
+  list-style: none;
+}
+
+.pricing-page #ceny .pcard li {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.pricing-page #ceny .pcard li svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: .2rem;
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 1.8;
+}
+
+.pricing-page #ceny .pcard li b {
+  color: var(--color-graphite) !important;
+  font-weight: 700;
+}
+
+.pricing-page #ceny .pcard .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  margin-top: var(--space-8);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-control);
+  color: var(--color-graphite);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pricing-page #ceny .pcard .btn-primary {
+  border-color: var(--color-yellow);
+  background: var(--color-yellow);
+  color: var(--color-graphite);
+}
+
+.pricing-page #ceny .starts {
+  max-width: 68rem;
+  margin-top: var(--space-12);
+}
+
+.pricing-page #ceny .starts-title {
+  margin-bottom: var(--space-4);
+  color: var(--color-dark-secondary);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+
+.pricing-page #ceny .starts-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pricing-page #ceny .start-card {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .3fr) minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 4rem;
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  background: transparent;
+  color: var(--color-graphite);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.pricing-page #ceny .start-card:last-child {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pricing-page #ceny .start-card .sc-date {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.pricing-page #ceny .start-card .sc-date small,
+.pricing-page #ceny .start-card .sc-meta {
+  color: var(--color-dark-secondary);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.pricing-page #ceny .start-card .sc-cta {
+  color: var(--color-graphite);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.pricing-page #ceny .start-card:hover .sc-cta,
+.pricing-page #ceny .start-card:focus-visible .sc-cta {
+  text-decoration: underline;
+}
+
+.pricing-page #ceny .start-card.closed {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.pricing-page #ceny .price-note {
+  max-width: 68rem;
+  margin: var(--space-12) 0 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-dark-secondary);
+  line-height: 1.65;
+}
+
+.pricing-page #ceny .price-note b {
+  color: var(--color-graphite);
+}
+
+.pricing-page :focus-visible {
+  outline: 2px solid var(--color-graphite);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--color-yellow);
+}
+
+@media (max-width: 64rem) {
+  .pricing-page .quiz-experience:not(.is-open) #quizBody {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+  }
+
+  .pricing-page .quiz-experience:not(.is-open) #quizBody .q-question,
+  .pricing-page .quiz-experience:not(.is-open) #quizBody .q-options,
+  .pricing-page .quiz-experience:not(.is-open) #quizBody .quiz-back {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .pricing-page .quiz-experience:not(.is-open) #quiz,
+  .pricing-page #ceny {
+    padding-block: clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .pricing-page .quiz-experience:not(.is-open) #quizBody .progress {
+    margin-bottom: var(--space-6);
+  }
+
+  .pricing-page .quiz-experience:not(.is-open) #quizBody .q-question {
+    max-width: 24ch;
+    font-size: clamp(1.625rem, 7vw, 2rem);
+  }
+
+  .pricing-page #ceny .pgrid,
+  .pricing-page #ceny .prices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-page #ceny .pgrid {
+    margin-bottom: var(--space-8) !important;
+  }
+
+  .pricing-page #ceny .prices {
+    gap: var(--space-6);
+  }
+
+  .pricing-page #ceny .pcard .amount {
+    font-size: clamp(2.75rem, 12vw, 3.75rem);
+  }
+
+  .pricing-page #ceny .start-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .pricing-page #ceny .start-card .sc-meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-page *,
+  .pricing-page *::before,
+  .pricing-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.pricing-page .pricing-intro,
+.pricing-page .pricing-request { width: min(88vw, 1600px); margin-inline: auto; }
+.pricing-page .pricing-intro { padding-block: clamp(4.5rem, 9vw, 8rem) var(--space-8); }
+.pricing-page .pricing-intro__eyebrow { margin: 0 0 var(--space-4); color: var(--color-dark-secondary); font-family: var(--font-display); font-size: .8125rem; font-weight: var(--font-weight-display-label); letter-spacing: var(--font-tracking-display-label); text-transform: uppercase; }
+.pricing-page .pricing-intro h1 { max-width: 12ch; margin: 0; color: var(--color-graphite); font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); font-weight: var(--font-weight-display-primary); font-synthesis: none; letter-spacing: var(--font-tracking-display-primary); line-height: .98; text-wrap: balance; }
+.pricing-page .pricing-intro > p:last-child,
+.pricing-page .pricing-request__intro > p:last-child { max-width: 62ch; color: var(--color-dark-secondary); font-size: 1.0625rem; line-height: 1.6; }
+.pricing-page #ceny { padding-top: var(--space-8); }
+.pricing-page .pricing-legacy-anchor { height: 0; scroll-margin-top: 7rem; }
+.pricing-page #ceny .sec-head h2 { font-size: clamp(1.75rem, 3.5vw, 3rem); }
+.pricing-page #ceny .box-switch { display: inline-flex; padding: 4px; border: 1px solid var(--color-divider); border-radius: 999px; background: transparent; }
+.pricing-page #ceny .box-switch button { min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px; }
+.pricing-page #ceny .box-switch button.active { background: var(--color-yellow); color: var(--color-graphite); }
+.pricing-page #ceny .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+.pricing-page #ceny .pcard { min-height: 100%; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--color-divider); border-radius: var(--radius-control); }
+.pricing-page #ceny .pcard.featured { border-top: 2px solid var(--color-yellow); }
+.pricing-page #ceny .pcard .btn { min-height: 44px; padding: 13px 22px; border-radius: 999px; transition: transform 400ms var(--transition-easing); }
+.pricing-page #ceny .pcard .btn:hover { transform: translateY(-2px); }
+.pricing-page #ceny .pcard .btn:active { transform: scale(.97); }
+.pricing-page #ceny .start-card { padding-inline: var(--space-4); }
+.pricing-page .pricing-request { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--grid-gap); padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--color-divider); }
+.pricing-page .pricing-request .lead-form { grid-column: 2; width: 100%; max-width: 42rem; }
+.pricing-page :focus-visible { outline-offset: 2px; }
+
+@media (width < 48rem) {
+  .pricing-page #ceny .prices,
+  .pricing-page .pricing-request { grid-template-columns: minmax(0, 1fr); }
+  .pricing-page .pricing-request { width: calc(100% - 40px); }
+  .pricing-page .pricing-intro { padding-top: 4rem; }
+  .pricing-page #ceny .pcard { padding: 20px; }
+  .pricing-page .pricing-request .lead-form { grid-column: 1; }
+}

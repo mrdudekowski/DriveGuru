@@ -1,0 +1,144 @@
+/* Homepage online learning: one continuous promise, two equally visible ways to learn. */
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story {
+  display: grid;
+  grid-template-columns: var(--online-story-columns);
+  grid-template-areas:
+    "eyebrow photo"
+    "title photo"
+    "intro photo"
+    "modes modes";
+  align-items: start;
+  column-gap: var(--online-story-gap);
+  row-gap: var(--space-3);
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__eyebrow { grid-area: eyebrow; margin: 0; }
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__title {
+  grid-area: title;
+  max-width: 15ch;
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: var(--online-story-heading-size) !important;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__intro {
+  grid-area: intro;
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-dark-secondary) !important;
+  font-size: var(--text-body-size) !important;
+  line-height: 1.6;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__photo {
+  grid-area: photo;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--online-story-image-ratio);
+  object-fit: cover;
+  object-position: center;
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-card);
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__photo figcaption {
+  color: var(--color-dark-secondary);
+  font-size: var(--text-small-size);
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__modes {
+  position: relative;
+  grid-area: modes;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--online-story-mode-gap);
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-8);
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__modes::before {
+  position: absolute;
+  top: var(--online-story-route-inset);
+  left: var(--online-story-route-inset);
+  right: calc(50% - var(--space-6));
+  height: var(--border-width);
+  background: var(--color-divider);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--online-story-line-duration) var(--transition-easing);
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode {
+  position: relative;
+  min-width: 0;
+  padding: 0 0 var(--space-4);
+  border: 0;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode::before {
+  position: absolute;
+  top: calc(var(--space-8) * -1);
+  left: var(--online-story-route-inset);
+  width: var(--online-story-route-size);
+  height: var(--online-story-route-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  content: '';
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode h3 {
+  max-width: 23ch;
+  margin: 0 0 var(--space-2);
+  color: var(--color-graphite);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-dark-secondary);
+  font-size: var(--text-body-size);
+  line-height: 1.6;
+}
+.home-page .home-zone[data-home-surface='light'] .source-content #online .online-story.is-visible .online-story__modes::before { transform: scaleX(1); }
+
+@media (max-width: 47.999rem) {
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "eyebrow" "title" "intro" "photo" "modes";
+    row-gap: var(--space-3);
+  }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__title { max-width: 16ch; }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__photo { margin-top: var(--space-4); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__photo img { aspect-ratio: var(--online-story-mobile-image-ratio); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__modes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: var(--space-6);
+    padding: 0 0 0 var(--space-8);
+  }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__modes::before {
+    top: var(--space-2);
+    right: auto;
+    bottom: var(--space-2);
+    left: var(--online-story-route-inset);
+    width: var(--border-width);
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: top center;
+  }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode { padding: 0 0 var(--space-6); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode + .online-story__mode { padding-top: var(--space-6); border-top: var(--border-width) solid var(--color-divider); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode::before { top: var(--space-2); left: calc(var(--space-8) * -1 + var(--online-story-route-inset)); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__mode + .online-story__mode::before { top: calc(var(--space-6) + var(--space-2)); }
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story.is-visible .online-story__modes::before { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-zone[data-home-surface='light'] .source-content #online .online-story__modes::before { transform: none; transition: none; }
+}

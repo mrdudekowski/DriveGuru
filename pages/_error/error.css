@@ -1,0 +1,4 @@
+.error-page { max-width: 68rem; min-height: 60vh; }
+.error-page__status { margin-bottom: var(--space-6); color: var(--color-dark-secondary); }
+.error-page > p:last-of-type { max-width: 38rem; margin-top: var(--space-8); font-size: 1.15rem; }
+.error-page nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-8); }
