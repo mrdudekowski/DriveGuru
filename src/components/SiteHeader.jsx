@@ -170,7 +170,6 @@ export default function SiteHeader() {
   const [hash, setHash] = useState('')
   const [surface, setSurface] = useState('light')
   const [isCompact, setIsCompact] = useState(false)
-  const [mapsOverflow, setMapsOverflow] = useState(false)
   const menuButton = useRef(null)
   const menuPanel = useRef(null)
   const header = useRef(null)
@@ -255,7 +254,6 @@ export default function SiteHeader() {
     const bar = header.current.querySelector('.site-header__bar')
     const primary = bar.querySelector('.site-header__primary')
     const actions = bar.querySelector('.site-header__actions')
-    const maps = actions.querySelector('.site-header__maps')
     const cta = actions.querySelector('.site-header__cta')
     const burger = menuButton.current
 
@@ -267,15 +265,14 @@ export default function SiteHeader() {
       const columnWidth = (barContentWidth - gridGap * 11) / 12
       const gridSpanWidth = (columns) => columnWidth * columns + gridGap * (columns - 1)
       const actionGap = parseFloat(getComputedStyle(actions).columnGap) || 0
-      const actionsWidth = maps.offsetWidth + cta.offsetWidth + burger.offsetWidth + actionGap * 2
+      const actionsWidth = cta.offsetWidth + burger.offsetWidth + actionGap
 
       setIsCompact(primary.offsetWidth > gridSpanWidth(6) || actionsWidth > gridSpanWidth(4))
-      setMapsOverflow(actionsWidth > gridSpanWidth(10))
     }
 
     updateFit()
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateFit)
-    for (const element of [bar, primary, maps, cta, burger]) observer?.observe(element)
+    for (const element of [bar, primary, cta, burger]) observer?.observe(element)
     window.addEventListener('resize', updateFit)
     return () => {
       observer?.disconnect()
@@ -428,19 +425,14 @@ export default function SiteHeader() {
   const headerClass = [
     'site-header',
     isCompact && 'site-header--compact',
-    mapsOverflow && 'site-header--maps-overflow',
     menuPresent && 'site-header--menu-open',
   ].filter(Boolean).join(' ')
 
   return <header ref={header} className={headerClass} data-surface={surface}>
     <div className="site-header__bar site-grid">
-      <a className="site-header__brand" href="/" aria-label="Драйв Гуру"><img src="/images/brand/logo-v3.webp" width="595" height="271" alt="Драйв Гуру" /></a>
+      <a className="site-header__brand" href="/" aria-label="Драйв Гуру"><img src="/icons/logo-v3.svg" width="595" height="271" alt="Драйв Гуру" /></a>
       <nav className="site-header__primary" aria-label="Основная навигация"><NavigationLinks links={primaryNavigation} pathname={urlPathname} hash={hash} setHash={setHash} /></nav>
       <div className="site-header__actions">
-        <div className="site-header__maps">
-          <a href="https://2gis.ru/vladivostok/geo/70000001091306613" target="_blank" rel="noopener" className="site-header__map" title="Мы на 2ГИС" aria-label="Мы на 2ГИС"><img src="/assets/images/2gis-ico.webp" alt="" loading="lazy" /></a>
-          <a href="https://yandex.ru/maps/org/drayv_guru/209434605599" target="_blank" rel="noopener" className="site-header__map" title="Мы на Яндекс Картах" aria-label="Мы на Яндекс Картах"><img src="/assets/images/yandex-ico.webp" alt="" loading="lazy" /></a>
-        </div>
         <a className="button-primary site-header__cta" href={costQuizLink.href}>{costQuizLink.label}</a>
         <button className="site-header__menu-button" type="button" ref={menuButton}
           aria-label={menuOpen ? 'Закрыть меню' : 'Меню'} aria-expanded={menuOpen} aria-controls="site-menu" onClick={toggleMenu}>
@@ -460,6 +452,10 @@ export default function SiteHeader() {
         </div>
         <nav aria-label="Разделы" inert={!menuOpen}><ul className="site-header__menu-links site-container">
           {menuLinks.map(({ href, label }) => <li key={`${href}-${label}`}><NavigationLinks links={[{ href, label }]} pathname={urlPathname} hash={hash} setHash={setHash} onNavigate={navigateFromMenu} /></li>)}
+          <li className="site-header__menu-map-item">
+            <a href="https://2gis.ru/vladivostok/geo/70000001091306613" target="_blank" rel="noopener" className="site-header__menu-map-link" aria-label="Мы на 2ГИС"><img src="/assets/images/2gis-ico.webp" alt="" loading="lazy" /><span>2ГИС</span></a>
+            <a href="https://yandex.ru/maps/org/drayv_guru/209434605599" target="_blank" rel="noopener" className="site-header__menu-map-link" aria-label="Мы на Яндекс Картах"><img src="/assets/images/yandex-ico.webp" alt="" loading="lazy" /><span>Яндекс Карты</span></a>
+          </li>
         </ul></nav>
       </div>
     </div>

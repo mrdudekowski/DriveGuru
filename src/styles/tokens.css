@@ -3,7 +3,7 @@
   --color-graphite: #010101;
   --color-paper: #F7F6F1;
   --color-white: var(--color-paper);
-  --color-yellow: #FBE941;
+  --color-yellow: #F2C511;
   --color-error: #962E26;
   --color-dark-secondary: #6B6D67;
   --color-light-secondary: #D9DBD5;
@@ -27,11 +27,11 @@
   --text-small-size: 0.875rem;
   --text-meta-size: 0.8125rem;
   --text-date-size: 1.125rem;
-  --hero-height-desktop: calc(100svh - var(--space-24));
-  --hero-title-size: clamp(2.75rem, 6.2vw, 6.25rem);
+  --hero-height-desktop: min(100svh, 56.25vw);
+  --hero-title-size: clamp(2.5rem, min(4.5vw, 8svh), 5rem);
   --hero-copy-size: clamp(1rem, 1.45vw, 1.25rem);
   --hero-title-measure: 20ch;
-  --hero-copy-measure: 42rem;
+  --hero-copy-measure: 34rem;
   --color-divider-on-dark: rgb(247 246 241 / 22%);
   --color-control-border-on-dark: rgb(247 246 241 / 48%);
   --hero-scrim: linear-gradient(90deg, rgb(1 1 1 / 90%), rgb(1 1 1 / 60%) 58%, rgb(1 1 1 / 20%));

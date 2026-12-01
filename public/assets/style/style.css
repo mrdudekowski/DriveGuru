@@ -76,7 +76,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #FBE941;
+    color: #F2C511;
 }
 
 nav a:last-of-type {
@@ -85,7 +85,7 @@ nav a:last-of-type {
 
 .header-button a {
     background-color: transparent;
-    border: 1px solid #FBE941;
+    border: 1px solid #F2C511;
     padding: 10px 27.5px;
     border-radius: 12px;
 
@@ -150,7 +150,7 @@ nav a:last-of-type {
 
 .header-mobile-menu a:last-of-type {
     background-color: transparent;
-    border: 1px solid #FBE941;
+    border: 1px solid #F2C511;
     padding: 10px 27.5px;
     text-align: center;
     margin-top: 28px;
@@ -229,7 +229,7 @@ main p:last-of-type {
 }
 
 .main-button button {
-    border: 3px solid #FBE941;
+    border: 3px solid #F2C511;
     border-radius: 15px;
     font-size: 36px;
     font-weight: 600;
@@ -316,7 +316,7 @@ main p:last-of-type {
 }
 
 .sovet-item-yellow {
-    background-color: #FBE941;
+    background-color: #F2C511;
     padding: 30px;
     border-radius: 15px;
     width: 70%;
@@ -427,7 +427,7 @@ main p:last-of-type {
 }
 
 .tema-inner-yellow {
-    background-color: #FBE941;
+    background-color: #F2C511;
     padding: 20px;
     border-radius: 15px;
     width: 305px;
@@ -551,7 +551,7 @@ video {
 
 /* .swiper-button-next,
 .swiper-button-prev {
-    color: #fbe941 !important
+    color: #F2C511 !important
     /* background-color: #e4d43c;
     padding: 30px;
     border: #eee 0.5px solid;
@@ -611,7 +611,7 @@ video {
 
 .uslugi-item {
     display: flex;
-    background-color: #FBE941;
+    background-color: #F2C511;
     border-radius: 15px;
     color: #010101;
 
@@ -700,7 +700,7 @@ footer {
 }
 
 .footer-flex-top button {
-    background-color: #FBE941;
+    background-color: #F2C511;
     text-align: center;
     font-family: Gilroy;
     font-size: 36px;
@@ -806,7 +806,7 @@ footer {
 
 .pop-up__block a {
     display: block;
-    background-color: #FBE941;
+    background-color: #F2C511;
     padding: 10px 0px;
     text-align: center;
     color: #000;
