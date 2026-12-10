@@ -2,7 +2,8 @@ import React from 'react'
 import { usePageContext } from 'vike-react/usePageContext'
 
 export default function Head() {
-  const { urlPathname } = usePageContext()
+  const pageContext = usePageContext()
+  const urlPathname = pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/')
   const isPolicyPage = urlPathname.replace(/\/+$/, '') === '/politika.html'
   return <>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />

@@ -1,20 +1,31 @@
 export const primaryNavigation = [
-  { href: '/sovety/', label: 'Советы' },
-  { href: '/#team', label: 'Команда' },
-  { href: '/o-shkole/#osnovatel', label: 'Основатель' },
+  { href: '/obuchenie/#etapy', label: 'Обучение' },
   { href: '/stoimost/#ceny', label: 'Цены' },
-  { href: '/#drug', label: 'Приведи друга' },
+  { href: '/#team', label: 'Команда' },
   { href: '/kontakty/#adresa', label: 'Адреса' },
   { href: '/prokat/#prokat', label: 'Прокат' },
 ]
 
-export const secondaryNavigation = [
-  { href: '/stoimost/#ceny', label: 'Цены и пакеты' },
-  { href: '/kontakty/#adresa', label: 'Как доехать' },
-  { href: '/stoimost/#ceny', label: 'Тарифы' },
-  { href: '/obuchenie/#etapy', label: 'Как проходит обучение' },
+export const secondaryNavigationGroups = [
+  {
+    label: 'О школе',
+    links: [{ href: '/o-shkole/#osnovatel', label: 'Основатель' }],
+  },
+  {
+    label: 'Ученикам',
+    links: [
+      { href: '/sovety/', label: 'Советы' },
+      { href: '/#drug', label: 'Приведи друга' },
+    ],
+  },
 ]
 
+export const mapNavigation = [
+  { href: 'https://2gis.ru/vladivostok/geo/70000001091306613', label: '2ГИС', icon: '/assets/images/2gis-ico.webp', external: true },
+  { href: 'https://yandex.ru/maps/org/drayv_guru/209434605599', label: 'Яндекс Карты', icon: '/assets/images/yandex-ico.webp', external: true },
+]
+
+export const headerCtaLink = { href: '/rasschet/', label: 'Рассчитать стоимость' }
 export const costQuizLink = { href: '/stoimost/#ceny', label: 'Посмотреть цены' }
 
 export function isActiveRoute(pathname = '/', href, hash = '') {

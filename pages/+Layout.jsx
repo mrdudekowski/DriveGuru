@@ -10,7 +10,8 @@ import '../src/styles/base.css'
 import '../src/styles/layout.css'
 
 export default function Layout({ children }) {
-  const { urlPathname } = usePageContext()
+  const pageContext = usePageContext()
+  const urlPathname = pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/')
   const showMobileNav = hasMobileBottomNav(urlPathname)
 
   return <>

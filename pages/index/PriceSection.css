@@ -50,6 +50,7 @@
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story[data-selection='automatic'] .pricing-story__choice-name,
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story[data-selection='manual'] .pricing-story__choice-name { font-size: var(--pricing-story-choice-title-size-compact); }
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story__offers .pcard { min-width: 0; padding: var(--card-padding-editorial); border: var(--border-width) solid var(--color-divider); border-radius: var(--radius-control); background: transparent; }
+.home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story__offers .pcard > .gearbox-tag { top: var(--card-padding-editorial); right: var(--card-padding-editorial); }
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story[data-offer-motion='a'] .pricing-story__offers .pcard { animation: pricing-story-offer-enter-a var(--pricing-story-content-fade-duration) var(--pricing-story-content-fade-easing) both; }
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story[data-offer-motion='b'] .pricing-story__offers .pcard { animation: pricing-story-offer-enter-b var(--pricing-story-content-fade-duration) var(--pricing-story-content-fade-easing) both; }
 .home-page .home-zone[data-home-surface='light'] .source-content #ceny .pricing-story__offers .pcard:nth-child(2) { animation-delay: var(--pricing-story-content-fade-stagger); }

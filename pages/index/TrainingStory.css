@@ -63,18 +63,6 @@
   padding: clamp(var(--space-6), 5vw, var(--space-16));
   pointer-events: none;
 }
-.home-page #etapy .training-story__step-number {
-  display: grid;
-  min-width: 2.5rem;
-  min-height: 2.5rem;
-  place-items: center;
-  margin: 0;
-  padding-inline: .65rem;
-  border: 1px solid rgb(247 246 241 / 58%);
-  border-radius: var(--radius-pill);
-  color: var(--color-paper);
-  font-size: .8125rem;
-}
 .home-page #etapy .training-story__overlay h3 {
   max-width: 20ch;
   margin: 0;
@@ -164,7 +152,6 @@
   .home-page #etapy .training-story { row-gap: var(--space-6); }
   .home-page #etapy .training-story__carousel { aspect-ratio: var(--training-story-carousel-ratio-mobile); }
   .home-page #etapy .training-story__overlay { inset-block-end: 5rem; gap: var(--space-2); padding: var(--space-6) var(--space-4); }
-  .home-page #etapy .training-story__step-number { min-width: 2.125rem; min-height: 2.125rem; font-size: .75rem; }
   .home-page #etapy .training-story__overlay h3 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
   .home-page #etapy .training-story__overlay p { max-width: 34ch; font-size: clamp(1rem, 4.2vw, 1.125rem); line-height: 1.35; }
   .home-page #etapy .training-story__controls { right: var(--space-4); bottom: var(--space-3); left: var(--space-4); gap: var(--space-3); }

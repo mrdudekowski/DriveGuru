@@ -1,0 +1,35 @@
+.floating-contact-actions {
+  --contact-action-size: 44px;
+  position: fixed;
+  z-index: 95;
+  --focus-ring-color: var(--focus-ring-on-dark);
+  inset-block-start: var(--contact-normal-top, calc(var(--header-top) + var(--space-16) + var(--space-2)));
+  inset-inline-end: var(--contact-normal-right, var(--page-gutter));
+  display: flex;
+  gap: var(--space-2);
+  transition: transform 480ms cubic-bezier(.22, .61, .36, 1);
+}
+.floating-contact-actions[hidden] { display: none !important; }
+.floating-contact-actions--raised {
+  transform: translateY(calc(0px - var(--contact-header-shift, calc(var(--space-16) + var(--space-2)))));
+}
+.floating-contact-actions__button {
+  display: grid;
+  place-items: center;
+  width: var(--contact-action-size);
+  height: var(--contact-action-size);
+  flex: 0 0 var(--contact-action-size);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-graphite);
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+.floating-contact-actions__button:hover { background: var(--color-yellow); color: var(--color-graphite); }
+.floating-contact-actions__button:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+.floating-contact-actions__button svg { display: block; width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact-actions,
+  .floating-contact-actions__button { transition: none; }
+}

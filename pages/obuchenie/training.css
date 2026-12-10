@@ -136,18 +136,17 @@
   align-items: start;
 }
 
-.training-page #online .online-card > .eyebrow,
-.training-page #online .online-card > h2,
-.training-page #online .online-card > p {
+.training-page #online .online-card > .online-copy {
   grid-column: 1;
+  row-gap: var(--space-4);
 }
 
-.training-page #online .online-card > .eyebrow {
-  margin: 0 0 var(--space-3);
+.training-page #online .online-copy > .eyebrow {
+  margin: 0;
   color: var(--color-dark-secondary);
 }
 
-.training-page #online .online-card > h2 {
+.training-page #online .online-copy > h2 {
   max-width: 15ch;
   margin: 0;
   color: var(--color-graphite);
@@ -158,9 +157,9 @@
   text-wrap: balance;
 }
 
-.training-page #online .online-card > p {
+.training-page #online .online-copy > p {
   max-width: 42rem !important;
-  margin: var(--space-6) 0 0 !important;
+  margin: 0 !important;
   color: var(--color-dark-secondary) !important;
   font-size: clamp(1rem, 1.35vw, 1.125rem) !important;
   line-height: 1.7;
@@ -168,7 +167,7 @@
 
 .training-page #online .online-photo {
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1;
   min-width: 0;
   margin: 0;
 }
@@ -277,11 +276,8 @@
     row-gap: 0;
   }
 
-  .training-page #online .online-card > .eyebrow,
-  .training-page #online .online-card > h2,
-  .training-page #online .online-card > p,
-  .training-page #online .online-photo,
-  .training-page #online .online-grid {
+  .training-page #online .online-card > .online-copy,
+  .training-page #online .online-photo {
     grid-column: 1;
     grid-row: auto;
   }

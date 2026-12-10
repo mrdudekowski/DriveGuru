@@ -85,10 +85,10 @@
 
 .home-page #team.home-team .team-founder__about {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--space-2);
   min-height: var(--control-height-compact);
-  padding-block: var(--space-2);
+  padding-block: 0 2px;
   border-bottom: var(--border-width) solid var(--color-light-secondary);
   color: var(--color-paper);
   font-size: var(--text-small-size);
@@ -109,13 +109,17 @@
   stroke-linejoin: round;
 }
 
-.home-page #team.home-team .team-founder__about:hover {
-  border-color: var(--color-yellow);
-  color: var(--color-yellow);
-  transform: translateY(-2px);
+@media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
+  .home-page #team.home-team .team-founder__about:hover {
+    border-color: var(--color-yellow);
+    color: var(--color-yellow);
+    transform: translateY(-2px);
+  }
 }
 
 .home-page #team.home-team .home-team__person {
+  --team-title-open-duration: 820ms;
+  --team-title-close-duration: 360ms;
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -171,22 +175,38 @@
   display: flex;
   flex-direction: column;
   justify-content: end;
+  gap: var(--space-3);
   padding: var(--card-padding-editorial);
   background: var(--team-photo-rest-gradient);
   color: var(--color-paper);
+}
+
+.home-page #team.home-team .team-person__heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+}
+
+.home-page #team.home-team .team-person__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
 .home-page #team.home-team .team-founder__caption h3,
 .home-page #team.home-team .home-team__person .body h3 { font-family: var(--font-display); font-weight: var(--font-weight-display-section); }
 
 .home-page #team.home-team .home-team__person .body h3 {
-  margin: 0 var(--team-toggle-size) 0 0;
+  flex: 0 1 auto;
+  margin: 0;
   font-size: clamp(1.125rem, 1.55vw, 1.5rem);
   line-height: 1.15;
 }
 
 .home-page #team.home-team .home-team__person .role {
-  margin-top: var(--space-1);
+  margin: 0;
   color: var(--color-light-muted);
   font-size: var(--text-meta-size);
 }
@@ -203,21 +223,21 @@
   line-height: var(--team-bio-leading);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--card-copy-hide-duration) var(--card-copy-hide-easing);
+  transition: opacity var(--team-title-close-duration) var(--card-copy-hide-easing);
 }
 
 .home-page #team.home-team .team-bio-toggle {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  inset-block-start: var(--space-3);
-  inset-inline-end: var(--space-3);
+  inset: auto;
   display: none;
-  place-items: center;
+  flex: 0 0 var(--team-toggle-size);
+  place-items: center start;
   width: var(--team-toggle-size);
   height: var(--team-toggle-size);
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--color-yellow);
   cursor: pointer;
@@ -235,7 +255,6 @@
   transition: transform var(--team-reveal-duration) var(--transition-easing);
 }
 
-.home-page #team.home-team .team-bio-toggle:hover,
 .home-page #team.home-team .team-bio-toggle[aria-expanded='true'] {
   color: var(--color-yellow);
 }
@@ -257,11 +276,9 @@
 .home-page #team.home-team .home-team__person.is-revealed .team-person__bio {
   position: relative;
   inset: auto;
-  margin-top: var(--space-3);
   opacity: 1;
   pointer-events: auto;
-  overflow: visible;
-  transition: opacity var(--card-copy-reveal-duration) var(--card-copy-reveal-easing);
+  transition: opacity var(--team-title-open-duration) var(--card-copy-reveal-easing);
 }
 
 .home-page #team.home-team .home-team__person.is-revealed .ph::after {
@@ -273,7 +290,7 @@
   transition: filter var(--card-copy-reveal-duration) var(--card-copy-reveal-easing), transform var(--card-copy-reveal-duration) var(--card-copy-reveal-easing);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
   .home-page #team.home-team .home-team__person.is-revealed .ph img {
     transform: scale(calc(var(--team-portrait-scale) * var(--team-portrait-reveal-scale)));
   }
@@ -281,6 +298,11 @@
 
 @media (max-width: 64rem) {
   .home-page #team.home-team .team-bio-toggle { display: grid; }
+
+  .home-page #team.home-team .home-team__person {
+    --team-title-open-duration: 420ms;
+    --team-title-close-duration: 220ms;
+  }
 
   .home-page #team.home-team .home-team__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,6 +323,7 @@
   .home-page #team.home-team .home-team__person {
     aspect-ratio: var(--team-profile-aspect);
   }
+
 }
 
 @media (max-width: 48rem) {
@@ -325,16 +348,6 @@
     min-height: 0;
     aspect-ratio: var(--team-profile-mobile-aspect);
     transition: min-height var(--card-copy-hide-duration) var(--card-copy-hide-easing);
-  }
-
-  .home-page #team.home-team .home-team__person.is-revealed {
-    min-height: var(--team-profile-open-mobile-min-height);
-    aspect-ratio: auto;
-    transition: min-height var(--card-copy-reveal-duration) var(--card-copy-reveal-easing);
-  }
-
-  .home-page #team.home-team .home-team__person.is-revealed .body {
-    justify-content: flex-start;
   }
 
   .home-page #team.home-team .team-person__bio {

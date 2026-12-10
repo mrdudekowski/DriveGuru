@@ -346,6 +346,13 @@ export function attachSourceInteractions(root) {
       }
       text(root, '#extPrice', mechanical ? '71 000' : '69 000')
       text(root, '#extHours', mechanical ? '59 часов практики на механической коробке передач' : '57 часов практики на автоматической коробке передач')
+      text(root, '#experienceHours', mechanical ? '32 часа вождения на МКПП' : '32 часа вождения на АКПП')
+      text(root, '#experiencePractice', mechanical ? 'Практика на МКПП — на автодроме и в городе' : 'Практика на АКПП — на автодроме и в городе')
+      root.querySelectorAll('[data-gearbox-tag]').forEach(tag => {
+        const gearbox = mechanical ? 'МКПП' : 'АКПП'
+        tag.textContent = gearbox
+        tag.setAttribute('aria-label', `Коробка передач: ${gearbox}`)
+      })
       const beginnerLink = root.querySelector('[data-price-context="beginner"]')
       if (beginnerLink) beginnerLink.href = `/stoimost/?exp=beginner&box=${mechanical ? 'manual' : 'automatic'}&price=${mechanical ? '71%20000' : '69%20000'}%20%E2%82%BD#request`
       root.querySelectorAll('[data-price-context="experience"]').forEach(link => { link.href = `/stoimost/?exp=experience&box=${mechanical ? 'manual' : 'automatic'}&price=49%20000%20%E2%82%BD#request` })

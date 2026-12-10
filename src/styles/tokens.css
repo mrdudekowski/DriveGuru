@@ -28,7 +28,7 @@
   --text-meta-size: 0.8125rem;
   --text-date-size: 1.125rem;
   --hero-height-desktop: min(100svh, 56.25vw);
-  --hero-title-size: clamp(2.5rem, min(4.5vw, 8svh), 5rem);
+  --hero-title-size: clamp(2.75rem, min(5vw, 9svh), 5.5rem);
   --hero-copy-size: clamp(1rem, 1.45vw, 1.25rem);
   --hero-title-measure: 20ch;
   --hero-copy-measure: 34rem;

@@ -20,7 +20,7 @@ import './PriceSection.css'
 
 function decorateWhySection(markup) {
   const imagePaths = [
-    '/assets/images/generated/why/why-instructor-learner.webp',
+    '/assets/images/generated/why/why-vyacheslav-coast-composite-16x9.png',
     '/assets/images/generated/why/why-vladivostok-bridge.webp',
     '/assets/images/generated/why/why-practice-ground.webp',
     '/assets/images/generated/why/why-first-aid-training.webp',
@@ -39,14 +39,22 @@ function decorateWhySection(markup) {
         : '<figure class="why-card__media why-card__media--clock" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="47"/><path d="M60 30v31l22 13"/><path d="M60 7v9M113 60h-9M60 113v-9M7 60h9"/></svg></figure>'
       return `${opening.replace('class="feat"', `class="feat why-card why-card--${names[slot]}"`)}${media}`
     })
+  let headingIndex = 0
+  const withToggles = decorated.replace(/<h3>([\s\S]*?)<\/h3>\s*<p>/g, (_, title) => {
+    const slot = headingIndex++
+    const id = `why-copy-${names[slot]}`
+    const plainTitle = title.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
+    return `<h3><span>${title}</span><button class="why-card__toggle" type="button" data-why-toggle data-why-title="${plainTitle}" aria-expanded="false" aria-controls="${id}" aria-label="Показать описание: ${plainTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></h3><p id="${id}" aria-hidden="true" inert>`
+  })
   if (index !== names.length) throw new Error(`Expected 6 source benefits in #pochemu, received ${index}`)
-  return decorated
+  if (headingIndex !== names.length) throw new Error(`Expected ${names.length} source benefit headings in #pochemu, received ${headingIndex}`)
+  return withToggles
 }
 function decorateTrainingSection(markup) {
   const imagePaths = [
-    '/assets/images/generated/training/training-theory-test.webp',
-    '/assets/images/generated/training/training-practice-ground.webp',
-    '/assets/images/generated/training/training-city-pov.webp',
+    '/assets/images/generated/training/theory-give-way-board.webp',
+    '/assets/images/generated/training/practice-toyota-bumper-curve-ultrahd-v5.png',
+    '/assets/images/generated/training/training-city-golden-bridge-wheel-v6.webp',
   ]
   const sourceSteps = [...markup.matchAll(/<li class="feat">([\s\S]*?)<\/li>/g)]
   if (sourceSteps.length !== imagePaths.length) throw new Error(`Expected ${imagePaths.length} source training steps in #etapy, received ${sourceSteps.length}`)
@@ -55,7 +63,7 @@ function decorateTrainingSection(markup) {
     const title = sourceContent.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, '').trim()
     if (!title) throw new Error(`Missing title for training step ${slot + 1}`)
     const active = slot === 0
-    const content = sourceContent.replace('<div class="eyebrow">', '<div class="eyebrow training-story__step-number">')
+    const content = sourceContent.replace(/<div class="eyebrow">\d+<\/div>/, '')
     return `<article class="training-story__slide${active ? ' is-active' : ''}" data-training-slide="${slot}" role="group" aria-roledescription="слайд" aria-label="Этап ${slot + 1} из ${sourceSteps.length}: ${title}" aria-hidden="${!active}"${active ? ' aria-current="step"' : ' inert'}><figure class="training-story__image"><img src="${imagePaths[slot]}" alt="" loading="${active ? 'eager' : 'lazy'}" decoding="async"></figure><div class="training-story__overlay">${content}</div></article>`
   }).join('')
   const progress = sourceSteps.map(([, sourceContent], slot) => {
@@ -74,6 +82,7 @@ function decorateOnlineSection(markup) {
   let formatCount = 0
   const decorated = markup
     .replace('class="online-card"', 'class="online-card online-story"')
+    .replace('class="online-copy"', 'class="online-copy online-story__copy"')
     .replace('<div class="eyebrow">', '<div class="eyebrow online-story__eyebrow">')
     .replace(/<h2 style="[^"]*">/, '<h2 class="online-story__title">')
     .replace(/<p style="[^"]*">(?=Помимо очного обучения)/, '<p class="online-story__intro">')
@@ -166,8 +175,8 @@ function decorateTeamSection(markup) {
       profileIndex += 1
       return card
         .replace('<div class="tcard">', `<article class="tcard home-team__person" data-team-card="${id}">`)
-        .replace('<div class="body">', `<div class="body"><button class="team-bio-toggle" type="button" data-team-toggle data-team-name="${name}" aria-expanded="false" aria-controls="team-bio-${id}" aria-label="Показать описание ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg></button>`)
-        .replace(/<p>([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>\s*$/, `<p class="team-person__bio" id="team-bio-${id}">$1</p></div></article>`)
+        .replace(/<h3>([\s\S]*?)<\/h3>(<div class="role">[\s\S]*?<\/div>)/, (_, heading, role) => `<div class="team-person__heading"><div class="team-person__identity"><h3>${heading}</h3>${role}</div><button class="team-bio-toggle" type="button" data-team-toggle data-team-name="${name}" aria-expanded="false" aria-controls="team-bio-${id}" aria-label="Показать описание ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></div>`)
+        .replace(/<p>([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>\s*$/, `<p class="team-person__bio" id="team-bio-${id}" aria-hidden="true" inert>$1</p></div></article>`)
     })
   if (profileIndex !== profileIds.length) throw new Error(`Expected ${profileIds.length} source team profiles, received ${profileIndex}`)
   return decorated
@@ -222,11 +231,19 @@ export default function Page() {
       window.addEventListener('resize', updateSurface)
     }
     updateSurface()
-    const whyCardQuery = window.matchMedia?.('(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const whyHoverQuery = window.matchMedia?.('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
+    const whyClickQuery = window.matchMedia?.('(max-width: 64rem), (hover: none), (pointer: coarse)')
+    const whyMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
     const whyCards = [...page.querySelectorAll('#pochemu .why-card')]
     const whyCardAnimations = new WeakMap()
-    const animateContentShift = (elements, before, expanded) => {
-      const duration = expanded ? 820 : 360
+    const readCssTime = (element, property, fallback) => {
+      const value = getComputedStyle(element).getPropertyValue(property).trim()
+      const amount = Number.parseFloat(value)
+      if (!Number.isFinite(amount)) return fallback
+      return value.endsWith('ms') ? amount : value.endsWith('s') ? amount * 1000 : fallback
+    }
+    const animateContentShift = (elements, before, expanded, timing) => {
+      const duration = readCssTime(timing.element, expanded ? timing.open : timing.close, expanded ? 820 : 360)
       const easing = expanded ? 'cubic-bezier(.2, .7, .25, 1)' : 'cubic-bezier(.4, 0, 1, 1)'
       return elements.flatMap(element => {
         const offset = before.get(element) - element.getBoundingClientRect().top
@@ -238,42 +255,58 @@ export default function Page() {
       })
     }
     const animateWhyCard = (card, expanded) => {
-      if (!whyCardQuery?.matches || (card.dataset.whyExpanded === 'true') === expanded) return
+      if ((card.dataset.whyExpanded === 'true') === expanded) return
       const elements = [card.querySelector('h3'), card.querySelector('p')].filter(Boolean)
       const before = new Map(elements.map(element => [element, element.getBoundingClientRect().top]))
       whyCardAnimations.get(card)?.forEach(animation => animation.cancel())
       if (expanded) card.dataset.whyExpanded = 'true'
       else delete card.dataset.whyExpanded
-      whyCardAnimations.set(card, animateContentShift(elements, before, expanded))
+      const toggle = card.querySelector('[data-why-toggle]')
+      const panel = card.querySelector('p')
+      toggle?.setAttribute('aria-expanded', String(expanded))
+      toggle?.setAttribute('aria-label', `${expanded ? 'Скрыть описание' : 'Показать описание'}: ${toggle.dataset.whyTitle}`)
+      panel?.setAttribute('aria-hidden', String(!expanded))
+      panel?.toggleAttribute('inert', !expanded)
+      whyCardAnimations.set(card, whyMotionQuery?.matches ? animateContentShift(elements, before, expanded, {
+        element: card,
+        open: '--why-title-open-duration',
+        close: '--why-title-close-duration',
+      }) : [])
     }
-    const resetWhyCards = event => {
-      if (event.matches) return
+    const resetWhyCards = () => {
       whyCards.forEach(card => {
-        delete card.dataset.whyExpanded
-        whyCardAnimations.get(card)?.forEach(animation => animation.cancel())
+        animateWhyCard(card, false)
       })
     }
-    whyCardQuery?.addEventListener('change', resetWhyCards)
+    whyHoverQuery?.addEventListener('change', resetWhyCards)
+    whyClickQuery?.addEventListener('change', resetWhyCards)
     const whyCardCleanup = whyCards.map(card => {
       const onPointerEnter = event => {
-        if (event.pointerType === 'touch') return
+        if (!whyHoverQuery?.matches || whyClickQuery?.matches || event.pointerType === 'touch') return
         animateWhyCard(card, true)
       }
-      const onPointerLeave = () => animateWhyCard(card, card.matches(':focus-within'))
-      const onFocusIn = () => animateWhyCard(card, true)
+      const onPointerLeave = () => {
+        if (!whyHoverQuery?.matches || whyClickQuery?.matches) return
+        animateWhyCard(card, card.matches(':focus-within'))
+      }
+      const onFocusIn = () => { if (whyHoverQuery?.matches && !whyClickQuery?.matches) animateWhyCard(card, true) }
       const onFocusOut = event => {
         if (event.relatedTarget && card.contains(event.relatedTarget)) return
-        animateWhyCard(card, card.matches(':hover'))
+        animateWhyCard(card, card.matches(':hover') && whyHoverQuery?.matches && !whyClickQuery?.matches)
       }
       card.addEventListener('pointerenter', onPointerEnter)
       card.addEventListener('pointerleave', onPointerLeave)
       card.addEventListener('focusin', onFocusIn)
       card.addEventListener('focusout', onFocusOut)
+      const toggle = card.querySelector('[data-why-toggle]')
+      const onToggle = () => animateWhyCard(card, toggle.getAttribute('aria-expanded') !== 'true')
+      toggle?.addEventListener('click', onToggle)
       return () => {
         card.removeEventListener('pointerenter', onPointerEnter)
         card.removeEventListener('pointerleave', onPointerLeave)
         card.removeEventListener('focusin', onFocusIn)
         card.removeEventListener('focusout', onFocusOut)
+        toggle?.removeEventListener('click', onToggle)
         whyCardAnimations.get(card)?.forEach(animation => animation.cancel())
       }
     })
@@ -308,6 +341,7 @@ export default function Page() {
     }
     pricingAccordions.forEach(accordion => accordion.querySelector('[data-price-faq-trigger]')?.addEventListener('click', togglePricingAccordion))
     const teamMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
+    const teamHoverQuery = window.matchMedia?.('(min-width: 64.0625rem) and (hover: hover) and (pointer: fine)')
     const teamToggles = [...page.querySelectorAll('#team [data-team-toggle]')]
     const teamCards = [...page.querySelectorAll('#team [data-team-card]')]
     const teamCardAnimations = new WeakMap()
@@ -319,16 +353,33 @@ export default function Page() {
       updateState()
       const expanded = card.classList.contains('is-open') || card.classList.contains('is-hovered') || card.classList.contains('is-focus-revealed')
       card.classList.toggle('is-revealed', expanded)
-      const animations = teamMotionQuery?.matches ? animateContentShift(elements, before, expanded) : []
+      const panel = card.querySelector('.team-person__bio')
+      panel?.setAttribute('aria-hidden', String(!expanded))
+      panel?.toggleAttribute('inert', !expanded)
+      const animations = teamMotionQuery?.matches ? animateContentShift(elements, before, expanded, {
+        element: card,
+        open: '--team-title-open-duration',
+        close: '--team-title-close-duration',
+      }) : []
       teamCardAnimations.set(card, animations)
     }
     const onTeamPointerEnter = event => {
-      if (event.pointerType === 'touch') return
+      if (!teamHoverQuery?.matches || event.pointerType === 'touch') return
       updateTeamCard(event.currentTarget, () => event.currentTarget.classList.add('is-hovered'))
     }
     const onTeamPointerLeave = event => {
+      if (!teamHoverQuery?.matches || event.pointerType === 'touch') return
       updateTeamCard(event.currentTarget, () => event.currentTarget.classList.remove('is-hovered'))
     }
+    const resetTeamHover = () => {
+      if (teamHoverQuery?.matches) return
+      teamCards.forEach(card => {
+        if (card.classList.contains('is-hovered')) {
+          updateTeamCard(card, () => card.classList.remove('is-hovered'))
+        }
+      })
+    }
+    teamHoverQuery?.addEventListener('change', resetTeamHover)
     const onTeamFocusIn = event => {
       if (!event.target.matches(':focus-visible')) return
       updateTeamCard(event.currentTarget, () => event.currentTarget.classList.add('is-focus-revealed'))
@@ -360,12 +411,14 @@ export default function Page() {
       observer?.disconnect()
       onlineObserver?.disconnect()
       whyCardCleanup.forEach(cleanup => cleanup())
-      whyCardQuery?.removeEventListener('change', resetWhyCards)
+      whyHoverQuery?.removeEventListener('change', resetWhyCards)
+      whyClickQuery?.removeEventListener('change', resetWhyCards)
       window.removeEventListener('scroll', updateSurface)
       window.removeEventListener('resize', updateSurface)
       detachTrainingCarousel()
       pricingAccordions.forEach(accordion => accordion.querySelector('[data-price-faq-trigger]')?.removeEventListener('click', togglePricingAccordion))
       teamToggles.forEach(button => button.removeEventListener('click', toggleTeamBio))
+      teamHoverQuery?.removeEventListener('change', resetTeamHover)
       teamCards.forEach(card => {
         card.removeEventListener('pointerenter', onTeamPointerEnter)
         card.removeEventListener('pointerleave', onTeamPointerLeave)
