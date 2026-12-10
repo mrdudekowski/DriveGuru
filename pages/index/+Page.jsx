@@ -68,7 +68,7 @@ function decorateTrainingSection(markup) {
   }).join('')
   const progress = sourceSteps.map(([, sourceContent], slot) => {
     const title = sourceContent.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, '').trim()
-    return `<button class="training-story__progress-button${slot === 0 ? ' is-progressing' : ''}" type="button" data-training-select="${slot}" aria-label="Показать этап: ${title}" aria-pressed="${slot === 0}"${slot === 0 ? ' aria-current="step"' : ''}><span class="training-story__progress-track"><span class="training-story__progress-fill"></span></span></button>`
+    return `<button class="training-story__progress-button" type="button" data-training-select="${slot}" aria-label="Показать этап: ${title}" aria-pressed="${slot === 0}"${slot === 0 ? ' aria-current="step"' : ''}><span class="training-story__progress-track"><span class="training-story__progress-fill"></span></span></button>`
   }).join('')
   return markup
     .replace('<div class="wrap">', '<div class="wrap training-story">')

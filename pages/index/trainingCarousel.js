@@ -23,10 +23,12 @@ export function attachTrainingCarousel(carousel, {
   const motionQuery = windowRef.matchMedia?.('(prefers-reduced-motion: reduce)')
   const Observer = windowRef.IntersectionObserver
   let reducedMotion = Boolean(motionQuery?.matches)
-  let carouselVisible = !Observer
+  const visibilityTarget = carousel.closest('#etapy') || carousel
+  let carouselVisible = false
   let activeIndex = 0
   let timer
   let observer
+  let fallbackVisibilityHandler
 
   const stopTimer = () => {
     windowRef.clearTimeout(timer)
@@ -102,16 +104,28 @@ export function attachTrainingCarousel(carousel, {
     if (reducedMotion) stopTimer()
     else startTimer()
   }
+  const setCarouselVisible = visible => {
+    if (carouselVisible === visible) return
+    carouselVisible = visible
+    if (carouselVisible) startTimer()
+    else stopTimer()
+  }
 
   if (Observer) {
     observer = new Observer(entries => {
-      const entry = entries.find(item => item.target === carousel)
+      const entry = entries.find(item => item.target === visibilityTarget)
       if (!entry) return
-      carouselVisible = entry.isIntersecting
-      if (carouselVisible) startTimer()
-      else stopTimer()
+      setCarouselVisible(entry.isIntersecting && entry.intersectionRatio >= 0.15)
     }, { threshold: 0.15 })
-    observer.observe(carousel)
+    observer.observe(visibilityTarget)
+  } else {
+    fallbackVisibilityHandler = () => {
+      const bounds = visibilityTarget.getBoundingClientRect()
+      setCarouselVisible(bounds.bottom > 0 && bounds.top < windowRef.innerHeight)
+    }
+    windowRef.addEventListener('scroll', fallbackVisibilityHandler, { passive: true })
+    windowRef.addEventListener('resize', fallbackVisibilityHandler)
+    fallbackVisibilityHandler()
   }
 
   setActiveIndex(activeIndex)
@@ -128,5 +142,9 @@ export function attachTrainingCarousel(carousel, {
     documentRef.removeEventListener('visibilitychange', onVisibilityChange)
     motionQuery?.removeEventListener?.('change', onMotionPreferenceChange)
     observer?.disconnect()
+    if (fallbackVisibilityHandler) {
+      windowRef.removeEventListener('scroll', fallbackVisibilityHandler)
+      windowRef.removeEventListener('resize', fallbackVisibilityHandler)
+    }
   }
 }
