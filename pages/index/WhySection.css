@@ -53,6 +53,7 @@
 .home-page #pochemu .why-card--instructors .why-card__media img { object-position: center 50%; }
 .home-page #pochemu .why-card--first-aid .why-card__media img { object-position: center 54%; }
 .home-page #pochemu .why-card--schedule::after { background: linear-gradient(105deg, #010101 0%, rgb(1 1 1 / 88%) 48%, rgb(1 1 1 / 28%) 100%); }
+.home-page #pochemu .why-card--schedule .why-card__media img { object-fit: contain; object-position: right center; }
 .home-page #pochemu .why-card__media--clock { inset: auto var(--space-4) var(--space-4) auto; width: min(64%, 13rem); aspect-ratio: 1; }
 .home-page #pochemu .why-card__media--clock svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--color-yellow); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
 .home-page #pochemu .why-card > :not(.why-card__media) { position: relative; z-index: 1; }

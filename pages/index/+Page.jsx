@@ -25,7 +25,7 @@ function decorateWhySection(markup) {
     '/assets/images/generated/why/why-practice-ground.webp',
     '/assets/images/generated/why/why-first-aid-training.webp',
     '/assets/images/generated/why/why-car-keys.webp',
-    null,
+    '/assets/images/generated/why/why-schedule-calendar-highlighted.png',
   ]
   const names = ['instructors', 'district', 'practice', 'first-aid', 'rental', 'schedule']
   let index = 0
