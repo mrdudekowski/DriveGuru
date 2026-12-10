@@ -162,7 +162,6 @@ body:has(.home-page) .site-header {
   background: var(--color-graphite);
   color: var(--color-paper);
   border-color: transparent;
-  transition: none;
 }
 body:has(.home-page[data-surface='light']) .site-header { border-color: transparent; }
 body:has(.home-page) .site-footer { background: transparent; }
@@ -188,168 +187,31 @@ body:has(.home-page[data-surface='dark']) .home-final { background: transparent;
   body:has(.home-page), body:has(.home-page) .site-header { transition: none; }
 }
 
-/* A restrained content handoff follows the same two dark/light zone seams. */
-@keyframes home-zone-content-enter {
-  from { opacity: 0; transform: translateY(18px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes home-zone-content-recede {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(.99); }
-}
-@keyframes home-zone-header-exit {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes home-surface-reveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@supports (animation-timeline: view()) and (timeline-scope: --home-seam) {
-  /* Let the incoming section's view timeline synchronize both sides of each handoff. */
-  body:has(.home-page) { timeline-scope: --why-training-seam, --pricing-reviews-seam; }
-
-  /* Keep the fallback surface state semantic; these layers own color interpolation here. */
-  body:has(.home-page),
-  body:has(.home-page[data-surface='light']) {
-    background-color: var(--color-graphite);
-    transition: none;
-  }
-  body:has(.home-page)::before,
-  body:has(.home-page)::after {
-    position: fixed;
-    z-index: 0;
-    inset: 0;
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-  }
-  body:has(.home-page)::before {
-    background: var(--color-paper);
-    animation: home-surface-reveal 1s linear both;
-    animation-timeline: --why-training-seam;
-    animation-range: entry 42% entry 76%;
-  }
-  body:has(.home-page)::after {
-    background: var(--color-graphite);
-    animation: home-surface-reveal 1s linear both;
-    animation-timeline: --pricing-reviews-seam;
-    animation-range: entry 42% entry 76%;
-  }
-  body:has(.home-page) .site-page-content { position: relative; z-index: 1; }
-
-  /* The incoming text group clears first; its visual group follows in document order. */
-  .home-page #etapy {
-    view-timeline-name: --why-training-seam;
-    view-timeline-axis: block;
-  }
-  .home-page #etapy .sec-head,
-  .home-page #otzyvy .reviews-head { animation: home-zone-content-enter 1s linear both; }
-  .home-page #etapy .sec-head {
-    animation-timeline: --why-training-seam;
-    animation-range: entry 52% entry 60%;
-  }
-  .home-page #etapy .sec-head h2 {
-    color: var(--color-graphite);
-  }
-  .home-page #otzyvy .reviews-head {
-    animation-timeline: --pricing-reviews-seam;
-    animation-range: entry 52% entry 60%;
-  }
-  .home-page #otzyvy .reviews-head h2 {
-    color: var(--color-paper);
-  }
-  .home-page #etapy .training-story__carousel {
-    animation: home-zone-content-enter 1s linear both;
-    animation-timeline: --why-training-seam;
-    animation-range: entry 60% entry 76%;
-  }
-  /* Re-enter «Почему мы» on upward scroll in reading order: heading, then cards. */
-  .home-page #pochemu .sec-head,
-  .home-page #pochemu .home-trust-row,
-  .home-page #pochemu .why-card {
-    animation: home-zone-content-recede 1s linear both;
-    animation-timeline: --why-training-seam;
-  }
-  .home-page #pochemu .home-trust-row { animation-range: entry 66% entry 70%; }
-  .home-page #pochemu .sec-head { animation-range: entry 70% entry 76%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(1) { animation-range: entry 62% entry 66%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(2) { animation-range: entry 58% entry 62%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(3) { animation-range: entry 54% entry 58%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(4) { animation-range: entry 50% entry 54%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(5) { animation-range: entry 46% entry 50%; }
-  .home-page #pochemu .feats.why-bento > .why-card:nth-child(6) { animation-range: entry 42% entry 46%; }
-  body:has(.home-page) .site-header:not(.site-header--menu-open) {
-    animation: home-zone-header-exit 1s linear both;
-    animation-timeline: --why-training-seam;
-    animation-range: entry 42% entry 76%;
-  }
-  /* Цены → Отзывы: fade prices out in reverse reading order, so upward scroll reveals text first. */
-  .home-page #otzyvy {
-    view-timeline-name: --pricing-reviews-seam;
-    view-timeline-axis: block;
-  }
-  .home-page #otzyvy .review-card {
-    animation: home-zone-content-enter 1s linear both;
-    animation-timeline: --pricing-reviews-seam;
-  }
-  .home-page #otzyvy .review-card[data-index='0'] { animation-range: entry 60% entry 64%; }
-  .home-page #otzyvy .review-card[data-index='1'] { animation-range: entry 62% entry 66%; }
-  .home-page #otzyvy .review-card[data-index='2'] { animation-range: entry 64% entry 68%; }
-  .home-page #otzyvy .review-card[data-index='3'] { animation-range: entry 66% entry 70%; }
-  .home-page #otzyvy .review-card[data-index='4'] { animation-range: entry 68% entry 72%; }
-  .home-page #otzyvy .review-card[data-index='5'] { animation-range: entry 70% entry 74%; }
-  .home-page #otzyvy .review-pagination {
-    animation: home-zone-content-enter 1s linear both;
-    animation-timeline: --pricing-reviews-seam;
-    animation-range: entry 74% entry 76%;
-  }
-  .home-page #ceny .pricing-story__support,
-  .home-page #ceny .pricing-story__selector-area,
-  .home-page #ceny .pricing-story__intro {
-    animation: home-zone-content-recede 1s linear both;
-    animation-timeline: --pricing-reviews-seam;
-  }
-  .home-page #ceny .pricing-story__support { animation-range: entry 42% entry 50%; }
-  .home-page #ceny .pricing-story__selector-area { animation-range: entry 50% entry 60%; }
-  .home-page #ceny .pricing-story__intro { animation-range: entry 60% entry 76%; }
-
-  .home-page #final-cta {
-    view-timeline-name: --final-cta-seam;
-    view-timeline-axis: block;
-  }
-  .home-page #final-cta > .wrap {
-    animation: home-zone-content-enter 1s linear both;
-    animation-timeline: --final-cta-seam;
-    animation-range: entry 0% entry 22%;
-  }
-  .home-page #final-cta .final__layout {
-    animation: home-zone-content-recede 1s linear both;
-    animation-timeline: --final-cta-seam;
-    animation-range: exit 78% exit 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .home-page #etapy .sec-head,
-  .home-page #etapy .training-story__carousel,
-  .home-page #ceny .pricing-story__intro,
-  .home-page #ceny .pricing-story__selector-area,
-  .home-page #ceny .pricing-story__support,
-  .home-page #otzyvy .reviews-head,
-  .home-page #otzyvy .review-card,
-  .home-page #otzyvy .review-pagination,
-  .home-page #pochemu .sec-head,
-  .home-page #pochemu .home-trust-row,
-  .home-page #pochemu .why-card,
-  .home-page #pochemu,
-  .home-page #final-cta > .wrap,
-  .home-page #final-cta .final__layout,
-  body:has(.home-page)::before,
-  body:has(.home-page)::after,
-  body:has(.home-page) .site-header { animation: none !important; }
   body:has(.home-page) { background-color: var(--color-graphite); }
   body:has(.home-page[data-surface='light']) { background-color: var(--color-paper); }
+}
+
+.home-page #etapy .sec-head h2 { color: var(--color-graphite); }
+.home-page #otzyvy .reviews-head h2 { color: var(--color-paper); }
+.home-page [data-motion-reveal] {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 600ms var(--transition-easing), translate 600ms var(--transition-easing);
+}
+.home-page[data-motion-ready='true'] [data-motion-reveal]:not([data-motion-visible='true']) {
+  opacity: 0;
+  translate: 0 12px;
+}
+.home-page [data-motion-reveal][data-motion-visible='true'] {
+  transition-delay: calc(var(--motion-stagger-index, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page [data-motion-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
 }
 
 /* Stage 1 — homepage-only composition for the preserved source fragments. */

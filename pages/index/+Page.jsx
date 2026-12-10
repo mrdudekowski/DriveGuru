@@ -212,25 +212,77 @@ export default function Page() {
       return undefined
     }
     const zones = [...page.querySelectorAll('[data-home-surface]')]
-    let observer
     let onlineObserver
+    let motionObserver
+    const motionTargets = [...page.querySelectorAll([
+      '#etapy .sec-head',
+      '#etapy .training-story__carousel',
+      '#pochemu .home-trust-row',
+      '#pochemu .sec-head',
+      '#pochemu .why-card',
+      '#ceny .pricing-story__support',
+      '#ceny .pricing-story__selector-area',
+      '#ceny .pricing-story__intro',
+      '#otzyvy .reviews-head',
+      '#otzyvy .review-card',
+      '#otzyvy .review-pagination',
+      '#final-cta > .wrap',
+    ].join(', '))]
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && motionTargets.length) {
+      const awaitingInitialVisibility = new Set(motionTargets)
+      motionTargets.forEach(target => { target.dataset.motionReveal = 'true' })
+      for (const selector of ['#pochemu .why-card', '#otzyvy .review-card']) {
+        page.querySelectorAll(selector).forEach((target, index) => {
+          target.style.setProperty('--motion-stagger-index', String(Math.min(index, 3)))
+        })
+      }
+      motionObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const target = entry.target
+          awaitingInitialVisibility.delete(target)
+          const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.12
+          if (isVisible) target.dataset.motionVisible = 'true'
+          else delete target.dataset.motionVisible
+        }
+        if (awaitingInitialVisibility.size === 0) page.dataset.motionReady = 'true'
+      }, { threshold: [0, 0.12] })
+      motionTargets.forEach(target => motionObserver.observe(target))
+    }
+    let surfaceFrame = null
+    let lastScrollY = window.scrollY
+    let activeZoneIndex = null
     const updateSurface = () => {
+      surfaceFrame = null
       const center = window.innerHeight / 2
-      const activeZone = zones.find(zone => {
+      const candidateIndex = zones.findIndex(zone => {
         const bounds = zone.getBoundingClientRect()
         return bounds.top <= center && bounds.bottom > center
       })
-      if (activeZone) setSurface(activeZone.dataset.homeSurface)
+      let nextZoneIndex = candidateIndex
+      if (activeZoneIndex !== null && candidateIndex >= 0 && candidateIndex !== activeZoneIndex) {
+        const scrollDelta = window.scrollY - lastScrollY
+        const hysteresis = window.innerHeight * 0.02
+        const candidateBounds = zones[candidateIndex].getBoundingClientRect()
+        if (scrollDelta > 0 && candidateIndex > activeZoneIndex && candidateBounds.top > center - hysteresis) {
+          nextZoneIndex = activeZoneIndex
+        } else if (scrollDelta < 0 && candidateIndex < activeZoneIndex && candidateBounds.bottom < center + hysteresis) {
+          nextZoneIndex = activeZoneIndex
+        }
+      }
+      lastScrollY = window.scrollY
+      if (nextZoneIndex >= 0) {
+        activeZoneIndex = nextZoneIndex
+        const nextSurface = zones[activeZoneIndex].dataset.homeSurface
+        setSurface(currentSurface => currentSurface === nextSurface ? currentSurface : nextSurface)
+      }
       setSurfaceReady(true)
     }
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(updateSurface, { rootMargin: '-42% 0px -42% 0px', threshold: 0 })
-      zones.forEach(zone => observer.observe(zone))
-    } else {
-      window.addEventListener('scroll', updateSurface, { passive: true })
-      window.addEventListener('resize', updateSurface)
+    const scheduleSurfaceUpdate = () => {
+      if (surfaceFrame === null) surfaceFrame = window.requestAnimationFrame(updateSurface)
     }
     updateSurface()
+    window.addEventListener('scroll', scheduleSurfaceUpdate, { passive: true })
+    window.addEventListener('resize', scheduleSurfaceUpdate)
     const whyHoverQuery = window.matchMedia?.('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
     const whyClickQuery = window.matchMedia?.('(max-width: 64rem), (hover: none), (pointer: coarse)')
     const whyMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
@@ -408,13 +460,20 @@ export default function Page() {
     }
     teamToggles.forEach(button => button.addEventListener('click', toggleTeamBio))
     return () => {
-      observer?.disconnect()
+      if (surfaceFrame !== null) window.cancelAnimationFrame(surfaceFrame)
       onlineObserver?.disconnect()
+      motionObserver?.disconnect()
+      delete page.dataset.motionReady
+      motionTargets.forEach(target => {
+        delete target.dataset.motionReveal
+        delete target.dataset.motionVisible
+        target.style.removeProperty('--motion-stagger-index')
+      })
       whyCardCleanup.forEach(cleanup => cleanup())
       whyHoverQuery?.removeEventListener('change', resetWhyCards)
       whyClickQuery?.removeEventListener('change', resetWhyCards)
-      window.removeEventListener('scroll', updateSurface)
-      window.removeEventListener('resize', updateSurface)
+      window.removeEventListener('scroll', scheduleSurfaceUpdate)
+      window.removeEventListener('resize', scheduleSurfaceUpdate)
       detachTrainingCarousel()
       pricingAccordions.forEach(accordion => accordion.querySelector('[data-price-faq-trigger]')?.removeEventListener('click', togglePricingAccordion))
       teamToggles.forEach(button => button.removeEventListener('click', toggleTeamBio))

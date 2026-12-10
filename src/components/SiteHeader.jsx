@@ -172,7 +172,6 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuPresent, setMenuPresent] = useState(false)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
-  const [areContactActionsRaised, setAreContactActionsRaised] = useState(false)
   const [isPhoneMenu, setIsPhoneMenu] = useState(false)
   const [isPrimaryNavHidden, setIsPrimaryNavHidden] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => (
@@ -195,7 +194,6 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!isHomePage) {
       setIsHeaderHidden(false)
-      setAreContactActionsRaised(false)
       return undefined
     }
 
@@ -203,9 +201,6 @@ export default function SiteHeader() {
     const headerElement = header.current
     if (!section || !headerElement) return undefined
 
-    const usesScrollTimeline = !prefersReducedMotion
-      && window.CSS?.supports?.('animation-timeline', 'view()')
-      && window.CSS?.supports?.('timeline-scope', '--home-seam')
     let updateFrame = null
     const updateHeaderVisibility = () => {
       updateFrame = null
@@ -213,15 +208,12 @@ export default function SiteHeader() {
       const viewportHeight = window.innerHeight
       const headerFadeEnd = 76
       const nextHidden = window.scrollY > 1 && sectionTop <= viewportHeight * (1 - headerFadeEnd / 100)
-      const contactTrigger = usesScrollTimeline ? 42 + (headerFadeEnd - 42) * 0.95 : headerFadeEnd
-      const nextContactActionsRaised = window.scrollY > 1 && sectionTop <= viewportHeight * (1 - contactTrigger / 100)
       if (nextHidden && !menuPresent && headerElement.contains(document.activeElement)) {
         headerTransitionFocus.current = 'arrow'
       } else if (!nextHidden && document.activeElement === backToTopButton.current) {
         headerTransitionFocus.current = 'brand'
       }
       setIsHeaderHidden(nextHidden)
-      setAreContactActionsRaised(nextContactActionsRaised)
     }
     const scheduleHeaderVisibilityUpdate = () => {
       if (updateFrame === null) updateFrame = window.requestAnimationFrame(updateHeaderVisibility)
@@ -550,7 +542,7 @@ export default function SiteHeader() {
       </div>
     </div>
   </header>
-  <FloatingContactActions headerRef={header} menuPresent={menuPresent} raised={areContactActionsRaised} />
+  <FloatingContactActions headerRef={header} menuPresent={menuPresent} raised={isHeaderDismissed} />
   <button ref={backToTopButton} className={`site-header__back-to-top${isHeaderDismissed ? ' site-header__back-to-top--visible' : ''}`} type="button"
     aria-label="Наверх" aria-hidden={!isHeaderDismissed || undefined} inert={!isHeaderDismissed} onClick={returnToTop}>
     <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false"><path d="M4 27 24 7 44 27" /></svg>
