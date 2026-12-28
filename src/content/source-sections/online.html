@@ -1,18 +1,56 @@
 <section class="sec band" id="online">
   <div class="wrap">
-    <div class="online-card">
-      <div class="online-copy">
-        <div class="eyebrow">Очно + онлайн</div>
-        <h2 style="font-size:clamp(24px,5.6vw,36px);margin-top:10px">Пропустил занятие? Продолжишь онлайн</h2>
-        <p style="color:var(--smoke);margin-top:12px;font-size:15px;max-width:640px">Если не получилось прийти в класс, пройди ту же тему онлайн в удобное время. Очную теорию и дистанционные занятия можно совмещать.</p>
-        <div class="online-grid">
-          <div class="oitem"><h3>Теория в классе</h3><p>Разбирай правила и задавай вопросы преподавателю на Алеутской.</p></div>
-          <div class="oitem"><h3>Теория онлайн</h3><p>Проходи ту же тему дистанционно, когда не получается приехать.</p></div>
+    <div class="online-card online-story">
+      <div class="online-copy online-story__copy">
+        <div class="eyebrow online-story__eyebrow">Теория ПДД</div>
+        <h2 class="online-story__title">Пропустил занятие? Продолжишь онлайн</h2>
+        <p class="online-story__intro">Если не получилось прийти в класс, пройди ту же тему онлайн. Оба формата можно совмещать.</p>
+        <div class="online-story__modes" role="radiogroup" aria-label="Формат теории">
+          <label>
+            <input type="radio" name="lesson-format" value="in-person" aria-describedby="lesson-class-description" aria-controls="lesson-preview" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 4h20M4 4v12h16V4M12 16v4m-4 1 4-2 4 2M8 9h8M8 12h4"/>
+            </svg>
+            В классе
+          </label>
+          <label>
+            <input type="radio" name="lesson-format" value="online" aria-describedby="lesson-online-description" aria-controls="lesson-preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 16V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v10M2 16h20l-1 3H3z"/>
+              <path d="m11 8 4 2.5-4 2.5z" fill="currentColor" stroke="none"/>
+            </svg>
+            Онлайн
+          </label>
+        </div>
+        <div class="online-story__descriptions">
+          <p id="lesson-class-description">Разбирай правила с преподавателем и сразу задавай вопросы.</p>
+          <p id="lesson-online-description">Проходи теорию в своём темпе, когда тебе удобно.</p>
         </div>
       </div>
-      <figure class="online-photo">
-        <img src="/images/locations/lesson-class.webp" alt="Преподаватель объясняет теорию ученикам в классе автошколы" loading="lazy" decoding="async">
-        <figcaption>Класс на Алеутской, 11</figcaption>
+      <figure id="lesson-preview" class="online-photo online-story__photo">
+        <div class="lesson-details" aria-hidden="true">
+          <img src="/images/locations/ofis-1.webp" alt="" loading="lazy" decoding="async">
+          <img src="/images/locations/kofe.jpeg" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="lesson-view">
+          <svg class="lesson-road" aria-hidden="true" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+            <path d="M-60 390C140 390 52 100 290 100S458 345 685 235" stroke="#f1b100" stroke-width="100"/>
+            <path d="M-60 390C140 390 52 100 290 100S458 345 685 235" stroke="#ffdf61" stroke-width="4" stroke-dasharray="22 16"/>
+          </svg>
+          <div class="lesson-stage">
+            <div class="lesson-laptop" aria-hidden="true"></div>
+            <div class="lesson-screen"><img src="/images/locations/lesson-class.webp" alt="Преподаватель объясняет теорию ученикам в классе автошколы" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <figcaption>
+          <span class="lesson-local">Класс на Алеутской, 11</span>
+          <span class="lesson-remote">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 8q9-8 18 0"/><path d="M6 12q6-5.5 12 0"/><path d="M9 16q3-3 6 0"/><path d="M12 20h.01"/>
+            </svg>
+            Теория онлайн
+          </span>
+        </figcaption>
       </figure>
     </div>
   </div>

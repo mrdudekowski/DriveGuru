@@ -1,3 +1,4 @@
+import { sitePath } from '../src/data/navigation'
 import React from 'react'
 import { usePageContext } from 'vike-react/usePageContext'
 import SiteHeader from '../src/components/SiteHeader'
@@ -11,7 +12,7 @@ import '../src/styles/layout.css'
 
 export default function Layout({ children }) {
   const pageContext = usePageContext()
-  const urlPathname = pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/')
+  const urlPathname = sitePath(pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/'))
   const showMobileNav = hasMobileBottomNav(urlPathname)
 
   return <>

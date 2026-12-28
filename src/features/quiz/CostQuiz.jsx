@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { questions } from './questions'
 import { calculatePrice } from './calculatePrice'
-import { categoryBPrices, paymentPlan } from '../../content/prices'
+import { categoryBPrices, paymentPlan, practiceText } from '../../content/prices'
 import LeadForm from '../lead/LeadForm'
 import './CostQuiz.css'
 
@@ -20,7 +20,7 @@ function QuizResult({ answers, onBack }) {
     <p className="cost-quiz__amount">{formatPrice(result.amount)}</p>
     <dl className="cost-quiz__facts">
       <div><dt>Коробка передач</dt><dd>{gearboxLabels[answers.box]}</dd></div>
-      <div><dt>Практика</dt><dd>{selected.practiceHours === null ? 'Количество часов уточним перед договором' : `${selected.practiceHours} часов на ${result.packageKey === 'manual' ? 'механике' : 'автомате'}`}</dd></div>
+      <div><dt>Практика</dt><dd>{practiceText(selected)}</dd></div>
     </dl>
     {undecidedBeginner && <p className="cost-quiz__clarification">Сейчас рассчитан пакет на автомате: {formatPrice(result.amount)}, {selected.practiceHours} часов практики. На механике: {formatPrice(manual.amount)}, {manual.practiceHours} часов. Поможем выбрать коробку перед записью.</p>}
     <ul className="cost-quiz__inclusions">{result.inclusions.map(inclusion => <li key={inclusion}>{inclusion}</li>)}</ul>

@@ -13,6 +13,7 @@
   width: 100%;
   min-width: 0;
   aspect-ratio: var(--training-story-carousel-ratio);
+  min-height: 23rem;
   overflow: hidden;
   border: var(--border-width) solid var(--color-divider);
   border-radius: var(--radius-card);
@@ -39,7 +40,7 @@
 .home-page #etapy .training-story__image::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(10 12 13 / 8%) 10%, rgb(10 12 13 / 16%) 35%, rgb(10 12 13 / 78%) 100%);
+  background: linear-gradient(180deg, rgb(10 12 13 / 14%) 0%, rgb(10 12 13 / 65%) 48%, rgb(10 12 13 / 86%) 100%);
   content: '';
 }
 .home-page #etapy .training-story__image img {
@@ -55,7 +56,7 @@
 .home-page #etapy .training-story__overlay {
   position: absolute;
   z-index: 1;
-  inset: auto 0 5.75rem;
+  inset: auto 0 calc(5.75 * var(--scene-unit));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -67,7 +68,7 @@
   max-width: 20ch;
   margin: 0;
   color: var(--color-paper);
-  font-size: clamp(3rem, 6.2vw, 6.5rem);
+  font-size: clamp(calc(3 * var(--type-unit)), calc(6.2 * var(--type-vw)), calc(6.5 * var(--type-unit)));
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -75,7 +76,7 @@
   max-width: 48ch;
   margin: 0;
   color: rgb(247 246 241 / 88%);
-  font-size: clamp(1.125rem, 2vw, 1.75rem);
+  font-size: clamp(calc(1.125 * var(--type-unit)), calc(2 * var(--type-vw)), calc(1.75 * var(--type-unit)));
   line-height: 1.5;
 }
 .home-page #etapy .training-story__controls {
@@ -91,16 +92,16 @@
 }
 .home-page #etapy .training-story__progress {
   display: flex;
-  flex: 0 1 clamp(12rem, 32vw, 30rem);
-  max-width: 30rem;
+  flex: 0 1 clamp(calc(12 * var(--scene-unit)), 32vw, calc(30 * var(--scene-unit)));
+  max-width: calc(30 * var(--scene-unit));
   gap: var(--space-2);
   min-width: 0;
 }
 .home-page #etapy .training-story__progress-button {
   display: grid;
   flex: 1 1 0;
-  min-width: 2rem;
-  min-height: 2.75rem;
+  min-width: calc(2 * var(--scene-unit));
+  min-height: calc(2.75 * var(--scene-unit));
   align-items: center;
   padding: 0;
   border: 0;
@@ -128,8 +129,8 @@
 .home-page #etapy .training-story__arrows { display: flex; flex: 0 0 auto; gap: var(--space-2); }
 .home-page #etapy .training-story__arrow {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: calc(2.75 * var(--scene-unit));
+  height: calc(2.75 * var(--scene-unit));
   place-items: center;
   padding: 0;
   border: 1px solid rgb(247 246 241 / 55%);
@@ -140,8 +141,8 @@
   transition: color var(--control-transition-duration) var(--transition-easing), background-color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing);
 }
 .home-page #etapy .training-story__arrow:hover { border-color: var(--color-yellow); background: var(--color-yellow); color: var(--color-graphite); }
-.home-page #etapy .training-story__arrow svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.home-page #etapy .training-story__carousel :focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 3px; }
+.home-page #etapy .training-story__arrow svg { width: calc(1.125 * var(--scene-unit)); height: calc(1.125 * var(--scene-unit)); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.home-page #etapy .training-story__carousel :focus-visible { outline: 2px solid var(--color-yellow); outline-offset: calc(0.1875 * var(--scene-unit)); }
 
 @keyframes training-story-progress {
   from { transform: scaleX(0); }
@@ -150,19 +151,31 @@
 
 @media (max-width: 47.999rem) {
   .home-page #etapy .training-story { row-gap: var(--space-6); }
-  .home-page #etapy .training-story__carousel { aspect-ratio: var(--training-story-carousel-ratio-mobile); }
-  .home-page #etapy .training-story__overlay { inset-block-end: 5rem; gap: var(--space-2); padding: var(--space-6) var(--space-4); }
-  .home-page #etapy .training-story__overlay h3 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
-  .home-page #etapy .training-story__overlay p { max-width: 34ch; font-size: clamp(1rem, 4.2vw, 1.125rem); line-height: 1.35; }
+  .home-page #etapy .training-story__carousel { aspect-ratio: var(--training-story-carousel-ratio-mobile); min-height: 22rem; }
+  .home-page #etapy .training-story__image::after { background: linear-gradient(#0002, #000b 40%, #000c); }
+  .home-page #etapy .training-story__overlay { inset-block-end: calc(5 * var(--scene-unit)); gap: var(--space-2); padding: var(--space-6) var(--space-4); }
+  .home-page #etapy .training-story__overlay h3 { font-size: clamp(calc(2 * var(--type-unit)), calc(8.8 * var(--type-vw)), calc(2.75 * var(--type-unit))); }
+  .home-page #etapy .training-story__overlay p { max-width: 34ch; font-size: clamp(calc(1 * var(--type-unit)), calc(4.2 * var(--type-vw)), calc(1.125 * var(--type-unit))); line-height: 1.35; }
   .home-page #etapy .training-story__controls { right: var(--space-4); bottom: var(--space-3); left: var(--space-4); gap: var(--space-3); }
-  .home-page #etapy .training-story__progress { flex-basis: clamp(9rem, 44vw, 14rem); gap: .375rem; }
-  .home-page #etapy .training-story__progress-button { min-width: 1.25rem; min-height: 2.75rem; }
-  .home-page #etapy .training-story__arrows { gap: .375rem; }
-  .home-page #etapy .training-story__arrow { width: 2.5rem; height: 2.5rem; }
+  .home-page #etapy .training-story__progress { flex-basis: clamp(calc(9 * var(--scene-unit)), 44vw, calc(14 * var(--scene-unit))); gap: calc(0.375 * var(--scene-unit)); }
+  .home-page #etapy .training-story__progress-button { min-width: calc(1.25 * var(--scene-unit)); min-height: calc(2.75 * var(--scene-unit)); }
+  .home-page #etapy .training-story__arrows { gap: calc(0.375 * var(--scene-unit)); }
+  .home-page #etapy .training-story__arrow { width: calc(2.5 * var(--scene-unit)); height: calc(2.5 * var(--scene-unit)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-page #etapy .training-story__slide,
   .home-page #etapy .training-story__arrow { transition: none; }
   .home-page #etapy .training-story__progress-button.is-progressing .training-story__progress-fill { animation: none; }
+}
+@media (width >= 40rem) and (width < 48rem) {
+  .home-page #etapy .training-story__overlay h3 { font-size: clamp(calc(3 * var(--type-unit)), calc(6.2 * var(--type-vw)), calc(6.5 * var(--type-unit))); }
+}
+
+.home-page #etapy [data-training-pause]:not([data-paused="true"]) .play-symbol,
+.home-page #etapy [data-training-pause][data-paused="true"] .pause-symbol { display: none; }
+.home-page #etapy .training-story__arrow { min-width: 44px; min-height: 44px; }
+@media (max-width: 24rem) {
+  .home-page #etapy .training-story__controls { gap: var(--space-2); }
+  .home-page #etapy .training-story__progress-button { min-width: 0; }
 }

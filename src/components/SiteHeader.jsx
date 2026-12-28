@@ -1,95 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { usePageContext } from 'vike-react/usePageContext'
-import { primaryNavigation, secondaryNavigationGroups, mapNavigation, headerCtaLink, isActiveRoute } from '../data/navigation'
+import { primaryNavigation, secondaryNavigationGroups, mapNavigation, headerCtaLink as defaultCta, isActiveRoute, sitePath } from '../data/navigation'
 import FloatingContactActions from './FloatingContactActions'
 import './SiteHeader.css'
 
 const menuBackgroundSelector = 'main, footer, .mobile-bottom-nav, .cookie-consent, .skip-link'
-
-function getColorLuminance(color) {
-  const channels = color.match(/[\d.]+/g)?.map(Number)
-  if (!channels || channels.length < 3 || (channels[3] ?? 1) < 0.9) return null
-  const [red, green, blue] = channels.slice(0, 3).map((channel) => {
-    const normalized = channel / 255
-    return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4
-  })
-  return red * 0.2126 + green * 0.7152 + blue * 0.0722
-}
-
-function getImageLuminance(image, x, y) {
-  if (!(image instanceof HTMLImageElement) || !image.complete || !image.naturalWidth) return null
-  try {
-    const rect = image.getBoundingClientRect()
-    const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = 1
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) return null
-    const objectFit = getComputedStyle(image).objectFit
-    const scale = objectFit === 'contain'
-      ? Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight)
-      : objectFit === 'cover'
-        ? Math.max(rect.width / image.naturalWidth, rect.height / image.naturalHeight)
-        : 1
-    const renderedWidth = objectFit === 'fill' ? rect.width : image.naturalWidth * scale
-    const renderedHeight = objectFit === 'fill' ? rect.height : image.naturalHeight * scale
-    const objectPosition = getComputedStyle(image).objectPosition.match(/[\d.]+%/g)?.map((value) => parseFloat(value) / 100) ?? [0.5, 0.5]
-    const left = rect.left + (rect.width - renderedWidth) * (objectPosition[0] ?? 0.5)
-    const top = rect.top + (rect.height - renderedHeight) * (objectPosition[1] ?? 0.5)
-    const sourceX = Math.max(0, Math.min(image.naturalWidth - 1, Math.floor((x - left) * image.naturalWidth / renderedWidth)))
-    const sourceY = Math.max(0, Math.min(image.naturalHeight - 1, Math.floor((y - top) * image.naturalHeight / renderedHeight)))
-    context.drawImage(image, sourceX, sourceY, 1, 1, 0, 0, 1, 1)
-    const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data
-    if (alpha < 230) return null
-    return getColorLuminance(`rgb(${red} ${green} ${blue})`)
-  } catch {
-    // Cross-origin or not-yet-decodable images fall back to their surface color.
-    return null
-  }
-}
-
-function getGradientLuminance(backgroundImage) {
-  const colors = backgroundImage.match(/rgba?\([^)]+\)/g) ?? []
-  const luminances = colors.map(getColorLuminance).filter((value) => value !== null)
-  return luminances.length ? luminances.reduce((sum, value) => sum + value, 0) / luminances.length : null
-}
-
-function getSurfaceAtPoint(x, y, header) {
-  const elements = document.elementsFromPoint?.(x, y) ?? [document.elementFromPoint?.(x, y)].filter(Boolean)
-  const element = elements.find((candidate) => !header.contains(candidate) && !candidate.closest('.site-header__menu'))
-  if (!element) return null
-
-  const image = element instanceof HTMLImageElement ? element : element.closest('img')
-  const imageLuminance = image ? getImageLuminance(image, x, y) : null
-  if (imageLuminance !== null) return imageLuminance < 0.42
-
-  const declaredSurface = element.closest('[data-home-surface="dark"], [data-home-surface="light"], [data-surface="dark"], [data-surface="light"]')
-  if (declaredSurface) {
-    const surface = declaredSurface.dataset.homeSurface ?? declaredSurface.dataset.surface
-    return surface === 'dark'
-  }
-
-  for (let ancestor = element; ancestor && ancestor !== document.documentElement; ancestor = ancestor.parentElement) {
-    const luminance = getColorLuminance(getComputedStyle(ancestor).backgroundColor)
-    if (luminance !== null) return luminance < 0.42
-  }
-  for (let ancestor = element; ancestor && ancestor !== document.documentElement; ancestor = ancestor.parentElement) {
-    const luminance = getGradientLuminance(getComputedStyle(ancestor).backgroundImage)
-    if (luminance !== null) return luminance < 0.42
-  }
-  return null
-}
-
-function getHeaderSurface(header) {
-  const rect = header.getBoundingClientRect()
-  const homeHero = document.querySelector('.home-page .home-zone:first-child .source-content .hero')
-  const homeHeroRect = homeHero?.getBoundingClientRect()
-  if (homeHeroRect && homeHeroRect.top < rect.bottom && homeHeroRect.bottom > rect.top) return 'dark'
-  const y = Math.min(window.innerHeight - 1, Math.max(0, rect.top + rect.height / 2))
-  const points = [0.18, 0.38, 0.62, 0.82].map((ratio) => getSurfaceAtPoint(rect.left + rect.width * ratio, y, header))
-    .filter((value) => value !== null)
-  if (!points.length) return document.querySelector('.home-page')?.dataset.surface === 'dark' ? 'dark' : 'light'
-  return points.filter(Boolean).length > points.length / 2 ? 'dark' : 'light'
-}
 
 function lockMenuBackground(panel) {
   const bodyStyle = document.body.style
@@ -157,7 +72,7 @@ function NavigationLinks({ links, pathname, hash = '', setHash, onNavigate }) {
     target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
     aria-current={!external ? (isActiveRoute(pathname, href, hash) || undefined) : undefined}
     onClick={(event) => {
-      const [targetPath, fragment] = href.split('#', 2)
+      const [targetPath, fragment] = sitePath(href).split('#', 2)
       if (!external && fragment && (targetPath || '/') === pathname) setHash?.(`#${fragment}`)
       onNavigate?.({ href, targetPath: external ? null : (targetPath || '/'), fragment, event })
     }}>{icon && <img className="site-header__menu-link-icon" src={icon} alt="" loading="lazy" />}{label}</a>)
@@ -165,12 +80,15 @@ function NavigationLinks({ links, pathname, hash = '', setHash, onNavigate }) {
 
 export default function SiteHeader() {
   const pageContext = usePageContext()
-  const urlPathname = pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/')
+  const urlPathname = sitePath(pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/'))
   const normalizedPath = urlPathname.replace(/\/+$/, '') || '/'
-  const normalizedBasePath = (import.meta.env?.BASE_URL || '/DriveGuru/').replace(/\/+$/, '') || '/'
-  const isHomePage = normalizedPath === '/' || normalizedPath === normalizedBasePath
+  const isHomePage = normalizedPath === '/'
+  const headerCtaLink = normalizedPath.endsWith('/stoimost')
+    ? { href: '/kontakty/#request', label: 'Помочь с выбором' }
+    : isHomePage ? { href: '/kontakty/#request', label: 'Записаться' } : defaultCta
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuPresent, setMenuPresent] = useState(false)
+  const [footerAtTop, setFooterAtTop] = useState(false)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const [isPhoneMenu, setIsPhoneMenu] = useState(false)
   const [isPrimaryNavHidden, setIsPrimaryNavHidden] = useState(false)
@@ -178,7 +96,6 @@ export default function SiteHeader() {
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
   ))
   const [hash, setHash] = useState('')
-  const [surface, setSurface] = useState('light')
   const [isCompact, setIsCompact] = useState(false)
   const menuButton = useRef(null)
   const backToTopButton = useRef(null)
@@ -197,17 +114,22 @@ export default function SiteHeader() {
       return undefined
     }
 
-    const section = document.querySelector('.home-page #etapy')
+    const footer = document.querySelector('.site-footer')
+    const hero = document.querySelector('.home-page #top')
     const headerElement = header.current
-    if (!section || !headerElement) return undefined
+    if (!hero || !headerElement) return undefined
 
     let updateFrame = null
     const updateHeaderVisibility = () => {
       updateFrame = null
-      const sectionTop = section.getBoundingClientRect().top
-      const viewportHeight = window.innerHeight
-      const headerFadeEnd = 76
-      const nextHidden = window.scrollY > 1 && sectionTop <= viewportHeight * (1 - headerFadeEnd / 100)
+      const heroBottom = hero.getBoundingClientRect().bottom
+      setFooterAtTop(Boolean(footer && footer.getBoundingClientRect().top <= headerElement.getBoundingClientRect().bottom))
+      const nextHidden = window.scrollY > 1 && heroBottom <= window.innerHeight * .65
+      if (nextHidden) {
+        const range = document.documentElement.scrollHeight - window.innerHeight
+        const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
+        backToTopButton.current?.style.setProperty('--page-progress', progress.toFixed(4))
+      }
       if (nextHidden && !menuPresent && headerElement.contains(document.activeElement)) {
         headerTransitionFocus.current = 'arrow'
       } else if (!nextHidden && document.activeElement === backToTopButton.current) {
@@ -220,10 +142,13 @@ export default function SiteHeader() {
     }
 
     updateHeaderVisibility()
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleHeaderVisibilityUpdate) : null
+    resizeObserver?.observe(document.body)
     window.addEventListener('scroll', scheduleHeaderVisibilityUpdate, { passive: true })
     window.addEventListener('resize', scheduleHeaderVisibilityUpdate)
     return () => {
       if (updateFrame !== null) window.cancelAnimationFrame(updateFrame)
+      resizeObserver?.disconnect()
       window.removeEventListener('scroll', scheduleHeaderVisibilityUpdate)
       window.removeEventListener('resize', scheduleHeaderVisibilityUpdate)
     }
@@ -350,30 +275,6 @@ export default function SiteHeader() {
   }, [urlPathname])
 
   useEffect(() => {
-    const syncSurface = () => setSurface(getHeaderSurface(header.current))
-    let frame = 0
-    const scheduleSync = () => {
-      if (frame) return
-      const requestFrame = window.requestAnimationFrame?.bind(window) ?? ((callback) => window.setTimeout(callback, 0))
-      frame = requestFrame(() => {
-        frame = 0
-        syncSurface()
-      })
-    }
-    syncSurface()
-    window.addEventListener('scroll', scheduleSync, { passive: true })
-    window.addEventListener('resize', scheduleSync)
-    return () => {
-      window.removeEventListener('scroll', scheduleSync)
-      window.removeEventListener('resize', scheduleSync)
-      if (frame) {
-        if (window.cancelAnimationFrame) window.cancelAnimationFrame(frame)
-        else window.clearTimeout(frame)
-      }
-    }
-  }, [urlPathname])
-
-  useEffect(() => {
     if (!menuPresent) return undefined
     const panel = menuPanel.current
     const restoreBackground = isPhoneMenu ? lockMenuBackground(panel) : () => {}
@@ -386,7 +287,7 @@ export default function SiteHeader() {
         return
       }
       if (!isPhoneMenu || event.key !== 'Tab') return
-      const focusable = [...panel.querySelectorAll('a[href], button:not([disabled])'), menuButton.current].filter(Boolean)
+      const focusable = [menuButton.current, ...panel.querySelectorAll('a[href], button:not([disabled])')].filter(Boolean)
       const first = focusable[0]
       const last = focusable.at(-1)
       const current = document.activeElement
@@ -457,8 +358,7 @@ export default function SiteHeader() {
   }
 
   function returnToTop() {
-    if (prefersReducedMotion) window.scrollTo(0, 0)
-    else window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' })
   }
 
   function navigateFromMenu({ href, event }) {
@@ -472,7 +372,17 @@ export default function SiteHeader() {
     }
     event?.preventDefault()
     beginMenuClose()
-    if (!destination.hash) return
+    if (!destination.hash) {
+      focusAfterClose.current = () => {
+        document.querySelector('main')?.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      }
+      return
+    }
+    if (window.location.hash !== destination.hash) {
+      window.history.pushState(window.history.state, '', destination)
+      setHash(destination.hash)
+    }
     const targetId = decodeURIComponent(destination.hash.slice(1))
     const target = document.getElementById(targetId)
     if (!target) return
@@ -484,11 +394,11 @@ export default function SiteHeader() {
   }
 
   const isWideMenu = !isPhoneMenu && !isPrimaryNavHidden && !isCompact
-  const addressLink = primaryNavigation.find(({ label }) => label === 'Адреса')
+  const addressLink = { href: '/kontakty/#adresa', label: 'Класс и автодром' }
   const menuSections = isWideMenu
-    ? [...secondaryNavigationGroups, { label: 'Адреса', links: mapNavigation }]
+    ? [...secondaryNavigationGroups, { label: 'Адреса', links: [addressLink, ...mapNavigation] }]
     : [
-      { label: 'Основное', links: primaryNavigation.filter(({ label }) => label !== 'Адреса') },
+      { label: 'Основное', links: primaryNavigation },
       { label: 'Адреса', links: [addressLink, ...mapNavigation] },
       ...secondaryNavigationGroups,
     ]
@@ -538,14 +448,18 @@ export default function SiteHeader() {
             </ul>
           </section>)}
         </div></nav>
-        {isPhoneMenu && <a className="button-primary site-header__menu-cta" href={headerCtaLink.href} inert={!menuOpen}>{headerCtaLink.label}</a>}
+        {isPhoneMenu && <a className="button-primary site-header__menu-cta" href={headerCtaLink.href} inert={!menuOpen} onClick={event => navigateFromMenu({ href: headerCtaLink.href, event })}>{headerCtaLink.label}</a>}
       </div>
     </div>
   </header>
-  <FloatingContactActions headerRef={header} menuPresent={menuPresent} raised={isHeaderDismissed} />
+  {normalizedPath !== '/kontakty' && <FloatingContactActions headerRef={header} menuPresent={menuPresent || footerAtTop} raised={isHeaderDismissed} />}
   <button ref={backToTopButton} className={`site-header__back-to-top${isHeaderDismissed ? ' site-header__back-to-top--visible' : ''}`} type="button"
     aria-label="Наверх" aria-hidden={!isHeaderDismissed || undefined} inert={!isHeaderDismissed} onClick={returnToTop}>
-    <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false"><path d="M4 27 24 7 44 27" /></svg>
+    <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+      <circle className="back-top-track" cx="26" cy="26" r="22" />
+      <circle className="back-top-progress" cx="26" cy="26" r="22" pathLength="1" transform="rotate(-90 26 26)" />
+      <path d="M26 35V17m-8 8 8-8 8 8" />
+    </svg>
   </button>
   </>
 }

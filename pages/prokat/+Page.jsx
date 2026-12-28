@@ -5,6 +5,6 @@ import rental from '../../src/content/source-sections/prokat.html?raw'
 import './prokat-page.css'
 
 export default function Page() {
-  useConfig()({ title: 'Мы настолько уверены в своих, что даём им ключи от своей машины' })
+  useConfig()({ title: 'Прокат автомобиля для выпускников без стажа | Драйв Гуру' })
   return <div className="source-page rental-page"><SourceSection html={rental} headingPlan="rental-lead" /></div>
 }

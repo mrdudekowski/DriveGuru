@@ -1,22 +1,32 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import SourceSection from '../../src/components/SourceSection'
 import { attachTrainingCarousel } from './trainingCarousel.js'
+import GraduateVideoFeature from './GraduateVideoFeature'
 import top from '../../src/content/source-sections/top.html?raw'
 import pochemu from '../../src/content/source-sections/pochemu.html?raw'
 import etapy from '../../src/content/source-sections/etapy.html?raw'
 import online from '../../src/content/source-sections/online.html?raw'
-import ceny from '../../src/content/source-sections/ceny.html?raw'
-import otzyvy from '../../src/content/source-sections/otzyvy.html?raw'
+import PricingSection from './PricingSection'
 import team from '../../src/content/source-sections/team.html?raw'
 import { founder } from '../../src/content/brand'
 import drug from '../../src/content/source-sections/drug.html?raw'
 import finalCta from '../../src/content/source-sections/final-cta.html?raw'
 import './HomeHero.css'
+import './ReferralBanner.css'
 import './HomeTeam.css'
 import './WhySection.css'
 import './TrainingStory.css'
 import './OnlineStory.css'
 import './PriceSection.css'
+import './TrialDriveFeature.css'
+import ContractBanner from './ContractBanner'
+
+function responsiveWebp(src, sizes, deferred = false) {
+  const base = src.slice(0, -4)
+  const candidates = [480, 960, 1640].map(width => `${base}-${width}.webp ${width}w`).join(', ')
+  const prefix = deferred ? 'data-' : ''
+  return `sizes="${sizes}" ${prefix}srcset="${candidates}" ${prefix}src="${base}-960.webp"`
+}
 
 function decorateWhySection(markup) {
   const imagePaths = [
@@ -25,19 +35,25 @@ function decorateWhySection(markup) {
     '/assets/images/generated/why/why-practice-ground.webp',
     '/assets/images/generated/why/why-first-aid-training.webp',
     '/assets/images/generated/why/why-car-keys.webp',
+    '/assets/images/generated/why/why-guru-nearby-phone-console-1x1.webp',
     '/assets/images/generated/why/why-schedule-calendar-highlighted.png',
   ]
-  const names = ['instructors', 'district', 'practice', 'first-aid', 'rental', 'schedule']
+  const names = ['instructors', 'district', 'practice', 'first-aid', 'rental', 'guru', 'schedule']
   let index = 0
   const decorated = markup
     .replace('<div class="feats">', '<div class="feats why-bento">')
     .replace(/<div class="feat">/g, opening => {
       const slot = index++
       if (slot >= names.length) throw new Error('Unexpected extra source benefit in #pochemu')
+      const path = imagePaths[slot]
+      const source = path.endsWith('.png')
+        ? responsiveWebp(path, slot === 0 ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 767px) 100vw, 28vw')
+        : `src="${path}"`
       const media = imagePaths[slot]
-        ? `<figure class="why-card__media" aria-hidden="true"><img src="${imagePaths[slot]}" alt="" loading="lazy" decoding="async"></figure>`
+        ? `<figure class="why-card__media" aria-hidden="true"><img ${source} alt="" loading="lazy" decoding="async"></figure>`
         : '<figure class="why-card__media why-card__media--clock" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="47"/><path d="M60 30v31l22 13"/><path d="M60 7v9M113 60h-9M60 113v-9M7 60h9"/></svg></figure>'
-      return `${opening.replace('class="feat"', `class="feat why-card why-card--${names[slot]}"`)}${media}`
+      const message = names[slot] === 'guru' ? '<span class="why-card__message" aria-hidden="true">Мы на связи</span>' : ''
+      return `${opening.replace('class="feat"', `class="feat why-card why-card--${names[slot]}"`)}${media}${message}`
     })
   let headingIndex = 0
   const withToggles = decorated.replace(/<h3>([\s\S]*?)<\/h3>\s*<p>/g, (_, title) => {
@@ -46,7 +62,7 @@ function decorateWhySection(markup) {
     const plainTitle = title.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
     return `<h3><span>${title}</span><button class="why-card__toggle" type="button" data-why-toggle data-why-title="${plainTitle}" aria-expanded="false" aria-controls="${id}" aria-label="Показать описание: ${plainTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></h3><p id="${id}" aria-hidden="true" inert>`
   })
-  if (index !== names.length) throw new Error(`Expected 6 source benefits in #pochemu, received ${index}`)
+  if (index !== names.length) throw new Error(`Expected ${names.length} source benefits in #pochemu, received ${index}`)
   if (headingIndex !== names.length) throw new Error(`Expected ${names.length} source benefit headings in #pochemu, received ${headingIndex}`)
   return withToggles
 }
@@ -63,8 +79,10 @@ function decorateTrainingSection(markup) {
     const title = sourceContent.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, '').trim()
     if (!title) throw new Error(`Missing title for training step ${slot + 1}`)
     const active = slot === 0
+    const path = imagePaths[slot]
+    const source = path.endsWith('.png') ? responsiveWebp(path, '90vw', true) : `${active ? '' : 'data-'}src="${path}"`
     const content = sourceContent.replace(/<div class="eyebrow">\d+<\/div>/, '')
-    return `<article class="training-story__slide${active ? ' is-active' : ''}" data-training-slide="${slot}" role="group" aria-roledescription="слайд" aria-label="Этап ${slot + 1} из ${sourceSteps.length}: ${title}" aria-hidden="${!active}"${active ? ' aria-current="step"' : ' inert'}><figure class="training-story__image"><img src="${imagePaths[slot]}" alt="" loading="${active ? 'eager' : 'lazy'}" decoding="async"></figure><div class="training-story__overlay">${content}</div></article>`
+    return `<article class="training-story__slide${active ? ' is-active' : ''}" data-training-slide="${slot}" role="group" aria-roledescription="слайд" aria-label="Этап ${slot + 1} из ${sourceSteps.length}: ${title}" aria-hidden="${!active}"${active ? ' aria-current="step"' : ' inert'}><figure class="training-story__image"><img ${source} alt="" loading="lazy" decoding="async"></figure><div class="training-story__overlay">${content}</div></article>`
   }).join('')
   const progress = sourceSteps.map(([, sourceContent], slot) => {
     const title = sourceContent.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, '').trim()
@@ -75,94 +93,11 @@ function decorateTrainingSection(markup) {
     .replace('<ol class="feats training-steps">', '<div class="training-story__carousel" role="region" aria-label="Этапы обучения" aria-roledescription="карусель"><div class="training-story__slides">')
     .replace(/<li class="feat">[\s\S]*?<\/li>/g, () => '')
     .replace('<div class="training-story__slides">', `<div class="training-story__slides">${slides}`)
-    .replace('</ol>', `<div class="training-story__controls"><div class="training-story__progress" aria-label="Этапы обучения">${progress}</div><div class="training-story__arrows"><button class="training-story__arrow" type="button" data-training-prev aria-label="Предыдущий этап"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7-7m-7 7 7 7"/></svg></button><button class="training-story__arrow" type="button" data-training-next aria-label="Следующий этап"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg></button></div></div></div>`)
-}
-
-function decorateOnlineSection(markup) {
-  let formatCount = 0
-  const decorated = markup
-    .replace('class="online-card"', 'class="online-card online-story"')
-    .replace('class="online-copy"', 'class="online-copy online-story__copy"')
-    .replace('<div class="eyebrow">', '<div class="eyebrow online-story__eyebrow">')
-    .replace(/<h2 style="[^"]*">/, '<h2 class="online-story__title">')
-    .replace(/<p style="[^"]*">(?=Помимо очного обучения)/, '<p class="online-story__intro">')
-    .replace('<figure class="online-photo">', '<figure class="online-photo online-story__photo">')
-    .replace('<div class="online-grid">', '<div class="online-grid online-story__modes">')
-    .replace(/<div class="oitem">/g, () => {
-      const format = formatCount++ === 0 ? 'in-person' : 'online'
-      return `<div class="oitem online-story__mode" data-learning-format="${format}">`
-    })
-  if (formatCount !== 2) throw new Error(`Expected 2 online learning formats, received ${formatCount}`)
-  return decorated
-}
-
-function takeElementByClass(markup, tagName, className) {
-  const marker = `<${tagName} class="${className}"`
-  const start = markup.indexOf(marker)
-  if (start < 0) throw new Error(`Missing pricing block: ${className}`)
-  const openEnd = markup.indexOf('>', start) + 1
-  const tags = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'g')
-  tags.lastIndex = openEnd
-  let depth = 1
-  let match
-  while ((match = tags.exec(markup))) {
-    if (match[0].startsWith(`</${tagName}`)) depth -= 1
-    else if (!match[0].endsWith('/>')) depth += 1
-    if (depth === 0) {
-      const end = tags.lastIndex
-      return { element: markup.slice(start, end), rest: markup.slice(0, start) + markup.slice(end) }
-    }
-  }
-  throw new Error(`Unclosed pricing block: ${className}`)
-}
-
-function decoratePricingSection(markup) {
-  let benefitCount = 0
-  let decorated = markup
-    .replace('<div class="wrap">', '<div class="wrap pricing-story">')
-    .replace('<div class="sec-head">', '<div class="sec-head pricing-story__intro">')
-    .replace('<div class="pgrid" id="paymentBenefits" style="max-width:880px;margin:0 auto 32px">', '<div class="pricing-story__benefits" id="paymentBenefits" role="group" aria-label="Дополнительные условия оплаты">')
-    .replace('<div class="box-switch">', '<div class="box-switch pricing-story__switch" role="group" aria-label="Выбор коробки передач">')
-    .replace('<div class="prices">', '<div class="prices pricing-story__offers">')
-    .replace('<div class="starts starts-wide" id="startsPrice"', '<div class="starts starts-wide pricing-story__starts" id="startsPrice"')
-    .replace('<p class="price-note">', '<p class="price-note pricing-story__note">')
-  decorated = decorated
-    .replace(/<button id="btnAKPP"[^>]*>[\s\S]*?<\/button>/, '<button id="btnAKPP" type="button" aria-pressed="false"><span class="pricing-story__choice-name">Автомат</span><span class="pricing-story__choice-detail">АКПП · автоматическая коробка передач</span></button>')
-    .replace(/<button id="btnMKPP"[^>]*>[\s\S]*?<\/button>/, '<button id="btnMKPP" type="button" aria-pressed="false"><span class="pricing-story__choice-name">Механика</span><span class="pricing-story__choice-detail">МКПП · механическая коробка передач</span></button>')
-
-  decorated = decorated.replace(/<div class="pay-callout">[\s\S]*?<b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span>[\s\S]*?<\/div>\s*<\/div>/, (_, title, body) => {
-    benefitCount += 1
-    return `<div class="pay-callout price-faq" data-price-faq><button class="price-faq__summary" data-price-faq-trigger type="button" aria-expanded="false" aria-controls="pricing-benefit-${benefitCount}"><span class="price-faq__icon price-faq__icon--currency" aria-hidden="true">₽</span><span class="price-faq__title" role="heading" aria-level="3">${title}</span><span class="price-faq__chevron" aria-hidden="true"></span></button><div class="price-faq__body" data-price-faq-panel id="pricing-benefit-${benefitCount}" aria-hidden="true" inert><p>${body}</p></div></div>`
-  })
-  decorated = decorated.replace(/<div class="pitem">\s*(<svg[\s\S]*?<\/svg>)\s*<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>\s*<\/div>/g, (_, icon, title, body) => {
-    benefitCount += 1
-    return `<div class="pitem price-faq" data-price-faq><button class="price-faq__summary" data-price-faq-trigger type="button" aria-expanded="false" aria-controls="pricing-benefit-${benefitCount}"><span class="price-faq__icon" aria-hidden="true">${icon}</span><span class="price-faq__title" role="heading" aria-level="3">${title}</span><span class="price-faq__chevron" aria-hidden="true"></span></button><div class="price-faq__body" data-price-faq-panel id="pricing-benefit-${benefitCount}" aria-hidden="true" inert><p>${body}</p></div></div>`
-  })
-  if (benefitCount !== 3) throw new Error(`Expected 3 pricing support accordions, received ${benefitCount}`)
-
-  const wrapper = takeElementByClass(decorated, 'div', 'wrap pricing-story')
-  let content = wrapper.element.slice(wrapper.element.indexOf('>') + 1, -6)
-  const intro = takeElementByClass(content, 'div', 'sec-head pricing-story__intro')
-  content = intro.rest
-  const switcher = takeElementByClass(content, 'div', 'box-switch pricing-story__switch')
-  content = switcher.rest
-  const offers = takeElementByClass(content, 'div', 'prices pricing-story__offers')
-  content = offers.rest
-  const installment = takeElementByClass(content, 'div', 'pay-callout price-faq')
-  content = installment.rest
-  const benefits = takeElementByClass(content, 'div', 'pricing-story__benefits')
-  content = benefits.rest
-  const starts = takeElementByClass(content, 'div', 'starts starts-wide pricing-story__starts')
-  content = starts.rest
-  const note = takeElementByClass(content, 'p', 'price-note pricing-story__note')
-  const support = `<div class="pricing-story__support">${installment.element}${benefits.element}${note.element}<a class="pricing-story__advice-link" href="/sovety/">Советы начинающим <span aria-hidden="true">↗</span></a></div>`
-  const selectorArea = `<div class="pricing-story__selector-area">${switcher.element}<div class="pricing-story__offers-reveal">${offers.element}</div></div>`
-  const ordered = `${intro.element}${selectorArea}${support}`
-  return decorated.replace(wrapper.element, `<div class="wrap pricing-story">${ordered}</div>`)
+    .replace('</ol>', `<div class="training-story__controls"><div class="training-story__progress" aria-label="Этапы обучения">${progress}</div><div class="training-story__arrows"><button class="training-story__arrow" type="button" data-training-pause aria-label="Приостановить смену слайдов"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-symbol" d="M8 5v14M16 5v14"/><path class="play-symbol" d="M7 4l12 8-12 8z"/></svg></button><button class="training-story__arrow" type="button" data-training-prev aria-label="Предыдущий этап"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7-7m-7 7 7 7"/></svg></button><button class="training-story__arrow" type="button" data-training-next aria-label="Следующий этап"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg></button></div></div></div>`)
 }
 
 function decorateTeamSection(markup) {
-  const profileIds = ['ilya', 'dmitry', 'maxim', 'natalya', 'anastasia', 'anya']
+  const profileIds = ['ilya', 'dmitry', 'maxim', 'natalya', 'anastasia', 'anna', 'irina']
   const founderCard = `<article class="team-founder" aria-labelledby="team-founder-name"><figure class="team-founder__photo"><img src="${founder.portrait}" alt="${founder.alt}" loading="lazy" decoding="async"><figcaption class="team-founder__caption"><div><span class="team-founder__role">${founder.role}</span><h3 id="team-founder-name">${founder.name}</h3></div><a class="team-founder__about" href="/o-shkole/"><span>О школе</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a></figcaption></figure></article>`
   let profileIndex = 0
   const decorated = markup
@@ -174,9 +109,9 @@ function decorateTeamSection(markup) {
       if (!name || !id) throw new Error('Unexpected team card while decorating #team')
       profileIndex += 1
       return card
-        .replace('<div class="tcard">', `<article class="tcard home-team__person" data-team-card="${id}">`)
-        .replace(/<h3>([\s\S]*?)<\/h3>(<div class="role">[\s\S]*?<\/div>)/, (_, heading, role) => `<div class="team-person__heading"><div class="team-person__identity"><h3>${heading}</h3>${role}</div><button class="team-bio-toggle" type="button" data-team-toggle data-team-name="${name}" aria-expanded="false" aria-controls="team-bio-${id}" aria-label="Показать описание ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></div>`)
-        .replace(/<p>([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>\s*$/, `<p class="team-person__bio" id="team-bio-${id}" aria-hidden="true" inert>$1</p></div></article>`)
+        .replace('<div class="tcard">', `<article class="tcard home-team__person" data-team-card="${id}" tabindex="0">`)
+        .replace(/<h3>([\s\S]*?)<\/h3>(<div class="role">[\s\S]*?<\/div>)/, (_, heading, role) => `<button class="team-bio-toggle" type="button" data-team-toggle data-team-name="${name}" aria-expanded="false" aria-controls="team-bio-${id}" aria-label="Показать описание ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button><div class="team-person__copy"><div class="team-person__heading"><div class="team-person__identity"><h3>${heading}</h3>${role}</div></div>`)
+        .replace(/<p>([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>\s*$/, `<div class="team-person__details" inert><p class="team-person__bio" id="team-bio-${id}" aria-hidden="true" inert>$1</p></div></div></div></article>`)
     })
   if (profileIndex !== profileIds.length) throw new Error(`Expected ${profileIds.length} source team profiles, received ${profileIndex}`)
   return decorated
@@ -186,7 +121,6 @@ function composeHomeHero(markup) {
   const trustMatch = markup.match(/\s*<div class="trust-strip">[\s\S]*?<\/div>/)
   let hero = markup
     .replace(/\s*<a href="#quiz" class="start-pill"[\s\S]*?<\/a>/, '')
-    .replace(/<span class="eyebrow h1-city">[\s\S]*?<\/span>\s*/, '')
     .replace('Автошкола со <em>', 'Автошкола со<br class="hero-title-break"> <em>')
     .replace(/\s*<div class="starts" id="startsHero"[\s\S]*?<\/div>/, '')
     .replace(/\s*<div class="trust-strip">[\s\S]*?<\/div>/, '')
@@ -201,18 +135,18 @@ function composeHomeHero(markup) {
 
 export default function Page() {
   const root = useRef(null)
-  const [surface, setSurface] = useState('dark')
-  const [surfaceReady, setSurfaceReady] = useState(false)
-
   useEffect(() => {
     const page = root.current
     if (!page) return undefined
-    if (window.location.hash === '#sovety') {
-      window.location.replace('/sovety/' + window.location.hash)
-      return undefined
+    function followLegacyHash() {
+      if (['#sovet', '#sovety'].includes(window.location.hash)) window.location.replace('/sovety/')
+      if (window.location.hash === '#comments') window.location.replace('#sдали')
     }
-    const zones = [...page.querySelectorAll('[data-home-surface]')]
-    let onlineObserver
+    followLegacyHash()
+    if (window.location.hash === '#online' && window.scrollY === 0) {
+      page.querySelector('#online')?.scrollIntoView({ behavior: 'instant' })
+    }
+    window.addEventListener('hashchange', followLegacyHash)
     let motionObserver
     const motionTargets = [...page.querySelectorAll([
       '#etapy .sec-head',
@@ -248,41 +182,6 @@ export default function Page() {
       }, { threshold: [0, 0.12] })
       motionTargets.forEach(target => motionObserver.observe(target))
     }
-    let surfaceFrame = null
-    let lastScrollY = window.scrollY
-    let activeZoneIndex = null
-    const updateSurface = () => {
-      surfaceFrame = null
-      const center = window.innerHeight / 2
-      const candidateIndex = zones.findIndex(zone => {
-        const bounds = zone.getBoundingClientRect()
-        return bounds.top <= center && bounds.bottom > center
-      })
-      let nextZoneIndex = candidateIndex
-      if (activeZoneIndex !== null && candidateIndex >= 0 && candidateIndex !== activeZoneIndex) {
-        const scrollDelta = window.scrollY - lastScrollY
-        const hysteresis = window.innerHeight * 0.02
-        const candidateBounds = zones[candidateIndex].getBoundingClientRect()
-        if (scrollDelta > 0 && candidateIndex > activeZoneIndex && candidateBounds.top > center - hysteresis) {
-          nextZoneIndex = activeZoneIndex
-        } else if (scrollDelta < 0 && candidateIndex < activeZoneIndex && candidateBounds.bottom < center + hysteresis) {
-          nextZoneIndex = activeZoneIndex
-        }
-      }
-      lastScrollY = window.scrollY
-      if (nextZoneIndex >= 0) {
-        activeZoneIndex = nextZoneIndex
-        const nextSurface = zones[activeZoneIndex].dataset.homeSurface
-        setSurface(currentSurface => currentSurface === nextSurface ? currentSurface : nextSurface)
-      }
-      setSurfaceReady(true)
-    }
-    const scheduleSurfaceUpdate = () => {
-      if (surfaceFrame === null) surfaceFrame = window.requestAnimationFrame(updateSurface)
-    }
-    updateSurface()
-    window.addEventListener('scroll', scheduleSurfaceUpdate, { passive: true })
-    window.addEventListener('resize', scheduleSurfaceUpdate)
     const whyHoverQuery = window.matchMedia?.('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
     const whyClickQuery = window.matchMedia?.('(max-width: 64rem), (hover: none), (pointer: coarse)')
     const whyMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
@@ -363,57 +262,26 @@ export default function Page() {
       }
     })
     const detachTrainingCarousel = attachTrainingCarousel(page.querySelector('#etapy .training-story__carousel'))
-    const onlineStory = page.querySelector('#online .online-story')
-    if (onlineStory) {
-      if ('IntersectionObserver' in window) {
-        onlineObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return
-            onlineStory.classList.add('is-visible')
-            onlineObserver.unobserve(onlineStory)
-          })
-        }, { threshold: 0.18 })
-        onlineObserver.observe(onlineStory)
-      } else onlineStory.classList.add('is-visible')
-    }
-    const pricingAccordions = [...page.querySelectorAll('#ceny [data-price-faq]')]
-    const setPricingAccordionOpen = (accordion, open) => {
-      const trigger = accordion.querySelector('[data-price-faq-trigger]')
-      const panel = accordion.querySelector('[data-price-faq-panel]')
-      if (!trigger || !panel) return
-      accordion.classList.toggle('is-open', open)
-      trigger.setAttribute('aria-expanded', String(open))
-      panel.setAttribute('aria-hidden', String(!open))
-      panel.toggleAttribute('inert', !open)
-    }
-    const togglePricingAccordion = event => {
-      const current = event.currentTarget.closest('[data-price-faq]')
-      const open = event.currentTarget.getAttribute('aria-expanded') !== 'true'
-      pricingAccordions.forEach(accordion => setPricingAccordionOpen(accordion, open && accordion === current))
-    }
-    pricingAccordions.forEach(accordion => accordion.querySelector('[data-price-faq-trigger]')?.addEventListener('click', togglePricingAccordion))
-    const teamMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
     const teamHoverQuery = window.matchMedia?.('(min-width: 64.0625rem) and (hover: hover) and (pointer: fine)')
     const teamToggles = [...page.querySelectorAll('#team [data-team-toggle]')]
     const teamCards = [...page.querySelectorAll('#team [data-team-card]')]
-    const teamCardAnimations = new WeakMap()
+    // Measure only when copy wraps or fonts change, never on pointer movement.
+    const teamSizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        target.closest('[data-team-card]').style.setProperty('--team-details-height', target.offsetHeight + 'px')
+      }
+    })
     const updateTeamCard = (card, updateState) => {
       if (!card) return
-      const elements = [card.querySelector('h3'), card.querySelector('.role'), card.querySelector('.team-person__bio')].filter(Boolean)
-      const before = new Map(elements.map(element => [element, element.getBoundingClientRect().top]))
-      teamCardAnimations.get(card)?.forEach(animation => animation.cancel())
       updateState()
       const expanded = card.classList.contains('is-open') || card.classList.contains('is-hovered') || card.classList.contains('is-focus-revealed')
+      if (expanded === card.classList.contains('is-revealed')) return
+      card.classList.add('has-interacted')
       card.classList.toggle('is-revealed', expanded)
+      card.querySelector('.team-person__details').toggleAttribute('inert', !expanded)
       const panel = card.querySelector('.team-person__bio')
       panel?.setAttribute('aria-hidden', String(!expanded))
       panel?.toggleAttribute('inert', !expanded)
-      const animations = teamMotionQuery?.matches ? animateContentShift(elements, before, expanded, {
-        element: card,
-        open: '--team-title-open-duration',
-        close: '--team-title-close-duration',
-      }) : []
-      teamCardAnimations.set(card, animations)
     }
     const onTeamPointerEnter = event => {
       if (!teamHoverQuery?.matches || event.pointerType === 'touch') return
@@ -434,13 +302,17 @@ export default function Page() {
     teamHoverQuery?.addEventListener('change', resetTeamHover)
     const onTeamFocusIn = event => {
       if (!event.target.matches(':focus-visible')) return
-      updateTeamCard(event.currentTarget, () => event.currentTarget.classList.add('is-focus-revealed'))
+      const card = event.currentTarget
+      updateTeamCard(card, () => card.classList.add('is-focus-revealed'))
     }
     const onTeamFocusOut = event => {
       if (event.relatedTarget && event.currentTarget.contains(event.relatedTarget)) return
       updateTeamCard(event.currentTarget, () => event.currentTarget.classList.remove('is-focus-revealed'))
     }
     teamCards.forEach(card => {
+      const details = card.querySelector('.team-person__details')
+      if (teamSizes) teamSizes.observe(details)
+      else card.style.setProperty('--team-details-height', details.offsetHeight + 'px')
       card.addEventListener('pointerenter', onTeamPointerEnter)
       card.addEventListener('pointerleave', onTeamPointerLeave)
       card.addEventListener('focusin', onTeamFocusIn)
@@ -460,8 +332,7 @@ export default function Page() {
     }
     teamToggles.forEach(button => button.addEventListener('click', toggleTeamBio))
     return () => {
-      if (surfaceFrame !== null) window.cancelAnimationFrame(surfaceFrame)
-      onlineObserver?.disconnect()
+      window.removeEventListener('hashchange', followLegacyHash)
       motionObserver?.disconnect()
       delete page.dataset.motionReady
       motionTargets.forEach(target => {
@@ -472,30 +343,27 @@ export default function Page() {
       whyCardCleanup.forEach(cleanup => cleanup())
       whyHoverQuery?.removeEventListener('change', resetWhyCards)
       whyClickQuery?.removeEventListener('change', resetWhyCards)
-      window.removeEventListener('scroll', scheduleSurfaceUpdate)
-      window.removeEventListener('resize', scheduleSurfaceUpdate)
       detachTrainingCarousel()
-      pricingAccordions.forEach(accordion => accordion.querySelector('[data-price-faq-trigger]')?.removeEventListener('click', togglePricingAccordion))
       teamToggles.forEach(button => button.removeEventListener('click', toggleTeamBio))
+      teamSizes?.disconnect()
       teamHoverQuery?.removeEventListener('change', resetTeamHover)
       teamCards.forEach(card => {
         card.removeEventListener('pointerenter', onTeamPointerEnter)
         card.removeEventListener('pointerleave', onTeamPointerLeave)
         card.removeEventListener('focusin', onTeamFocusIn)
         card.removeEventListener('focusout', onTeamFocusOut)
-        teamCardAnimations.get(card)?.forEach(animation => animation.cancel())
       })
     }
   }, [])
 
   const { hero, why } = composeHomeHero(top)
   const training = decorateTrainingSection(etapy)
-  const onlineStory = decorateOnlineSection(online)
-  const priceStory = decoratePricingSection(ceny)
   const homeTeam = decorateTeamSection(team)
-  return <div className="home-page source-page" data-surface={surface} data-surface-ready={surfaceReady ? 'true' : undefined} ref={root}>
-    <div className="home-zone" data-home-surface="dark"><SourceSection html={hero} /><SourceSection html={why} /></div>
-    <div className="home-zone" data-home-surface="light"><SourceSection html={training} className="home-training-story" /><SourceSection html={onlineStory} /><SourceSection html={priceStory} /></div>
-    <div className="home-zone" data-home-surface="dark"><div id="comments"><SourceSection html={otzyvy} /></div><SourceSection html={homeTeam} /><SourceSection html={drug} /><SourceSection html={finalCta} /></div>
+  return <div className="home-page source-page" ref={root}>
+    <div className="home-zone" data-home-surface="dark"><SourceSection html={hero} /><section className="home-trial-drive" aria-labelledby="trial-drive-title"><div className="home-trial-drive__copy"><p className="home-eyebrow">Попробуй за рулём</p><h2 id="trial-drive-title">Первое занятие с Гуру</h2><p>60 минут на закрытом автодроме — 1 000 ₽. Познакомишься с инструктором и попробуешь управлять машиной. Если решишь идти на курс, эта сумма засчитывается в стоимость обучения.</p></div><a className="btn btn-primary button-primary" href="/kontakty/?service=trial-drive#request">Записаться на пробное вождение <span aria-hidden="true">→</span></a></section><SourceSection html={why} /></div>
+    <div className="home-zone" data-home-surface="light"><SourceSection html={training} className="home-training-story" /><SourceSection html={online} /></div>
+    <div className="home-zone" data-home-surface="dark"><GraduateVideoFeature /></div>
+    <div className="home-zone" data-home-surface="light"><PricingSection /><ContractBanner /></div>
+    <div className="home-zone" data-home-surface="dark"><SourceSection html={homeTeam} /><SourceSection html={finalCta} /><SourceSection html={drug} /></div>
   </div>
 }

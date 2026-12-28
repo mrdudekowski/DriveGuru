@@ -28,11 +28,17 @@
         "Monday",
         "Tuesday",
         "Wednesday",
-        "Thursday",
-        "Friday"
+        "Thursday"
       ],
       "opens": "11:00",
       "closes": "18:30"
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Приём в пятницу и субботу",
+      "value": "11:00–18:30 по предварительному звонку"
     }
   ],
   "sameAs": [
@@ -46,24 +52,6 @@
     "@type": "OfferCatalog",
     "name": "Обучение вождению категории B",
     "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Категория B — для ранее обучавшихся в другой автошколе с опытом, 32 часа вождения",
-        "price": "49000",
-        "priceCurrency": "RUB"
-      },
-      {
-        "@type": "Offer",
-        "name": "Категория B с нуля на автомате (АКПП), 57 часов практики",
-        "price": "69000",
-        "priceCurrency": "RUB"
-      },
-      {
-        "@type": "Offer",
-        "name": "Категория B с нуля на механике (МКПП), 59 часов практики",
-        "price": "71000",
-        "priceCurrency": "RUB"
-      },
       {
         "@type": "Offer",
         "name": "Индивидуальные уроки вождения с инструктором",

@@ -1,0 +1,28 @@
+/* Shared by pricing accordions and contact office hours. */
+.collapse-motion {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-width: 0;
+  overflow: hidden;
+  transition: grid-template-rows var(--card-copy-hide-duration) var(--card-copy-hide-easing),
+    padding-block-end var(--card-copy-hide-duration) var(--card-copy-hide-easing);
+}
+.collapse-motion > * {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--card-copy-hide-duration) var(--card-copy-hide-easing);
+}
+.collapse-motion[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+  transition-duration: var(--card-copy-reveal-duration);
+  transition-timing-function: var(--card-copy-reveal-easing);
+}
+.collapse-motion[aria-hidden="false"] > * {
+  opacity: 1;
+  transition-duration: var(--card-copy-reveal-duration);
+  transition-timing-function: var(--card-copy-reveal-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapse-motion, .collapse-motion > * { transition: none; }
+}

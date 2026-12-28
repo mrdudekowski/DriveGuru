@@ -1,0 +1,93 @@
+.home-page #drug {
+  padding-block: var(--space-6) var(--space-12);
+}
+
+.home-page #drug .referral-banner__link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3.4vw, 64px);
+  border: 1px solid var(--color-card-border-on-dark);
+  border-radius: var(--team-profile-radius);
+  background: #101010;
+  color: var(--color-paper);
+  text-decoration: none;
+}
+
+.home-page #drug img,
+.home-page #drug .referral-banner__link::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  z-index: -2;
+  object-fit: cover;
+  object-position: right 54%;
+}
+
+.home-page #drug .referral-banner__link::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #101010 0%, #101010ed 27%, #10101099 49%, transparent 74%);
+}
+
+.home-page #drug .referral-banner__label {
+  font-size: var(--text-meta-size);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+}
+
+.home-page #drug h2 {
+  margin: 12px 0;
+  font: 700 clamp(36px, 4.4vw, 84px)/1.05 var(--font-display);
+  letter-spacing: -.055em;
+}
+
+.home-page #drug p {
+  max-width: min(48%, 24em);
+  margin: 0;
+  font-size: clamp(16px, 1.45vw, 26px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.home-page #drug strong { color: var(--color-yellow); }
+
+.home-page #drug .referral-banner__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: var(--space-6);
+  padding: .85em 1.4em;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--color-yellow);
+  color: #000;
+  font-size: var(--text-small-size);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page #drug .referral-banner__action span { transition: transform 200ms ease; }
+  .home-page #drug a:is(:hover, :focus-visible) .referral-banner__action span { transform: translate(2px, -2px); }
+}
+
+@media (max-width: 44rem) {
+  .home-page #drug .referral-banner__link {
+    padding: clamp(18px, 5vw, 32px);
+    padding-top: clamp(132px, 40vw, 220px);
+  }
+  .home-page #drug img {
+    height: 68%;
+    object-position: right center;
+  }
+  .home-page #drug .referral-banner__link::before {
+    background: linear-gradient(0deg, #101010 33%, #101010eb 50%, transparent 85%);
+  }
+  .home-page #drug p { max-width: 26em; }
+}

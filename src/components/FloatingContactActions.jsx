@@ -8,7 +8,7 @@ const actions = [
   { id: 'telegram', label: 'Написать в Telegram', href: contactLinks.telegram.href, external: true },
 ]
 
-function ContactIcon({ name }) {
+export function ContactIcon({ name }) {
   if (name === 'phone') {
     return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69a2 2 0 0 1 1.74 2.04Z" />
@@ -26,13 +26,13 @@ function ContactIcon({ name }) {
   </svg>
 }
 
-export default function FloatingContactActions({ headerRef, menuPresent = false, raised = false }) {
+export default function FloatingContactActions({ headerRef, menuPresent = false, raised = false, inline = false }) {
   const actionsRef = useRef(null)
 
   useLayoutEffect(() => {
     const actionsElement = actionsRef.current
     const headerElement = headerRef?.current
-    if (!actionsElement || !headerElement) return undefined
+    if (inline || !actionsElement || !headerElement) return undefined
 
     let updateFrame = null
     function updatePosition() {
@@ -54,9 +54,9 @@ export default function FloatingContactActions({ headerRef, menuPresent = false,
       window.removeEventListener('scroll', schedulePositionUpdate)
       window.removeEventListener('resize', schedulePositionUpdate)
     }
-  }, [headerRef])
+  }, [headerRef, inline])
 
-  return <div ref={actionsRef} className={`floating-contact-actions${raised ? ' floating-contact-actions--raised' : ''}`} role="group" aria-label="Связаться с автошколой" hidden={menuPresent}>
+  return <div ref={actionsRef} className={`floating-contact-actions${inline ? ' floating-contact-actions--inline' : ''}${!inline && raised ? ' floating-contact-actions--raised' : ''}`} role="group" aria-label="Связаться с автошколой" hidden={menuPresent}>
     {actions.map(({ id, label, href, external }) => <a key={id} className="floating-contact-actions__button" href={href}
       aria-label={label} title={label} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
       <ContactIcon name={id} />

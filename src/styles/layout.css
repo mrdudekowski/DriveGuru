@@ -6,31 +6,36 @@
 .site-prose { max-width: var(--text-measure); }
 .site-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
 .site-main { min-height: 50vh; }
+html:has(.site-page-content :focus-visible) { scroll-behavior: auto; }
 .section { padding-block: var(--section-space-desktop); }
-.button-primary {
+.btn, .button-primary {
   display: inline-flex;
+  gap: var(--space-2);
+  text-align: center;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 13px 22px;
+  min-height: calc(2.75 * var(--scene-unit));
+  padding: calc(0.8125 * var(--scene-unit)) calc(1.375 * var(--scene-unit));
   border: 1px solid var(--color-yellow);
   border-radius: var(--radius-pill);
   background: var(--color-yellow);
   color: var(--color-graphite);
-  font-size: 15px;
+  font-size: calc(0.9375 * var(--type-unit));
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
   transition: transform var(--chrome-transition-duration) var(--transition-easing), background-color var(--control-transition-duration) var(--transition-easing), color var(--control-transition-duration) var(--transition-easing);
 }
-.button-primary:hover { transform: translateY(-2px); text-decoration: none; }
-.button-primary:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+.btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
+.action-text { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; }
+.btn:hover, .button-primary:hover { transform: translateY(-2px); text-decoration: none; }
+.btn:focus-visible, .button-primary:focus-visible { outline: 2px solid var(--focus-ring-color, currentColor); outline-offset: 2px; }
 .home-page .home-zone[data-home-surface='dark'] .button-primary:focus-visible { outline-color: var(--focus-ring-on-dark) !important; outline-offset: 2px !important; box-shadow: none !important; }
 .home-page .home-zone[data-home-surface='light'] .button-primary:focus-visible { outline-color: var(--focus-ring-on-light) !important; outline-offset: 2px !important; box-shadow: none !important; }
 
 
-.button-primary:active { transform: scale(.97); }
-.button-primary:disabled { background: transparent; border-color: var(--color-divider); color: var(--color-dark-secondary); cursor: default; text-decoration: none; transform: none; }
+.btn:active, .button-primary:active { transform: scale(.97); }
+.btn:disabled, .button-primary:disabled { background: transparent; border-color: var(--color-divider); color: var(--color-dark-secondary); cursor: default; text-decoration: none; transform: none; }
 .skip-link {
   position: absolute;
   top: var(--space-4);
@@ -49,10 +54,59 @@
     --mobile-nav-height: calc(var(--space-12) + var(--space-2));
     --mobile-nav-reserve: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px) + var(--space-6));
   }
+  html:has(.mobile-bottom-nav:not([data-keyboard-occluded='true'])) {
+    scroll-padding-block-end: var(--mobile-nav-reserve);
+  }
   .site-page-content--with-mobile-nav { padding-block-end: var(--mobile-nav-reserve); }
   .site-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .section { padding-block: var(--section-space-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Shared hierarchy across React pages and migrated source sections. */
+.site-main > :not(.home-page, .policy-page) h1,
+.site-main .training-page #etapy .sec-head h1,
+.site-main .rental-page #prokat h1,
+.site-main .pricing-page .source-content #ceny .pricing-story__intro h1,
+.site-main .home-page .home-zone .source-content :is(#pochemu, #team, #etapy, #ceny, #online) :is(.sec-head, .pricing-story__intro, .online-copy) h2,
+.site-main .home-page :is(#graduate-title, #trial-drive-title, #home-contract-title),
+.site-main .gift-page .gift-section-heading h2,
+.site-main .advice-expanded__header h2 {
+  font-family: var(--font-display);
+  font-size: var(--title-section);
+  font-weight: var(--font-weight-display-section);
+  letter-spacing: -.05em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.site-main > :not(.home-page, .policy-page) h1,
+.site-main .training-page #etapy .sec-head h1,
+.site-main .rental-page #prokat h1,
+.site-main .pricing-page .source-content #ceny .pricing-story__intro h1 {
+  font-size: var(--title-page);
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+.site-main .gift-page .gift-card h3, .site-main .training-page #etapy .training-steps .feat h2,
+.site-main .pricing-page #ceny .pcard h3, .site-main .advice-expanded__article h3 {
+  font-size: var(--title-card);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.site-main :is(.gift-eyebrow,.advice-eyebrow,.team-eyebrow,.offer-eyebrow,.contacts-request__eyebrow,.home-eyebrow,.graduate-videos__eyebrow),
+.site-main .source-content .sec-head .eyebrow {
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  margin-block: 0 var(--space-3);
+}
+@media (width < 48rem) {
+  .site-main :is(.gift-page, .training-page, .pricing-page, .rental-page, .advice-page, .contacts-page) {
+    --page-width: calc(100vw - 2 * var(--page-gutter));
+  }
 }

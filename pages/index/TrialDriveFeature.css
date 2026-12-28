@@ -1,0 +1,17 @@
+.home-trial-drive { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-8); width: min(var(--page-width), var(--editorial-width)); margin: 0 auto; padding: var(--space-8); border: 1px solid var(--color-card-border-on-dark); border-radius: var(--radius-card); background:
+    linear-gradient(90deg, #090907 0%, #080807ed 32%, #0808075c 73%, #08080739),
+    linear-gradient(0deg, #0009, transparent 60%),
+    url('/assets/images/generated/training/training-city-golden-bridge-wheel-v2.webp') center 63% / cover; color: var(--color-paper); }
+.home-trial-drive__copy { max-width: 62ch; }
+.home-trial-drive .home-eyebrow { margin: 0 0 var(--space-2); color: var(--color-yellow); }
+.home-trial-drive h2 { margin: 0; font: 600 clamp(calc(1.75 * var(--type-unit)), calc(3.5 * var(--type-vw)), calc(2.75 * var(--type-unit)))/1.08 var(--font-display); letter-spacing: var(--font-tracking-display-section); }
+.home-trial-drive__copy > p:last-child { margin: var(--space-3) 0 0; color: var(--color-light-secondary); line-height: 1.6; }
+.home-trial-drive .btn { flex: 0 0 auto; align-self: end; border-radius: var(--radius-pill); }
+@media (max-width: 52rem) { .home-trial-drive { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); padding: var(--space-6); } .home-trial-drive .btn { width: fit-content; max-width: 100%; } }
+
+.home-trial-drive { margin-block-start: var(--space-8); }
+.home-trial-drive .btn:focus-visible { outline-color: var(--color-paper); }
+@media (max-width: 40rem) {
+  .home-trial-drive { padding: var(--space-4); background-position: center, center, 34% center; background-color: #0006; background-blend-mode: normal, normal, multiply; }
+  .home-trial-drive .btn { width: 100%; padding-inline: var(--space-3); }
+}

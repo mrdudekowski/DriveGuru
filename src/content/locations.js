@@ -1,8 +1,14 @@
-export const locationsSource = { url: 'https://drive-guru.ru/#adresa', verifiedAt: '2026-11-02' }
+export const locationsSource = { url: 'https://drive-guru.ru/#adresa', verifiedAt: '2026-12-23' }
+const officeSchedule = [
+  { days: 'Пн–Чт', time: '11:00–18:30' },
+  { days: 'Пт–Сб', time: '11:00–18:30', note: 'по предварительному звонку' },
+  { days: 'Вс', time: 'выходной' },
+]
 export const office = {
   id: 'office', title: 'Класс и офис', city: 'Владивосток',
-  address: 'ул. Алеутская, 11', details: '7 этаж, кабинет 704а',
-  hours: ['Пн–Пт: 11:00–18:30', 'Сб: по предварительной записи', 'Вс: выходной'],
+  address: 'ул. Алеутская, 11', room: 'каб. 704а', details: '7 этаж, кабинет 704а',
+  schedule: officeSchedule,
+  hours: officeSchedule.map(({ days, time, note }) => `${days}: ${time}${note ? ` ${note}` : ''}`),
   mapUrl: 'https://2gis.ru/vladivostok/geo/70000001091306613',
   yandexMapUrl: 'https://yandex.ru/maps/org/drayv_guru/209434605599',
   visitDescription: 'Заезжай на кофе. Покажем класс, познакомим с командой и ответим на вопросы об обучении.',

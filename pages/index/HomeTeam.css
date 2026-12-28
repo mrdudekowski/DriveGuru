@@ -22,26 +22,29 @@
 
 .home-page #team.home-team .home-team__grid {
   grid-template-columns: var(--team-grid-columns);
-  grid-template-rows: repeat(2, minmax(0, var(--team-grid-row-height)));
+  grid-template-rows: repeat(2, minmax(var(--team-grid-row-height), 1fr));
+  grid-auto-rows: minmax(var(--team-grid-row-height), 1fr);
   gap: var(--team-grid-gap);
   align-items: stretch;
 }
 
 .home-page #team.home-team .team-founder {
+  position: relative;
   min-width: 0;
   min-height: 0;
-  grid-column: 1;
-  grid-row: 1 / span 2;
+  grid-column: auto;
+  grid-row: auto;
 }
 
 .home-page #team.home-team .team-founder__photo {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   min-height: 0;
   overflow: hidden;
   margin: 0;
-  border: var(--border-width) solid var(--color-card-border-on-dark);
+  border: var(--border-width) solid var(--color-yellow);
   border-radius: var(--team-founder-radius);
   background: var(--color-graphite);
 }
@@ -59,7 +62,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 24%;
+  object-position: center top;
 }
 
 .home-page #team.home-team .team-founder__caption {
@@ -67,20 +70,24 @@
   z-index: 1;
   inset: auto var(--card-padding-editorial) var(--card-padding-editorial);
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: var(--space-3);
 }
+
+.home-page #team.home-team .team-founder__caption > div { min-width: min(100%, calc(9 * var(--type-unit))); }
 
 .home-page #team.home-team .team-founder__role,
 .home-page #team.home-team .tcard .role {
   color: var(--color-light-muted);
   font-size: var(--text-meta-size);
 }
+.home-page #team.home-team .team-founder__role { color: var(--color-yellow); }
 
 .home-page #team.home-team .team-founder__caption h3 {
   margin: var(--space-1) 0 0;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: clamp(calc(1.5 * var(--type-unit)), calc(2.2 * var(--type-vw)), calc(2 * var(--type-unit)));
 }
 
 .home-page #team.home-team .team-founder__about {
@@ -100,8 +107,8 @@
 }
 
 .home-page #team.home-team .team-founder__about svg {
-  width: 1rem;
-  height: 1rem;
+  width: calc(1 * var(--scene-unit));
+  height: calc(1 * var(--scene-unit));
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -118,12 +125,11 @@
 }
 
 .home-page #team.home-team .home-team__person {
-  --team-title-open-duration: 820ms;
-  --team-title-close-duration: 360ms;
+  display: block;
   position: relative;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
   padding: 0;
   border: var(--border-width) solid var(--color-card-border-on-dark);
   border-radius: var(--team-profile-radius);
@@ -144,7 +150,6 @@
 .home-page #team.home-team [data-team-card="maxim"] { --team-portrait-position: var(--team-portrait-position-maxim); }
 .home-page #team.home-team [data-team-card="natalya"] { --team-portrait-position: var(--team-portrait-position-natalya); }
 .home-page #team.home-team [data-team-card="anastasia"] { --team-portrait-position: var(--team-portrait-position-anastasia); }
-.home-page #team.home-team [data-team-card="anya"] { --team-portrait-position: var(--team-portrait-position-anya); }
 
 .home-page #team.home-team .home-team__person .ph img {
   display: block;
@@ -168,17 +173,22 @@
   pointer-events: none;
 }
 
+/* Both states size the track from the complete biography. */
 .home-page #team.home-team .home-team__person .body {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  inset: 0;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: end;
-  gap: var(--space-3);
-  padding: var(--card-padding-editorial);
+  gap: 0;
+  padding: clamp(1rem, 1.45vw, 1.5rem);
   background: var(--team-photo-rest-gradient);
   color: var(--color-paper);
+}
+
+.home-page #team.home-team .team-person__copy {
+  transform: translateY(var(--team-details-height, 0px));
 }
 
 .home-page #team.home-team .team-person__heading {
@@ -201,7 +211,7 @@
 .home-page #team.home-team .home-team__person .body h3 {
   flex: 0 1 auto;
   margin: 0;
-  font-size: clamp(1.125rem, 1.55vw, 1.5rem);
+  font-size: clamp(calc(1.125 * var(--type-unit)), calc(1.55 * var(--type-vw)), calc(1.5 * var(--type-unit)));
   line-height: 1.15;
 }
 
@@ -211,42 +221,68 @@
   font-size: var(--text-meta-size);
 }
 
+.home-page #team.home-team .is-revealed .team-person__copy {
+  transform: translateY(0);
+}
+
+.home-page #team.home-team .team-person__details {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-page #team.home-team .is-revealed .team-person__details {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page #team.home-team .has-interacted .team-person__copy {
+    transition: transform 320ms cubic-bezier(.22,.8,.24,1);
+  }
+
+  .home-page #team.home-team .team-person__details {
+    transition: opacity 100ms ease-out;
+  }
+
+  .home-page #team.home-team .is-revealed .team-person__details {
+    transition: opacity 190ms ease-out 110ms;
+  }
+}
+
 .home-page #team.home-team .team-person__bio {
-  position: absolute;
-  inset-inline: var(--card-padding-editorial);
-  inset-block-end: var(--card-padding-editorial);
-  max-height: none;
-  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
   margin: 0;
   color: var(--color-paper);
   font-size: var(--team-bio-size);
   line-height: var(--team-bio-leading);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--team-title-close-duration) var(--card-copy-hide-easing);
 }
 
 .home-page #team.home-team .team-bio-toggle {
-  position: relative;
+  position: absolute;
   z-index: 3;
-  inset: auto;
+  inset: auto 12px 12px auto;
   display: none;
-  flex: 0 0 var(--team-toggle-size);
-  place-items: center start;
+  place-items: center;
   width: var(--team-toggle-size);
   height: var(--team-toggle-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: rgb(0 0 0 / 65%);
+  box-shadow: inset 0 0 0 1px var(--color-card-border-on-dark);
   color: var(--color-yellow);
   cursor: pointer;
   transition: color var(--control-transition-duration) var(--transition-easing), transform var(--control-transition-duration) var(--transition-easing);
 }
 
 .home-page #team.home-team .team-bio-toggle svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: calc(1.125 * var(--scene-unit));
+  height: calc(1.125 * var(--scene-unit));
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -264,6 +300,7 @@
 }
 
 .home-page #team.home-team .team-bio-toggle:focus-visible,
+.home-page #team.home-team .home-team__person:focus-visible,
 .home-page #team.home-team .team-founder__about:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-on-dark);
   outline-offset: var(--focus-ring-offset);
@@ -271,14 +308,6 @@
 
 .home-page #team.home-team .team-bio-toggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
-}
-
-.home-page #team.home-team .home-team__person.is-revealed .team-person__bio {
-  position: relative;
-  inset: auto;
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity var(--team-title-open-duration) var(--card-copy-reveal-easing);
 }
 
 .home-page #team.home-team .home-team__person.is-revealed .ph::after {
@@ -297,30 +326,32 @@
 }
 
 @media (max-width: 64rem) {
-  .home-page #team.home-team .team-bio-toggle { display: grid; }
-
-  .home-page #team.home-team .home-team__person {
-    --team-title-open-duration: 420ms;
-    --team-title-close-duration: 220ms;
+  .home-page #team.home-team .home-team__person,
+  .home-page #team.home-team .team-founder {
+    width: 100%;
+    min-height: 0;
   }
 
   .home-page #team.home-team .home-team__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
+    grid-template-rows: 1fr;
+    grid-auto-rows: 1fr;
   }
 
   .home-page #team.home-team .team-founder {
-    grid-column: 1 / -1;
+    grid-column: auto;
     grid-row: auto;
-    aspect-ratio: var(--team-founder-tablet-aspect);
   }
 
   .home-page #team.home-team .team-founder__photo > img {
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: center top;
   }
 
-  .home-page #team.home-team .home-team__person {
+  /* A single spacer sets the minimum portrait ratio for all equal rows. */
+  .home-page #team.home-team .team-founder::before {
+    content: "";
+    display: block;
     aspect-ratio: var(--team-profile-aspect);
   }
 
@@ -335,19 +366,13 @@
     grid-template-columns: 1fr;
   }
 
-  .home-page #team.home-team .team-founder {
-    aspect-ratio: 4 / 5;
-  }
-
   .home-page #team.home-team .team-founder__photo > img {
     object-fit: cover;
-    object-position: center 24%;
+    object-position: center top;
   }
 
-  .home-page #team.home-team .home-team__person {
-    min-height: 0;
+  .home-page #team.home-team .team-founder::before {
     aspect-ratio: var(--team-profile-mobile-aspect);
-    transition: min-height var(--card-copy-hide-duration) var(--card-copy-hide-easing);
   }
 
   .home-page #team.home-team .team-person__bio {
@@ -359,9 +384,23 @@
   .home-page #team.home-team .team-founder__about,
   .home-page #team.home-team .home-team__person .ph img,
   .home-page #team.home-team .home-team__person .ph::after,
-  .home-page #team.home-team .team-person__bio,
   .home-page #team.home-team .team-bio-toggle,
   .home-page #team.home-team .team-bio-toggle svg {
     transition-duration: 0ms;
+  }
+}
+
+/* Source portraits have different built-in margins. Align eyes without changing the photos. */
+.home-page #team.home-team [data-team-card="dmitry"] { --team-portrait-scale: 1.22; --team-portrait-position: center 34%; }
+.home-page #team.home-team [data-team-card="maxim"] { --team-portrait-scale: 1.1; }
+.home-page #team.home-team [data-team-card="anastasia"] { --team-portrait-scale: 1.26; }
+.home-page #team.home-team :is([data-team-card="anna"],[data-team-card="irina"]) { --team-portrait-position: center 4%; }
+.home-page #team.home-team :is([data-team-card="anna"],[data-team-card="irina"]) .role { color: var(--color-yellow); }
+.home-page #team.home-team .home-team__person .ph { overflow: hidden; }
+
+@media (max-width: 64rem), (hover: none), (pointer: coarse) {
+  .home-page #team.home-team .team-bio-toggle { display: grid; }
+  .home-page #team.home-team .team-person__heading {
+    padding-right: var(--team-toggle-size);
   }
 }

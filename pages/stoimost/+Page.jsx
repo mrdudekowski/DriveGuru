@@ -1,21 +1,21 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useConfig } from 'vike-react/useConfig'
-import SourceSection from '../../src/components/SourceSection'
-import LeadForm from '../../src/features/lead/LeadForm'
-import ceny from '../../src/content/source-sections/ceny.html?raw'
+import PricingSection from '../index/PricingSection'
+import ContractBanner from '../index/ContractBanner'
+import { legacyPricingRequestTarget } from '../../src/features/lead/requestRoute'
 import './pricing-page.css'
 
 export default function Page() {
-  useConfig()({ title: 'Честно и без сюрпризов' })
-  const params = typeof window === 'undefined' ? new URLSearchParams() : new URLSearchParams(window.location.search)
-  const exp = params.get('exp') || ''
-  const box = params.get('box') || ''
-  const price = params.get('price') || ''
-  const group = params.get('group') || ''
-  const leadData = { exp: exp === 'experience' ? 'Уже учился в другой автошколе и есть опыт вождения' : exp === 'beginner' ? 'Нет, начинаю с нуля' : '', box: box === 'manual' ? 'Механика (МКПП)' : box === 'automatic' ? 'Автомат (АКПП)' : '', price, group }
+  useConfig()({ title: 'Стоимость обучения | Драйв Гуру' })
+  useEffect(() => {
+    // URL fragments are not sent to the server, so retain the old generic form bookmark here.
+    const target = legacyPricingRequestTarget(window.location.search, window.location.hash)
+    if (target) window.location.replace(target)
+  }, [])
   return <div className="source-page pricing-page">
     <div id="quiz" className="pricing-legacy-anchor" aria-hidden="true" />
-    <SourceSection html={ceny} headingPlan="pricing" />
-    <section className="pricing-request" id="request" aria-label="Заявка"><LeadForm source="pricing" leadData={leadData} headingLevel={2} /></section>
+    <PricingSection pageHeading />
+    <ContractBanner />
+    <aside className="pricing-contact site-container"><div><h2>Поможем с выбором</h2><p>Если пока не знаешь, какая программа подойдёт, обсуди её с администратором.</p></div><a className="button-primary" href="/kontakty/">Связаться с нами <span aria-hidden="true">↗</span></a></aside>
   </div>
 }

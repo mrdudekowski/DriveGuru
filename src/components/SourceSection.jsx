@@ -14,12 +14,13 @@ function migrateSourceMarkup(markup) {
     if (attribute === 'href' && url.startsWith('#')) {
       const fragment = url.slice(1)
       url = fragmentTargets[fragment] || `/${url}`
+      if (url.startsWith('/#')) url = import.meta.env.BASE_URL + url.slice(1)
     } else if (attribute === 'href' && url === 'licenziya.pdf') {
       url = '/licenziya.pdf'
     } else if (attribute === 'href' && url === 'politika.html') {
       url = '/politika.html'
     } else if (/^assets\//.test(url)) {
-      url = `/${url}`
+      url = import.meta.env.BASE_URL + url
     }
     return `${attribute}=${quote}${url}${quote}`
   })
@@ -41,7 +42,8 @@ function applyHeadingPlan(markup, headingPlan) {
     'rental-lead': [[2, 1, 'source-heading--preserve-h2', 1], [3, 2, 'source-heading--preserve-h3', 3]],
     'contacts-lead': [[2, 1, 'source-heading--preserve-h2', 1], [3, 2, 'source-heading--preserve-h3', 1]],
     'cost-quiz': [[2, 1, 'source-heading--preserve-h2', 1], [4, 2, 'source-heading--preserve-h4', 1]],
-    'pricing': [[2, 1, 'source-heading--preserve-h2', 1]],
+    'pricing-story': [[2, 1, 'source-heading--preserve-h2', 1], [3, 2, 'source-heading--preserve-h3', 2]],
+    'pricing': [[2, 1, 'source-heading--preserve-h2', 1], [3, 2, 'source-heading--preserve-h3', 4]],
   }
   const steps = plans[headingPlan]
   if (!steps) throw new Error(`Unknown source heading plan: ${headingPlan}`)

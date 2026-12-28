@@ -1,3 +1,4 @@
+import { programs, transmissions, practiceText, formatAmount, requestHref } from '../../content/prices'
 import { leadErrorMessage, markLeadGoal, submitLead, trackLeadChannel } from '../../services/leadSubmission'
 
 const questions = [
@@ -135,7 +136,7 @@ export function attachSourceInteractions(root) {
           card.type = 'button'
           card.disabled = true
         } else {
-          card.href = `/stoimost/?group=${encodeURIComponent(group.key)}#request`
+          card.href = `/kontakty/?group=${encodeURIComponent(group.key)}#request`
         }
         card.className = `start-card${group.closed ? ' closed' : ''}${pickedGroup?.key === group.key ? ' picked' : ''}`
         card.dataset.key = group.key
@@ -189,8 +190,9 @@ export function attachSourceInteractions(root) {
     const mechanical = (answers.box || '').startsWith('Механика')
     const undecided = (answers.box || '').startsWith('Ещё')
     const boxText = mechanical ? 'на механике (МКПП)' : undecided ? '' : 'на автомате (АКПП)'
-    const amount = !beginner ? 49000 : mechanical ? 71000 : 69000
-    const hours = !beginner ? '32 часа вождения' : mechanical ? '59 часов практики на механической коробке передач' : '57 часов практики на автоматической коробке передач'
+    const offer = beginner ? (mechanical ? programs.manual : programs.automatic) : programs.start
+    const { amount } = offer
+    const hours = undecided && beginner ? 'Практика на выбранной коробке передач' : practiceText(offer)
     const finalPrice = text(root, '#finalPrice', `${undecided && beginner ? 'от ' : ''}${amount.toLocaleString('ru-RU')} ₽`)
     priceText = finalPrice?.textContent || ''
     setHidden(root.querySelector('#oldPrice'), true)
@@ -200,12 +202,11 @@ export function attachSourceInteractions(root) {
       'Уверенно ездить после прав': 'Много практики по городу — чтобы после экзамена сразу поехать.',
     }[answers.goal || ''] || ''
     const description = beginner
-      ? `Полная программа ${boxText} — для обучения с нуля.${undecided ? ' На автомате — 57 часов, на механике — 59 часов за 71 000 ₽.' : ''}`
+      ? `Полная программа ${boxText} — для обучения с нуля.${undecided ? ` На автомате — ${programs.automatic.practiceHours} часов, на механике — ${programs.manual.practiceHours} часов за ${formatAmount(programs.manual.amount)} ₽.` : ''}`
       : `Пакет ${boxText} — для тех, кто уже проходил обучение в другой автошколе и имеет опыт вождения.`
     text(root, '#resultDesc', `${description}${goalLine ? ` ${goalLine}` : ''}`)
-    const inclusionText = [`<b style='color:var(--chalk)'>${hours}</b>`, 'Полная теория с преподавателем или онлайн', 'Практика на закрытой площадке и в городе', 'Обучение медицине: первая помощь при ДТП в ТГМУ']
-    if (beginner) inclusionText.push('Гибкий индивидуальный график', 'Приоритетная запись к инструктору')
-    inclusionText.push('Рассрочка на 3 платежа, первый взнос от 10 000 ₽')
+    const inclusionText = [`<b style='color:var(--chalk)'>${hours}</b>`, ...offer.inclusions]
+    inclusionText.push('Рассрочка на 3 платежа, первый взнос от 10 000 ₽')
     const inclusionList = root.querySelector('#resultIncl')
     if (inclusionList) inclusionList.innerHTML = inclusionText.map(item => `<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>${item}</span></li>`).join('')
     showGroupInResult()
@@ -330,6 +331,20 @@ export function attachSourceInteractions(root) {
       if (step > 0) { step -= 1; renderQuestion(true) }
       return
     }
+    const faqTrigger = event.target.closest('[data-price-faq-trigger]')
+    if (faqTrigger) {
+      const current = faqTrigger.closest('[data-price-faq]')
+      const next = faqTrigger.getAttribute('aria-expanded') !== 'true'
+      root.querySelectorAll('[data-price-faq]').forEach(item => {
+        const open = item === current && next
+        item.classList.toggle('is-open', open)
+        item.querySelector('[data-price-faq-trigger]')?.setAttribute('aria-expanded', String(open))
+        const panel = item.querySelector('[data-price-faq-panel]')
+        panel?.setAttribute('aria-hidden', String(!open))
+        panel?.toggleAttribute('inert', !open)
+      })
+      return
+    }
     if (event.target.closest('#btnAKPP, #btnMKPP')) {
       const mechanical = event.target.closest('#btnMKPP')
       const nextSelection = mechanical ? 'manual' : 'automatic'
@@ -344,18 +359,25 @@ export function attachSourceInteractions(root) {
         pricingOffers.setAttribute('aria-hidden', 'false')
         pricingOffers.inert = false
       }
-      text(root, '#extPrice', mechanical ? '71 000' : '69 000')
-      text(root, '#extHours', mechanical ? '59 часов практики на механической коробке передач' : '57 часов практики на автоматической коробке передач')
-      text(root, '#experienceHours', mechanical ? '32 часа вождения на МКПП' : '32 часа вождения на АКПП')
-      text(root, '#experiencePractice', mechanical ? 'Практика на МКПП — на автодроме и в городе' : 'Практика на АКПП — на автодроме и в городе')
+      const offer = programs[nextSelection]
+      const { code } = transmissions[nextSelection]
+      text(root, '#extPrice', formatAmount(offer.amount))
+      text(root, '#extHours', practiceText(offer))
+      text(root, '#experienceHours', `${practiceText(programs.start)} на ${code}`)
       root.querySelectorAll('[data-gearbox-tag]').forEach(tag => {
-        const gearbox = mechanical ? 'МКПП' : 'АКПП'
-        tag.textContent = gearbox
-        tag.setAttribute('aria-label', `Коробка передач: ${gearbox}`)
+        tag.textContent = code
+        tag.setAttribute('aria-label', `Коробка передач: ${code}`)
       })
-      const beginnerLink = root.querySelector('[data-price-context="beginner"]')
-      if (beginnerLink) beginnerLink.href = `/stoimost/?exp=beginner&box=${mechanical ? 'manual' : 'automatic'}&price=${mechanical ? '71%20000' : '69%20000'}%20%E2%82%BD#request`
-      root.querySelectorAll('[data-price-context="experience"]').forEach(link => { link.href = `/stoimost/?exp=experience&box=${mechanical ? 'manual' : 'automatic'}&price=49%20000%20%E2%82%BD#request` })
+      root.querySelectorAll('[data-price-context]').forEach(link => {
+        link.href = requestHref(link.dataset.priceContext, nextSelection)
+      })
+      if (pricingStory && event.type === 'click') {
+        const url = new URL(window.location.href)
+        url.searchParams.set('box', nextSelection)
+        url.searchParams.delete('price')
+        url.hash = 'ceny'
+        window.history.replaceState(window.history.state, '', url)
+      }
       return
     }
     const groupCard = event.target.closest('.start-card')
@@ -368,7 +390,7 @@ export function attachSourceInteractions(root) {
       persistGroup(group)
       document.querySelectorAll('.start-card').forEach(card => card.classList.toggle('picked', card.dataset.key === group.key))
       window.dispatchEvent(new CustomEvent('driveguru:group-selected', { detail: group.key }))
-      window.location.assign(`/stoimost/?group=${encodeURIComponent(group.key)}#request`)
+      window.location.assign(`/kontakty/?group=${encodeURIComponent(group.key)}#request`)
       return
     }
     if (event.target.closest('#btnMain')) { send('форма на сайте', 'форма'); return }
@@ -410,6 +432,12 @@ export function attachSourceInteractions(root) {
   if (root.querySelector('#quiz')) {
     renderQuestion()
     showGroupInResult()
+  }
+  // Keep the visible cards consistent with the URL request context.
+  if (root.querySelector('#ceny')) {
+    const box = new URLSearchParams(window.location.search).get('box')
+    const button = root.querySelector(box === 'manual' ? '#btnMKPP' : '#btnAKPP')
+    if (button && (!pricingStory || box === 'automatic' || box === 'manual')) onClick({ target: button })
   }
   root.addEventListener('click', onClick)
   root.addEventListener('input', onInput)

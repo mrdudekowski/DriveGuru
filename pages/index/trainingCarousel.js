@@ -26,6 +26,22 @@ export function attachTrainingCarousel(carousel, {
   const visibilityTarget = carousel.closest('#etapy') || carousel
   let carouselVisible = false
   let activeIndex = 0
+  let paused = false
+  const pause = carousel.querySelector('[data-training-pause]')
+  const loadSlide = index => {
+    const image = slides[index].querySelector('img[data-src]')
+    if (!image) return
+    if (image.dataset.srcset) image.srcset = image.dataset.srcset
+    image.src = image.dataset.src
+    image.removeAttribute('data-src')
+    image.removeAttribute('data-srcset')
+  }
+  const syncPause = () => {
+    if (!pause) return
+    pause.hidden = reducedMotion
+    pause.dataset.paused = String(paused)
+    pause.setAttribute('aria-label', paused ? 'Продолжить смену слайдов' : 'Приостановить смену слайдов')
+  }
   let timer
   let observer
   let fallbackVisibilityHandler
@@ -38,6 +54,8 @@ export function attachTrainingCarousel(carousel, {
 
   const setActiveIndex = index => {
     activeIndex = index
+    loadSlide(index)
+    if (carouselVisible) loadSlide((index + 1) % slides.length)
     carousel.dataset.activeStep = String(index)
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === index
@@ -57,7 +75,7 @@ export function attachTrainingCarousel(carousel, {
 
   const startTimer = () => {
     stopTimer()
-    if (reducedMotion || documentRef.visibilityState === 'hidden' || !carouselVisible) return
+    if (paused || reducedMotion || documentRef.visibilityState === 'hidden' || !carouselVisible) return
     void selectors[activeIndex]?.offsetWidth
     selectors[activeIndex]?.classList.add('is-progressing')
     timer = windowRef.setTimeout(() => {
@@ -73,6 +91,12 @@ export function attachTrainingCarousel(carousel, {
   }
 
   const onClick = event => {
+    if (pause?.contains(event.target)) {
+      paused = !paused
+      syncPause()
+      startTimer()
+      return
+    }
     const control = event.target.closest?.('[data-training-prev], [data-training-next], [data-training-select]')
     if (!control || !carousel.contains(control)) return
     if (control.hasAttribute('data-training-prev')) {
@@ -101,13 +125,17 @@ export function attachTrainingCarousel(carousel, {
   }
   const onMotionPreferenceChange = event => {
     reducedMotion = event.matches
+    syncPause()
     if (reducedMotion) stopTimer()
     else startTimer()
   }
   const setCarouselVisible = visible => {
     if (carouselVisible === visible) return
     carouselVisible = visible
-    if (carouselVisible) startTimer()
+    if (carouselVisible) {
+      loadSlide((activeIndex + 1) % slides.length)
+      startTimer()
+    }
     else stopTimer()
   }
 
@@ -128,6 +156,7 @@ export function attachTrainingCarousel(carousel, {
     fallbackVisibilityHandler()
   }
 
+  syncPause()
   setActiveIndex(activeIndex)
   carousel.addEventListener('click', onClick)
   carousel.addEventListener('keydown', onKeyDown)

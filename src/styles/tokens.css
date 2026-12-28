@@ -23,48 +23,48 @@
   --font-tracking-display-section: -.035em;
   --font-tracking-display-label: .08em;
   --text-measure: 65ch;
-  --text-body-size: 1rem;
-  --text-small-size: 0.875rem;
-  --text-meta-size: 0.8125rem;
-  --text-date-size: 1.125rem;
+  --text-body-size: calc(1 * var(--type-unit));
+  --text-small-size: calc(0.875 * var(--type-unit));
+  --text-meta-size: calc(0.8125 * var(--type-unit));
+  --text-date-size: calc(1.125 * var(--type-unit));
   --hero-height-desktop: min(100svh, 56.25vw);
-  --hero-title-size: clamp(2.75rem, min(5vw, 9svh), 5.5rem);
-  --hero-copy-size: clamp(1rem, 1.45vw, 1.25rem);
+  --hero-title-size: clamp(calc(2.75 * var(--type-unit)), calc(5 * var(--type-vw)), calc(5.5 * var(--type-unit)));
+  --hero-copy-size: clamp(calc(1 * var(--type-unit)), calc(1.45 * var(--type-vw)), calc(1.25 * var(--type-unit)));
   --hero-title-measure: 20ch;
-  --hero-copy-measure: 34rem;
+  --hero-copy-measure: calc(34 * var(--scene-unit));
   --color-divider-on-dark: rgb(247 246 241 / 22%);
   --color-control-border-on-dark: rgb(247 246 241 / 48%);
   --hero-scrim: linear-gradient(90deg, rgb(1 1 1 / 90%), rgb(1 1 1 / 60%) 58%, rgb(1 1 1 / 20%));
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-18: 4.5rem;
-  --space-24: 6rem;
-  --space-32: 8rem;
-  --section-space-desktop: 72px;
+  --space-1: calc(0.25 * var(--scene-unit));
+  --space-2: calc(0.5 * var(--scene-unit));
+  --space-3: calc(0.75 * var(--scene-unit));
+  --space-4: calc(1 * var(--scene-unit));
+  --space-6: calc(1.5 * var(--scene-unit));
+  --space-8: calc(2 * var(--scene-unit));
+  --space-12: calc(3 * var(--scene-unit));
+  --space-16: calc(4 * var(--scene-unit));
+  --space-18: calc(4.5 * var(--scene-unit));
+  --space-24: calc(6 * var(--scene-unit));
+  --space-32: calc(8 * var(--scene-unit));
+  --section-space-desktop: calc(4.5 * var(--scene-unit));
   --section-space-mobile: var(--space-16);
 
-  --content-width: 2400px;
-  --editorial-width: 1180px;
-  --navbar-width: 1440px;
+  --content-width: calc(150 * var(--scene-unit));
+  --editorial-width: calc(73.75 * var(--scene-unit));
+  --navbar-width: calc(90 * var(--scene-unit));
   --page-width: 88vw;
-  --page-gutter: clamp(1rem, 4vw, 4rem);
-  --grid-gap: clamp(24px, 2vw, 40px);
+  --page-gutter: clamp(calc(1 * var(--scene-unit)), 4vw, calc(4 * var(--scene-unit)));
+  --grid-gap: clamp(calc(1.5 * var(--scene-unit)), 2vw, calc(2.5 * var(--scene-unit)));
   --grid-columns-desktop: 12;
   --grid-columns-tablet: 8;
   --grid-columns-mobile: 4;
 
-  --radius-control: 12px;
-  --radius-nested: 16px;
-  --radius-card: 20px;
+  --radius-control: calc(0.75 * var(--scene-unit));
+  --radius-nested: calc(1 * var(--scene-unit));
+  --radius-card: calc(1.25 * var(--scene-unit));
   --bento-gap: var(--space-3);
-  --bento-row-height: clamp(11rem, 14vw, 15rem);
+  --bento-row-height: clamp(calc(11 * var(--scene-unit)), 14vw, calc(15 * var(--scene-unit)));
   --review-media-ratio: 9 / 16;
   --review-carousel-gap: var(--space-4);
   --review-card-gap: var(--space-4);
@@ -75,7 +75,7 @@
   --review-pagination-track-height: 2px;
   --review-pagination-track: var(--color-control-border-on-dark);
   --review-pagination-fill: var(--color-yellow);
-  --review-rating-size: clamp(2rem, 3vw, 3rem);
+  --review-rating-size: clamp(calc(2 * var(--type-unit)), calc(3 * var(--type-vw)), calc(3 * var(--type-unit)));
   --card-padding-editorial: clamp(var(--space-4), 2.2vw, var(--space-8));
   --image-card-overlay: linear-gradient(90deg, rgb(1 1 1 / 88%) 0%, rgb(1 1 1 / 61%) 55%, rgb(1 1 1 / 20%) 100%);
   --card-copy-reveal-duration: 820ms;
@@ -87,36 +87,36 @@
   --training-story-carousel-ratio-mobile: 1.12;
   --training-story-autoplay-duration: 5s;
   --online-story-gap: clamp(var(--space-4), 4vw, var(--space-8));
-  --online-story-columns: minmax(0, 1.05fr) minmax(16rem, .95fr);
-  --online-story-heading-size: clamp(2rem, 4.5vw, 3.5rem);
+  --online-story-columns: minmax(0, 1.05fr) minmax(calc(16 * var(--scene-unit)), .95fr);
+  --online-story-heading-size: clamp(calc(2 * var(--type-unit)), calc(4.5 * var(--type-vw)), calc(3.5 * var(--type-unit)));
   --online-story-image-ratio: 1.32;
   --online-story-mobile-image-ratio: 1.45;
   --online-story-mode-gap: var(--space-8);
   --online-story-route-inset: var(--space-2);
   --online-story-route-size: var(--space-2);
   --online-story-line-duration: var(--surface-transition-duration);
-  --pricing-story-columns: minmax(18rem, .74fr) minmax(0, 1.26fr);
+  --pricing-story-columns: minmax(calc(18 * var(--scene-unit)), .74fr) minmax(0, 1.26fr);
   --pricing-story-gap: clamp(var(--space-8), 4vw, var(--space-16));
-  --pricing-story-heading-size: clamp(2.25rem, 4vw, 3.5rem);
+  --pricing-story-heading-size: clamp(calc(2.25 * var(--type-unit)), calc(4 * var(--type-vw)), calc(3.5 * var(--type-unit)));
   --pricing-story-accordion-gap: var(--space-2);
   --pricing-story-accordion-padding: var(--space-4);
-  --pricing-story-accordion-icon-size: 2.75rem;
+  --pricing-story-accordion-icon-size: calc(2.75 * var(--scene-unit));
   --pricing-story-accordion-duration: var(--control-transition-duration);
   --pricing-story-intro-measure: 13ch;
   --pricing-story-copy-measure: 48ch;
-  --pricing-story-switch-max: 34rem;
-  --pricing-story-choice-height: clamp(24rem, 38vw, 34rem);
-  --pricing-story-choice-height-mobile: clamp(17rem, 72vw, 25rem);
-  --pricing-story-choice-height-compact: clamp(6rem, 9vw, 8rem);
+  --pricing-story-switch-max: calc(34 * var(--scene-unit));
+  --pricing-story-choice-height: clamp(calc(24 * var(--scene-unit)), 38vw, calc(34 * var(--scene-unit)));
+  --pricing-story-choice-height-mobile: clamp(calc(17 * var(--scene-unit)), 72vw, calc(25 * var(--scene-unit)));
+  --pricing-story-choice-height-compact: clamp(calc(6 * var(--scene-unit)), 9vw, calc(8 * var(--scene-unit)));
   --pricing-story-choice-compact-image-position: center 28%;
   --pricing-story-choice-gap: var(--space-4);
   --pricing-story-choice-overlay: linear-gradient(180deg, rgb(1 1 1 / 12%), rgb(1 1 1 / 74%));
-  --pricing-story-choice-title-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  --pricing-story-choice-title-size: clamp(calc(1.75 * var(--type-unit)), calc(2.8 * var(--type-vw)), calc(2.5 * var(--type-unit)));
   --pricing-story-choice-title-leading: 1.05;
-  --pricing-story-choice-title-size-compact: clamp(1.125rem, 1.8vw, 1.375rem);
+  --pricing-story-choice-title-size-compact: clamp(calc(1.125 * var(--type-unit)), calc(1.8 * var(--type-vw)), calc(1.375 * var(--type-unit)));
   --pricing-story-choice-title-color: var(--color-paper);
   --pricing-story-choice-selected-title-color: var(--color-yellow);
-  --pricing-story-choice-selected-title-glow: 0 0 14px rgb(251 233 65 / 34%), 0 0 26px rgb(251 233 65 / 18%);
+  --pricing-story-choice-selected-title-glow: 0 0 calc(0.875 * var(--scene-unit)) rgb(251 233 65 / 34%), 0 0 calc(1.625 * var(--scene-unit)) rgb(251 233 65 / 18%);
   --pricing-story-choice-hover-scale: 1.015;
   --pricing-story-choice-hover-duration: var(--media-transition-duration);
   --pricing-story-choice-detail-size: var(--text-small-size);
@@ -128,37 +128,35 @@
   --pricing-story-choice-easing: var(--transition-easing);
   --pricing-story-offer-duration: 560ms;
   --pricing-story-content-fade-duration: 460ms;
-  --pricing-story-content-fade-distance: 10px;
+  --pricing-story-content-fade-distance: calc(0.625 * var(--scene-unit));
   --pricing-story-content-fade-stagger: 70ms;
   --pricing-story-content-fade-easing: var(--transition-easing);
-  --pricing-story-note-measure: 58rem;
+  --pricing-story-note-measure: calc(58 * var(--scene-unit));
   --pricing-story-card-title-measure: 20ch;
-  --pricing-story-card-title-size: clamp(1.125rem, 1.55vw, 1.5rem);
+  --pricing-story-card-title-size: clamp(calc(1.125 * var(--type-unit)), calc(1.55 * var(--type-vw)), calc(1.5 * var(--type-unit)));
   --pricing-story-card-title-leading: 1.15;
-  --pricing-story-price-size: clamp(2rem, 3vw, 3.5rem);
+  --pricing-story-price-size: clamp(calc(2 * var(--type-unit)), calc(3 * var(--type-vw)), calc(3.5 * var(--type-unit)));
   --pricing-story-price-tracking: -.065em;
   --pricing-story-copy-leading: 1.6;
   --pricing-story-note-size: var(--text-small-size);
   --pricing-story-tablet-intro-measure: 18ch;
-  --pricing-story-mobile-heading-size: clamp(2rem, 9vw, 3rem);
-  --pricing-story-mobile-price-size: clamp(2.5rem, 12vw, 3.5rem);
-  --advice-article-title-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  --advice-article-copy-measure: 48rem;
-  --team-grid-columns: minmax(0, 0.98fr) repeat(3, minmax(0, 1fr));
+  --pricing-story-mobile-heading-size: clamp(calc(2 * var(--type-unit)), calc(9 * var(--type-vw)), calc(3 * var(--type-unit)));
+  --pricing-story-mobile-price-size: clamp(calc(2.5 * var(--type-unit)), calc(12 * var(--type-vw)), calc(3.5 * var(--type-unit)));
+  --advice-article-title-size: clamp(calc(1.5 * var(--type-unit)), calc(2.6 * var(--type-vw)), calc(2.25 * var(--type-unit)));
+  --advice-article-copy-measure: calc(48 * var(--scene-unit));
+  --team-grid-columns: repeat(4, minmax(0, 1fr));
   --team-grid-gap: clamp(var(--space-3), 1.4vw, var(--space-6));
-  --team-grid-row-height: clamp(17rem, 19vw, 22rem);
+  --team-grid-row-height: clamp(calc(17 * var(--scene-unit)), 19vw, calc(22 * var(--scene-unit)));
   --team-profile-aspect: 1 / 1;
   --team-profile-mobile-aspect: 16 / 10;
-  --team-profile-open-mobile-min-height: 22rem;
-  --team-founder-tablet-aspect: 12 / 5;
   --team-founder-radius: var(--radius-card);
   --team-profile-radius: var(--radius-control);
   --team-photo-rest-gradient: linear-gradient(180deg, transparent 28%, rgb(1 1 1 / 12%) 54%, rgb(1 1 1 / 86%) 100%);
   --team-photo-open-shade: rgb(1 1 1 / 72%);
-  --team-bio-max-height: 12rem;
+  --team-bio-max-height: calc(12 * var(--scene-unit));
   --team-bio-size: var(--text-meta-size);
   --team-bio-leading: 1.5;
-  --team-toggle-size: 44px;
+  --team-toggle-size: calc(2.75 * var(--scene-unit));
   --team-toggle-border: rgb(247 246 241 / 48%);
   --team-reveal-duration: var(--control-transition-duration);
   --team-portrait-scale: 1;
@@ -169,11 +167,11 @@
   --team-portrait-position-natalya: 50% 28%;
   --team-portrait-position-anastasia: 50% 38%;
   --team-portrait-position-anya: 50% 12%;
-  --radius-panel: 24px;
-  --radius-pill: 999px;
+  --radius-panel: calc(1.5 * var(--scene-unit));
+  --radius-pill: calc(62.4375 * var(--scene-unit));
   --border-width: 1px;
-  --control-height-compact: 2.75rem;
-  --control-height-cta: 3.5rem;
+  --control-height-compact: calc(2.75 * var(--scene-unit));
+  --control-height-cta: calc(3.5 * var(--scene-unit));
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
@@ -185,4 +183,46 @@
   --focus-ring-on-light: var(--color-graphite);
   --focus-ring-on-dark: var(--color-paper);
   --focus-ring-color: var(--focus-ring-on-light);
+}
+
+/* Geometry and type grow independently; the user's root font remains authoritative. */
+:root {
+  --scene-unit: 1rem;
+  --type-unit: 1rem;
+  --type-vw: 1vw;
+}
+@media (width >= 40rem) {
+  :root { --type-vw: calc(0.45rem + 0.5vw); }
+}
+@media (width >= 64rem) {
+  :root {
+    --page-width: 88%;
+    --content-width: 100%;
+    --editorial-width: 100%;
+    --navbar-width: 100%;
+    --section-width: 88%;
+    --section-inset: 0px;
+  }
+}
+@media (width > 90rem) {
+  :root {
+    --scene-unit: max(1rem, calc(100vw / 90));
+    --type-unit: max(1rem, calc(0.5rem + 0.555556vw));
+    --type-vw: calc(0.9 * var(--type-unit));
+  }
+}
+
+/* Marketing pages share four type roles. The home hero and the long
+   policy title use their own measures to keep photo and text readable. */
+:root {
+  --title-page: clamp(2.75rem, 5vw, calc(4.5 * var(--type-unit)));
+  --title-section: clamp(2.25rem, 4vw, calc(3.5 * var(--type-unit)));
+  --title-card: clamp(1.25rem, 1.65vw, calc(1.5 * var(--type-unit)));
+  --label-size: var(--text-meta-size);
+}
+@media (width < 48rem) {
+  :root {
+    --title-page: clamp(1.875rem, 9.5vw, 2.75rem);
+    --title-section: clamp(1.75rem, 8.2vw, 2.25rem);
+  }
 }

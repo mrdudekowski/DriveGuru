@@ -10,11 +10,11 @@ export const courseStages = [
 ]
 
 export const reviewEvidence = {
-  rating: '4,9',
+  rating: '4,8',
   provider: '2ГИС',
   sourceUrl: 'https://2gis.ru/vladivostok/firm/70000001091306613/tab/reviews',
-  verifiedAt: '2026-11-02',
-  checkedLabel: '2 ноября 2026',
+  verifiedAt: '2026-12-28',
+  checkedLabel: '28 декабря 2026',
   author: 'Елизавета З',
   // Exact excerpt from the public review; no generated testimonial or portrait.
   excerpt: 'Также были занятия с Ильей, он ооочень спокойный и уравновешенный, не ругал и подбадривал, после занятий не оставалось вопросов.',

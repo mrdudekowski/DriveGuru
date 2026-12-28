@@ -41,6 +41,28 @@ export default function CookieConsent() {
     return () => window.removeEventListener(settingsEvent, openSettings)
   }, [])
 
+  // Re-align the initial request fragment once the banner has joined normal flow.
+  useLayoutEffect(() => {
+    if (!ready || !visible || settingsMode || window.location.hash !== '#request') return
+    const frame = requestAnimationFrame(() => {
+      document.querySelector('.contacts-page #request:target')?.scrollIntoView?.({ behavior: 'instant', block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [ready, visible, settingsMode])
+
+  useLayoutEffect(() => {
+    const banner = settingsPanel.current
+    if (!banner || settingsMode || !window.IntersectionObserver) return
+    const observer = new IntersectionObserver(([entry]) => {
+      banner.toggleAttribute('data-offscreen', !entry.isIntersecting)
+    })
+    observer.observe(banner)
+    return () => {
+      observer.disconnect()
+      banner.removeAttribute('data-offscreen')
+    }
+  }, [ready, visible, settingsMode])
+
   useLayoutEffect(() => {
     if (!ready || !visible || !settingsMode) return
 
@@ -112,7 +134,7 @@ export default function CookieConsent() {
     settingsTrigger.current = null
     requestAnimationFrame(() => {
       if (trigger?.isConnected) trigger.focus()
-      else document.querySelector('#main-content')?.focus()
+      else document.querySelector('#main-content')?.focus({ preventScroll: true })
     })
     if (accepted) {
       enableMetrika()
@@ -131,9 +153,9 @@ export default function CookieConsent() {
     <div className="cookie-consent__copy">
       <img src="/icons/cookie.svg" width="40" height="40" alt="" aria-hidden="true" />
       <div>
-        <h2 ref={settingsHeading} tabIndex={settingsMode ? -1 : undefined}>Настройки cookie</h2>
-        <p>С вашего разрешения Яндекс Метрика будет собирать статистику посещений сайта. До вашего выбора Метрика не запускается. Вы можете принять или отклонить аналитику, а позже изменить выбор в подвале сайта.</p>
-        <a href={privacyPolicy.href} target="_blank" rel="noopener">Политика конфиденциальности</a>
+        {settingsMode && <h2 ref={settingsHeading} tabIndex={-1}>Настройки cookie</h2>}
+        <p>Разрешить cookie Яндекс Метрики для анализа посещений?{' '}
+          <a href={privacyPolicy.href} aria-label="Политика конфиденциальности" target="_blank" rel="noopener">Политика</a></p>
       </div>
     </div>
     <div className="cookie-consent__actions">

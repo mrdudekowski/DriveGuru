@@ -9,7 +9,7 @@ export default function InstructorFeature() {
       <SectionHeading eyebrow="03 / Кто будет рядом" title="Знакомься, Вячеслав." id="founder-title" />
       <p className="home-founder__lead">{brand.approach}</p>
       {founder.biography.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      <div className="home-founder__links"><a className="home-text-link" href="/instruktory/">Познакомиться с командой <span aria-hidden="true">↗</span></a><a href="/o-shkole/">История школы</a></div>
+      <div className="home-founder__links"><a className="home-text-link" href="/#team">Познакомиться с командой <span aria-hidden="true">↗</span></a><a href="/o-shkole/">История школы</a></div>
     </PhotoFeature>
     <div className="home-city-pair">
       <figure><img src="/images/hero/vladivostok-after-rain-street.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" /><figcaption>Город после дождя · атмосферная иллюстрация</figcaption></figure>

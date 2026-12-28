@@ -1,10 +1,25 @@
 import React from 'react'
-import structuredData from '../../src/content/structured-data.json'
+import { categoryBPrices, practiceText, pricingDescription } from '../../src/content/prices'
+import school from '../../src/content/structured-data.json'
+
+const structuredData = {
+  ...school,
+  hasOfferCatalog: {
+    ...school.hasOfferCatalog,
+    itemListElement: [
+      ...categoryBPrices.map(offer => ({
+        '@type': 'Offer', name: `${offer.title}, ${practiceText(offer)}`,
+        price: String(offer.amount), priceCurrency: offer.currency,
+      })),
+      ...school.hasOfferCatalog.itemListElement,
+    ],
+  },
+}
 
 export default function Head() {
   return <>
     <meta name="yandex-verification" content="5b60bc8fa28c1f1d" />
-    <meta name="description" content="Автошкола Драйв Гуру во Владивостоке: автомат — 69 000 ₽ и 57 часов вождения, механика — 71 000 ₽ и 59 часов. Для ранее обучавшихся в другой автошколе с опытом — 49 000 ₽ и 32 часа. Рассрочка на 3 платежа." />
+    <meta name="description" content={pricingDescription} />
     <link rel="canonical" href="https://drive-guru.ru/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Драйв Гуру" />

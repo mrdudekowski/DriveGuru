@@ -6,7 +6,7 @@ export const canonicalUrl = path => new URL(path, siteOrigin).href
 // Only indexable, published pages belong here. The policy and the temporary
 // Guru Chudes status page keep noindex and are deliberately absent.
 export const indexablePaths = [
-  '/', '/obuchenie/', '/stoimost/', '/instruktory/', '/o-shkole/',
+  '/', '/obuchenie/', '/stoimost/', '/o-shkole/',
   '/kontakty/', '/prokat/', '/privesti-druga/', '/sovety/',
 
 ]

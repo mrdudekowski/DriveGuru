@@ -1,319 +1,47 @@
-/* Editorial visit guide for /kontakty/. All styling is route-scoped. */
-.contacts-page {
-  min-height: 100vh;
-  background: var(--color-paper);
-  color: var(--color-graphite);
+/* The contact page has its own dark canvas and a paper form. */
+body:has(.contacts-page) { background: var(--color-graphite); color: var(--color-paper); }
+.contacts-page { --color-divider: var(--color-divider-on-dark); --focus-ring-color: var(--color-yellow); min-height: 100vh; background: var(--color-graphite); color: var(--color-paper); }
+body:has(.contacts-page) .site-header { position: fixed; inset-inline: 0; margin: 0 auto; }
+.contacts-screen { display: flex; flex-direction: column; min-height: 100svh; padding-top: calc(6.5 * var(--scene-unit) + env(safe-area-inset-top, 0px)); }
+.contacts-screen > .contacts-request { flex: 1; align-content: center; padding-block: var(--space-4) var(--space-6); }
+.contacts-screen__next { display: flex; justify-content: center; padding: 0 var(--space-4) var(--space-4); opacity: 1; transition: opacity 320ms ease; }
+.contacts-screen__next[data-visible='false'] { opacity: 0; pointer-events: none; }
+.contacts-screen__next button { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: 0; border: 0; background: transparent; cursor: pointer; min-width: calc(9 * var(--scene-unit)); min-height: var(--control-height-compact); color: var(--color-light-secondary); font-size: var(--text-small-size); text-decoration: none; }
+.contacts-screen__next button span { color: var(--color-yellow); font-size: calc(1.25 * var(--type-unit)); line-height: 1; transition: transform var(--control-transition-duration) var(--transition-easing); }
+.contacts-screen__next button:hover { color: var(--color-paper); }
+.contacts-screen__next button:hover span { transform: translateY(3px); }
+.contacts-screen__next button:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 3px; border-radius: var(--radius-control); }
+.contacts-visit { display: grid; grid-template-rows: auto auto auto; gap: var(--space-4); min-height: 100svh; padding-block: calc(6 * var(--scene-unit) + env(safe-area-inset-top, 0px)) var(--space-6); scroll-margin-top: calc(-1 * var(--header-clearance)); outline: none; }
+.contacts-visit__heading { display: flex; align-items: start; justify-content: space-between; gap: var(--space-6); min-width: 0; }
+.contacts-visit__address { min-width: 0; }
+.contacts-visit__heading h2 { margin: 0; font-size: clamp(calc(2 * var(--type-unit)),calc(3.6 * var(--type-vw)),calc(3.5 * var(--type-unit))); line-height: 1.05; letter-spacing: -.055em; }
+.contacts-visit__heading h2 span { color: var(--color-yellow); }
+.contacts-visit__maps { display: flex; flex: none; gap: var(--space-3); margin-top: calc(.2 * var(--type-unit)); }
+.contacts-visit__maps a { display: flex; align-items: center; justify-content: center; min-width: calc(8 * var(--scene-unit)); min-height: calc(2.75 * var(--scene-unit)); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--color-paper); transition: background-color var(--control-transition-duration) var(--transition-easing); }
+.contacts-visit__maps img { width: auto; height: auto; max-width: calc(7 * var(--scene-unit)); max-height: calc(1.5 * var(--scene-unit)); object-fit: contain; }
+.contacts-visit__maps a:hover { background: var(--color-yellow); }
+.contacts-visit__maps a:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 3px; }
+.contacts-visit__address p { color: var(--color-light-secondary); margin: var(--space-2) 0 0; font-size: var(--text-small-size); }
+.contacts-bento { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); grid-template-rows: repeat(2,minmax(0,1fr)); gap: var(--space-4); height: 100svh; min-height: 0; }
+.contacts-bento > * { min-width: 0; min-height: 0; margin: 0; border-radius: var(--radius-panel); overflow: hidden; }
+.contacts-bento__photo { position: relative; background: #171815; }
+.contacts-bento__hero { grid-column: 1; grid-row: 1 / span 2; }
+.contacts-bento__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (width < 64rem) {
+  .contacts-visit__heading { flex-wrap: wrap; gap: var(--space-3); }
 }
-
-.contacts-page .source-content #adresa.sec {
-  padding-block: clamp(var(--space-16), 8vw, var(--space-24));
+@media (width < 48rem) {
+  .contacts-screen__next { padding-bottom: var(--mobile-nav-reserve, var(--space-4)); }
+  .contacts-visit { gap: var(--space-3); padding-top: calc(5.5 * var(--scene-unit)); padding-bottom: var(--mobile-nav-reserve, var(--space-4)); }
+  .contacts-visit__heading h2 { font-size: calc(2 * var(--type-unit)); }
+  .contacts-visit__maps { width: 100%; margin-top: 0; }
+  .contacts-visit__maps a { flex: 1; min-width: 0; }
+  .contacts-visit__maps img { max-width: 100%; }
+  .contacts-bento { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: minmax(0,1.5fr) minmax(0,1fr); gap: var(--space-2); }
+  .contacts-bento__hero { grid-column: 1 / -1; grid-row: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .contacts-visit__maps a, .contacts-screen__next, .contacts-screen__next button span { transition: none; } }
 
-.contacts-page .source-content #adresa > .wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: min(100%, var(--content-width));
-  padding-inline: var(--page-gutter);
-}
-
-.contacts-page .source-content #adresa .sec-head {
-  max-width: 60rem;
-  margin: 0 0 clamp(var(--space-8), 6vw, var(--space-12));
-}
-
-.contacts-page .source-content #adresa .sec-head > .eyebrow {
-  margin: 0 0 var(--space-4);
-  color: var(--color-dark-secondary);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-}
-
-.contacts-page .source-content #adresa .sec-head > h1.source-heading--preserve-h2 {
-  max-width: 13ch;
-  margin: 0;
-  font-size: clamp(3rem, 7vw, 6.25rem);
-  font-weight: 600;
-  line-height: .98;
-  letter-spacing: -.065em;
-  text-wrap: balance;
-}
-
-.contacts-page .source-content #adresa .sec-head > p {
-  max-width: 42rem;
-  margin: var(--space-6) 0 0;
-  color: var(--color-dark-secondary);
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.65;
-}
-
-.contacts-page .source-content .ofis {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--grid-gap);
-}
-
-.contacts-page .source-content .ofis-big {
-  grid-column: 1 / span 9;
-  min-width: 0;
-  margin: 0;
-}
-
-.contacts-page .source-content .ofis-big img,
-.contacts-page .source-content .ofis-row img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-control);
-}
-
-.contacts-page .source-content .ofis-big figcaption {
-  max-width: 42rem;
-  margin-top: var(--space-3);
-  color: var(--color-dark-secondary);
-  font-size: .8125rem;
-  line-height: 1.5;
-}
-
-.contacts-page .source-content .ofis-row {
-  grid-column: 5 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  align-items: start;
-  gap: var(--grid-gap);
-  min-width: 0;
-  margin-top: var(--space-4);
-}
-
-.contacts-page .source-content .ofis-row figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.contacts-page .source-content .addr-grid {
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(var(--space-12), 9vw, var(--space-24));
-}
-
-.contacts-page .source-content .acard {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.1fr);
-  align-items: center;
-  column-gap: clamp(var(--space-8), 8vw, var(--space-16));
-  width: min(100%, 72rem);
-  padding-block: var(--space-6);
-  border-top-color: var(--color-divider);
-}
-
-.contacts-page .source-content .acard > .tag {
-  grid-column: 1;
-  color: var(--color-dark-secondary);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.contacts-page .source-content .acard > h2.source-heading--preserve-h3 {
-  grid-column: 1;
-  margin: var(--space-3) 0 0;
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -.05em;
-}
-
-.contacts-page .source-content .acard > p {
-  grid-column: 1;
-  max-width: 36rem;
-  margin: var(--space-3) 0 0;
-  color: var(--color-dark-secondary);
-  line-height: 1.65;
-}
-
-.contacts-page .source-content .acard > .maps {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-4);
-  min-width: 0;
-  padding-left: clamp(var(--space-6), 4vw, var(--space-12));
-  border-left: 1px solid var(--color-divider);
-}
-
-.contacts-page .source-content .maps-lbl {
-  color: var(--color-dark-secondary);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.contacts-page .source-content .maps-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.contacts-page .source-content .mapbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 9rem;
-  min-height: 3rem;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-control);
-  background: transparent;
-  transition: background-color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing);
-}
-
-.contacts-page .source-content .mapbtn:hover {
-  border-color: var(--color-graphite);
-  background: rgb(1 1 1 / 4%);
-}
-
-.contacts-page .source-content .mapbtn img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 1.75rem;
-  object-fit: contain;
-}
-
-.contacts-page .source-content .mapbtn:focus-visible {
-  border-radius: var(--radius-control);
-  outline: 2px solid var(--color-graphite);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 5px var(--color-paper);
-}
-
-@media (max-width: 64rem) {
-  .contacts-page .source-content .ofis-big { grid-column: 1 / span 10; }
-  .contacts-page .source-content .ofis-row { grid-column: 4 / -1; }
-  .contacts-page .source-content .acard { grid-template-columns: minmax(0, .85fr) minmax(15rem, 1.15fr); column-gap: var(--space-8); }
-  .contacts-page .source-content .mapbtn { min-width: 8rem; }
-}
-
-@media (max-width: 48rem) {
-  .contacts-page .source-content #adresa.sec { padding-block: var(--space-16); }
-  .contacts-page .source-content #adresa .sec-head { margin-bottom: var(--space-8); }
-  .contacts-page .source-content #adresa .sec-head > h1.source-heading--preserve-h2 { max-width: 11ch; font-size: clamp(2.75rem, 10vw, 4.25rem); }
-  .contacts-page .source-content .ofis { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .contacts-page .source-content .ofis-big,
-  .contacts-page .source-content .ofis-row { grid-column: 1; }
-  .contacts-page .source-content .ofis-row { margin-top: 0; }
-  .contacts-page .source-content .addr-grid { margin-top: var(--space-12); }
-  .contacts-page .source-content .acard { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .contacts-page .source-content .acard > .tag,
-  .contacts-page .source-content .acard > h2.source-heading--preserve-h3,
-  .contacts-page .source-content .acard > p,
-  .contacts-page .source-content .acard > .maps { grid-column: 1; }
-  .contacts-page .source-content .acard > .maps {
-    grid-row: auto;
-    margin-top: var(--space-6);
-    padding: var(--space-6) 0 0;
-    border-top: 1px solid var(--color-divider);
-    border-left: 0;
-  }
-}
-
-@media (max-width: 30rem) {
-  .contacts-page .source-content #adresa.sec { padding-block: var(--space-12); }
-  .contacts-page .source-content .ofis-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .contacts-page .source-content .mapbtn { flex: 1 1 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contacts-page .source-content .mapbtn { transition: none; }
-}
-
-/* Stage 21 desktop visit rail. Source DOM order remains unchanged. */
-@media (min-width: 75.0625rem) {
-  .contacts-page .source-content #adresa > .wrap {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: min-content;
-    gap: var(--grid-gap);
-    width: min(var(--page-width), var(--content-width));
-    margin-inline: auto;
-    box-sizing: border-box;
-    padding-inline: var(--page-gutter);
-  }
-
-  .contacts-page .source-content #adresa .sec-head {
-    grid-column: 1 / 13;
-    grid-row: 1;
-  }
-
-  .contacts-page .source-content #adresa .ofis {
-    grid-column: 1 / 8;
-    grid-row: 2 / 4;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: min-content min-content;
-    align-self: start;
-    min-width: 0;
-  }
-
-  .contacts-page .source-content #adresa .ofis-big {
-    grid-column: 1 / 13;
-    grid-row: 1;
-    min-width: 0;
-  }
-
-  .contacts-page .source-content #adresa .ofis-row {
-    grid-column: 1 / 13;
-    grid-row: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    margin-top: var(--space-6);
-  }
-
-  .contacts-page .source-content #adresa .addr-grid {
-    grid-column: 8 / 13;
-    grid-row: 2 / 4;
-    grid-template-columns: minmax(0, 1fr);
-    align-self: start;
-    min-width: 0;
-    margin-top: 0;
-  }
-
-  .contacts-page .source-content #adresa .acard {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
-    align-items: start;
-  }
-
-  .contacts-page .source-content #adresa .acard > .tag,
-  .contacts-page .source-content #adresa .acard > h2.source-heading--preserve-h3,
-  .contacts-page .source-content #adresa .acard > p,
-  .contacts-page .source-content #adresa .acard > .maps {
-    grid-column: 1;
-  }
-
-  .contacts-page .source-content #adresa .acard > .maps {
-    grid-row: auto;
-    margin-top: var(--space-6);
-    padding: var(--space-6) 0 0;
-    border-top: 1px solid var(--color-divider);
-    border-left: 0;
-  }
-
-  .contacts-page .source-content #adresa .maps-row {
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .contacts-page .source-content #adresa .mapbtn:focus-visible {
-    outline: 2px solid var(--color-graphite);
-    outline-offset: 2px;
-    box-shadow: none;
-  }
-}
+/* Keep the destination visible without outlining the entire section. */
+.contacts-visit:focus-visible { outline: none; }
+.contacts-visit:focus-visible .contacts-visit__heading h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; text-decoration-color: var(--color-yellow); }

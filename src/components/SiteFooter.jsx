@@ -18,7 +18,7 @@ export default function SiteFooter({ contacts = [] }) {
   const whatsapp = contacts.find(({ href = '' }) => href.includes('wa.me/'))
   const office = contacts.find(({ label = '' }) => label.includes('Алеутская'))
   const autodrome = contacts.find(({ label = '' }) => label.includes('Автодром'))
-  const officeHours = contacts.filter(({ label = '' }) => /^(Пн|Сб|Вс)/.test(label))
+  const officeHours = contacts.filter(({ label = '' }) => /^(Пн|Пт|Сб|Вс)/.test(label))
 
   return <footer id="footer" className="site-footer">
     <div className="site-container site-footer__grid">
@@ -35,12 +35,13 @@ export default function SiteFooter({ contacts = [] }) {
         {phone && <a href={phone.href}>{phone.label}</a>}
         {whatsapp && <a href={whatsapp.href} target="_blank" rel="noopener"><SocialIcon name="whatsapp" />{whatsapp.label}</a>}
         {telegram && <a href={telegram.href} target="_blank" rel="noopener"><SocialIcon name="telegram" />{telegram.label}</a>}
-        <a href="https://www.instagram.com/drive_guru" target="_blank" rel="noopener"><SocialIcon name="instagram" />nelzyagram</a>
+        <a href="https://www.instagram.com/drive_guru" target="_blank" rel="noopener"><SocialIcon name="instagram" />Instagram</a>
         <a href="https://www.youtube.com/@driveguru4301" target="_blank" rel="noopener"><SocialIcon name="youtube" />YouTube</a>
       </div>
       <div className="site-footer__column">
         {officeHours.length > 0 && <div className="site-footer__schedule"><h2>Часы работы</h2><p>{officeHours.map((item, index) => <React.Fragment key={item.label}>{index > 0 && <br />}{item.label}</React.Fragment>)}</p></div>}
         <a className="site-footer__booking" href={costQuizLink.href}>{costQuizLink.label} →</a>
+        <a className="site-footer__policy" href="/podarki/">Подарочные сертификаты</a>
         <a className="site-footer__policy" href={privacyPolicy.href} target="_blank" rel="noopener">Политика конфиденциальности</a>
         <div className="site-footer__maps">
           <a href="https://2gis.ru/vladivostok/geo/70000001091306613" target="_blank" rel="noopener" aria-label="Мы на 2ГИС"><img src="/assets/images/2gis-ico.webp" alt="" loading="lazy" /><span>2ГИС</span></a>

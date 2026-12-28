@@ -1,9 +1,10 @@
-.policy-page { max-width: 58rem; padding-block: var(--space-16); }
+.policy-page { padding-block: var(--space-16); }
 .policy-page header { padding-bottom: var(--space-8); border-bottom: 1px solid var(--color-divider); }
-.policy-page h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); margin-block: var(--space-4); }
-.policy-page__eyebrow { font-family: var(--font-display); font-size: .8rem; font-weight: var(--font-weight-display-label); text-transform: uppercase; letter-spacing: var(--font-tracking-display-label); }
+.policy-page h1 { font-size: min(var(--title-page), 7.55vw); line-height: 1.1; letter-spacing: -.04em; overflow-wrap: normal; hyphens: auto; margin-block: var(--space-4); }
+.policy-page__eyebrow { font-family: var(--font-display); font-size: calc(0.8 * var(--type-unit)); font-weight: var(--font-weight-display-label); text-transform: uppercase; letter-spacing: var(--font-tracking-display-label); }
 .policy-page__body { padding-block: var(--space-8); overflow-wrap: anywhere; }
-.policy-page__body h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-block: var(--space-8) var(--space-4); }
+.policy-page__body h2 { font-size: clamp(calc(1.4 * var(--type-unit)), calc(3 * var(--type-vw)), calc(2 * var(--type-unit))); margin-block: var(--space-8) var(--space-4); }
 .policy-page__body h2:first-child { margin-top: 0; }
 .policy-page__body p + p { margin-top: var(--space-4); }
-.policy-page footer { border-top: 1px solid var(--color-divider); padding-top: var(--space-8); font-size: .9rem; }
+.policy-page footer { border-top: 1px solid var(--color-divider); padding-top: var(--space-8); font-size: calc(0.9 * var(--type-unit)); }
+.policy-page__body, .policy-page footer { max-width: var(--text-measure); }
