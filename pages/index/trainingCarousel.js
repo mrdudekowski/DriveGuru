@@ -108,6 +108,20 @@ export function attachTrainingCarousel(carousel, {
     }
   }
 
+  let swipe
+  const onPointerDown = event => {
+    swipe = event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button')
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      : null
+  }
+  const onPointerUp = event => {
+    const start = swipe
+    swipe = null
+    if (!start || start.id !== event.pointerId) return
+    const dx = event.clientX - start.x
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(event.clientY - start.y) * 1.5) return
+    changeSlide(getNextTrainingIndex(activeIndex, dx < 0 ? 1 : -1, slides.length))
+  }
   const onKeyDown = event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key === 'ArrowLeft') {
@@ -160,6 +174,8 @@ export function attachTrainingCarousel(carousel, {
   setActiveIndex(activeIndex)
   carousel.addEventListener('click', onClick)
   carousel.addEventListener('keydown', onKeyDown)
+  carousel.addEventListener('pointerdown', onPointerDown)
+  carousel.addEventListener('pointerup', onPointerUp)
   documentRef.addEventListener('visibilitychange', onVisibilityChange)
   motionQuery?.addEventListener?.('change', onMotionPreferenceChange)
   startTimer()
@@ -168,6 +184,8 @@ export function attachTrainingCarousel(carousel, {
     stopTimer()
     carousel.removeEventListener('click', onClick)
     carousel.removeEventListener('keydown', onKeyDown)
+    carousel.removeEventListener('pointerdown', onPointerDown)
+    carousel.removeEventListener('pointerup', onPointerUp)
     documentRef.removeEventListener('visibilitychange', onVisibilityChange)
     motionQuery?.removeEventListener?.('change', onMotionPreferenceChange)
     observer?.disconnect()

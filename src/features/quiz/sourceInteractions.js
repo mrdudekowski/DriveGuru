@@ -54,6 +54,7 @@ export function attachSourceInteractions(root) {
   let priceText = ''
   let sending = false
   const pricingStory = root.querySelector('.pricing-story')
+  const mobilePrices = root.querySelector('.mobile-prices')
   const pricingOffers = pricingStory?.querySelector('.pricing-story__offers')
   if (pricingStory && pricingOffers) {
     pricingStory.dataset.selection = 'none'
@@ -345,9 +346,20 @@ export function attachSourceInteractions(root) {
       })
       return
     }
-    if (event.target.closest('#btnAKPP, #btnMKPP')) {
-      const mechanical = event.target.closest('#btnMKPP')
-      const nextSelection = mechanical ? 'manual' : 'automatic'
+    const choice = event.target.closest('#btnAKPP, #btnMKPP, [data-course-box]')
+    if (choice) {
+      const nextSelection = choice.dataset.courseBox || (choice.id === 'btnMKPP' ? 'manual' : 'automatic')
+      const mechanical = nextSelection === 'manual'
+      const offer = programs[nextSelection]
+      if (mobilePrices && mobilePrices.dataset.box !== nextSelection) {
+        mobilePrices.dataset.box = nextSelection
+        mobilePrices.querySelectorAll('[data-course-box]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.courseBox === nextSelection))
+        })
+        text(mobilePrices, '.course-total strong', `${formatAmount(offer.amount)} ₽`)
+        text(mobilePrices, '.course-total span', `${offer.practiceHours} ч практики`)
+        mobilePrices.querySelector('.course-info a').href = `/stoimost/?box=${nextSelection}#ceny`
+      }
       const selectionChanged = pricingStory && pricingStory.dataset.selection !== nextSelection
       root.querySelector('#btnAKPP')?.classList.toggle('active', !mechanical)
       root.querySelector('#btnMKPP')?.classList.toggle('active', !!mechanical)
@@ -359,7 +371,6 @@ export function attachSourceInteractions(root) {
         pricingOffers.setAttribute('aria-hidden', 'false')
         pricingOffers.inert = false
       }
-      const offer = programs[nextSelection]
       const { code } = transmissions[nextSelection]
       text(root, '#extPrice', formatAmount(offer.amount))
       text(root, '#extHours', practiceText(offer))

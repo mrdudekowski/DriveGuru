@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { usePageContext } from 'vike-react/usePageContext'
 import { primaryNavigation, secondaryNavigationGroups, mapNavigation, headerCtaLink as defaultCta, isActiveRoute, sitePath } from '../data/navigation'
-import FloatingContactActions from './FloatingContactActions'
+import FloatingContactActions, { ContactIcon } from './FloatingContactActions'
+import { contactLinks } from '../data/contacts'
 import './SiteHeader.css'
 
 const menuBackgroundSelector = 'main, footer, .mobile-bottom-nav, .cookie-consent, .skip-link'
@@ -78,7 +79,7 @@ function NavigationLinks({ links, pathname, hash = '', setHash, onNavigate }) {
     }}>{icon && <img className="site-header__menu-link-icon" src={icon} alt="" loading="lazy" />}{label}</a>)
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ mobileHero }) {
   const pageContext = usePageContext()
   const urlPathname = sitePath(pageContext.urlPathname || (typeof window !== 'undefined' ? window.location.pathname : '/'))
   const normalizedPath = urlPathname.replace(/\/+$/, '') || '/'
@@ -118,13 +119,17 @@ export default function SiteHeader() {
     const hero = document.querySelector('.home-page #top')
     const headerElement = header.current
     if (!hero || !headerElement) return undefined
+    const mobileAction = mobileHero?.querySelector('.hero-cta')
 
     let updateFrame = null
     const updateHeaderVisibility = () => {
       updateFrame = null
       const heroBottom = hero.getBoundingClientRect().bottom
-      setFooterAtTop(Boolean(footer && footer.getBoundingClientRect().top <= headerElement.getBoundingClientRect().bottom))
-      const nextHidden = window.scrollY > 1 && heroBottom <= window.innerHeight * .65
+      const headerBottom = mobileHero ? headerElement.offsetHeight : headerElement.getBoundingClientRect().bottom
+      setFooterAtTop(Boolean(footer && footer.getBoundingClientRect().top <= headerBottom))
+      const nextHidden = window.scrollY > 1 && (mobileAction
+        ? mobileAction.getBoundingClientRect().bottom <= 0
+        : heroBottom <= window.innerHeight * .65)
       if (nextHidden) {
         const range = document.documentElement.scrollHeight - window.innerHeight
         const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
@@ -144,6 +149,8 @@ export default function SiteHeader() {
     updateHeaderVisibility()
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleHeaderVisibilityUpdate) : null
     resizeObserver?.observe(document.body)
+    const media = mobileHero?.querySelector('.hero-media')
+    if (media) resizeObserver?.observe(media)
     window.addEventListener('scroll', scheduleHeaderVisibilityUpdate, { passive: true })
     window.addEventListener('resize', scheduleHeaderVisibilityUpdate)
     return () => {
@@ -152,7 +159,7 @@ export default function SiteHeader() {
       window.removeEventListener('scroll', scheduleHeaderVisibilityUpdate)
       window.removeEventListener('resize', scheduleHeaderVisibilityUpdate)
     }
-  }, [isHomePage, menuPresent, prefersReducedMotion])
+  }, [isHomePage, menuPresent, prefersReducedMotion, mobileHero])
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -398,7 +405,7 @@ export default function SiteHeader() {
   const menuSections = isWideMenu
     ? [...secondaryNavigationGroups, { label: 'Адреса', links: [addressLink, ...mapNavigation] }]
     : [
-      { label: 'Основное', links: primaryNavigation },
+      { label: 'Основное', links: mobileHero ? [...primaryNavigation, { href: '/#sдали', label: 'Видео выпускников' }] : primaryNavigation },
       { label: 'Адреса', links: [addressLink, ...mapNavigation] },
       ...secondaryNavigationGroups,
     ]
@@ -423,6 +430,7 @@ export default function SiteHeader() {
       <a className="site-header__brand" href="/" aria-label="Драйв Гуру"><img src="/icons/logo-v3.svg" width="595" height="271" alt="Драйв Гуру" /></a>
       <nav className="site-header__primary" aria-label="Основная навигация"><NavigationLinks links={primaryNavigation} pathname={urlPathname} hash={hash} setHash={setHash} /></nav>
       <div className="site-header__actions">
+        {mobileHero && !menuPresent && <a className="site-header__phone" href={contactLinks.phone.href} aria-label="Позвонить в Драйв Гуру"><ContactIcon name="phone" /></a>}
         <a className="button-primary site-header__cta" href={headerCtaLink.href}>{headerCtaLink.label}</a>
         <button className="site-header__menu-button" type="button" ref={menuButton}
           aria-label={menuOpen ? 'Закрыть меню' : 'Меню'} aria-expanded={menuOpen} aria-controls="site-menu" onClick={toggleMenu}>
@@ -440,14 +448,17 @@ export default function SiteHeader() {
         <div className="site-header__menu-top site-container">
           <span className="site-header__menu-label">Навигация</span>
         </div>
-        <nav aria-label="Разделы" inert={!menuOpen}><div className="site-header__menu-sections site-container">
-          {menuSections.map(({ label, links }) => <section className="site-header__menu-group" key={label} aria-label={label}>
-            <h2 className="site-header__menu-group-title">{label}</h2>
-            <ul className="site-header__menu-links">
-              {links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLinks links={[link]} pathname={urlPathname} hash={hash} setHash={setHash} onNavigate={navigateFromMenu} /></li>)}
-            </ul>
-          </section>)}
-        </div></nav>
+        <nav aria-label="Разделы" inert={!menuOpen}>
+          {mobileHero && <FloatingContactActions inline />}
+          <div className="site-header__menu-sections site-container">
+            {menuSections.map(({ label, links }) => <section className="site-header__menu-group" key={label} aria-label={label}>
+              <h2 className="site-header__menu-group-title">{label}</h2>
+              <ul className="site-header__menu-links">
+                {links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLinks links={[link]} pathname={urlPathname} hash={hash} setHash={setHash} onNavigate={navigateFromMenu} /></li>)}
+              </ul>
+            </section>)}
+          </div>
+        </nav>
         {isPhoneMenu && <a className="button-primary site-header__menu-cta" href={headerCtaLink.href} inert={!menuOpen} onClick={event => navigateFromMenu({ href: headerCtaLink.href, event })}>{headerCtaLink.label}</a>}
       </div>
     </div>

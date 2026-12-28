@@ -1,5 +1,40 @@
 import { canSubmitLead } from '../../src/features/lead/availability'
-import { programs, transmissions, practiceText, formatAmount, requestHref } from '../../src/content/prices'
+import { programs, transmissions, practiceText, formatAmount, paymentPlan, requestHref } from '../../src/content/prices'
+
+function mobilePrices(paymentDetails, note) {
+  const offer = programs.automatic
+  return `<div class="wrap mobile-prices" data-box="${offer.id}">
+    <h2>Выбери свой курс</h2>
+    <div class="course-ticket">
+      <div class="course-gears" role="group" aria-label="Коробка передач">
+        ${Object.entries(transmissions).map(([box, gear]) =>
+          `<button type="button" data-course-box="${box}" aria-pressed="${box === offer.id}">${gear.name}</button>`
+        ).join('')}
+      </div>
+      <div class="course-total" aria-live="polite" aria-atomic="true">
+        <strong>${formatAmount(offer.amount)}&nbsp;₽</strong>
+        <span>${offer.practiceHours} ч практики</span>
+      </div>
+      <p>Теория включена</p>
+      <a class="course-request" data-price-context="beginner" href="${requestHref('beginner', offer.id)}">${canSubmitLead ? 'Записаться на курс' : 'Связаться по курсу'} <span aria-hidden="true">→</span></a>
+    </div>
+    <details class="course-info" name="home-course">
+      <summary>Что входит в курс</summary>
+      <div>
+        <ul>${offer.inclusions.map(item => `<li>${item}</li>`).join('')}</ul>
+        <a href="/stoimost/?box=${offer.id}#ceny">Все программы и цены <span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
+    <details class="course-payment" name="home-course">
+      <summary><span><b>Оплата и льготы</b><small>${paymentPlan.payments} платежа без переплат</small></span></summary>
+      <div>
+        ${paymentDetails.join('')}
+        ${note}
+        <a href="/sovety/">Советы начинающим <span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
+  </div>`
+}
 
 function choice(box) {
   const { name, code } = transmissions[box]
@@ -49,6 +84,7 @@ function takeElementByClass(markup, tagName, className) {
 
 export function decoratePricingSection(markup, { pageHeading = false } = {}) {
   let benefitCount = 0
+  const paymentDetails = []
   let decorated = markup
     .replace('<div class="wrap">', '<div class="wrap pricing-story">')
     .replace('<div class="sec-head">', '<div class="sec-head pricing-story__intro">')
@@ -62,10 +98,12 @@ export function decoratePricingSection(markup, { pageHeading = false } = {}) {
 
   decorated = decorated.replace(/<div class="pay-callout">[\s\S]*?<b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span>[\s\S]*?<\/div>\s*<\/div>/, (_, title, body) => {
     benefitCount += 1
+    paymentDetails.push(`<p>${body}</p>`)
     return `<div class="pay-callout price-faq" data-price-faq><button class="price-faq__summary" data-price-faq-trigger type="button" aria-expanded="false" aria-controls="pricing-benefit-${benefitCount}"><span class="price-faq__icon price-faq__icon--currency" aria-hidden="true">₽</span><span class="price-faq__title" role="heading" aria-level="3">${title}</span><span class="price-faq__chevron" aria-hidden="true"></span></button><div class="price-faq__body collapse-motion" data-price-faq-panel id="pricing-benefit-${benefitCount}" aria-hidden="true" inert><p>${body}</p></div></div>`
   })
   decorated = decorated.replace(/<div class="pitem">\s*(<svg[\s\S]*?<\/svg>)\s*<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>\s*<\/div>/g, (_, icon, title, body) => {
     benefitCount += 1
+    paymentDetails.push(`<p><b>${title}</b>${body}</p>`)
     return `<div class="pitem price-faq" data-price-faq><button class="price-faq__summary" data-price-faq-trigger type="button" aria-expanded="false" aria-controls="pricing-benefit-${benefitCount}"><span class="price-faq__icon" aria-hidden="true">${icon}</span><span class="price-faq__title" role="heading" aria-level="3">${title}</span><span class="price-faq__chevron" aria-hidden="true"></span></button><div class="price-faq__body collapse-motion" data-price-faq-panel id="pricing-benefit-${benefitCount}" aria-hidden="true" inert><p>${body}</p></div></div>`
   })
   if (benefitCount !== 3) throw new Error(`Expected 3 pricing support accordions, received ${benefitCount}`)
@@ -88,6 +126,7 @@ export function decoratePricingSection(markup, { pageHeading = false } = {}) {
   const support = `<div class="pricing-story__support">${installment.element}${benefits.element}${note.element}<a class="pricing-story__advice-link" href="/sovety/">Советы начинающим <span aria-hidden="true">↗</span></a></div>`
   const selectorArea = `<div class="pricing-story__selector-area"><p class="pricing-story__prompt" id="gearbox-prompt">С нуля · выбери коробку, чтобы увидеть состав курса</p>${switcher.element}<p class="pricing-story__experienced">Уже учился и водил? <strong>${programs.start.practiceHours} ч за ${formatAmount(programs.start.amount)}&nbsp;₽</strong> на любой коробке.</p><div class="pricing-story__offers-reveal">${offers.element}</div></div>`
   const ordered = `${intro.element}${selectorArea}${support}`
-  const result = decorated.replace(wrapper.element, `<div class="wrap pricing-story" data-selection="none">${ordered}</div>`)
+  const mobile = pageHeading ? '' : mobilePrices(paymentDetails, note.element)
+  const result = decorated.replace(wrapper.element, `<div class="wrap pricing-story" data-selection="none">${ordered}</div>${mobile}`)
   return pageHeading ? result.replaceAll('aria-level="3"', 'aria-level="2"') : result
 }

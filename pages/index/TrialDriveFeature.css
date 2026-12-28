@@ -1,7 +1,7 @@
 .home-trial-drive { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-8); width: min(var(--page-width), var(--editorial-width)); margin: 0 auto; padding: var(--space-8); border: 1px solid var(--color-card-border-on-dark); border-radius: var(--radius-card); background:
     linear-gradient(90deg, #090907 0%, #080807ed 32%, #0808075c 73%, #08080739),
     linear-gradient(0deg, #0009, transparent 60%),
-    url('/assets/images/generated/training/training-city-golden-bridge-wheel-v2.webp') center 63% / cover; color: var(--color-paper); }
+    url('/assets/images/generated/training/trial-drive-bridge.webp') center 63% / cover; color: var(--color-paper); }
 .home-trial-drive__copy { max-width: 62ch; }
 .home-trial-drive .home-eyebrow { margin: 0 0 var(--space-2); color: var(--color-yellow); }
 .home-trial-drive h2 { margin: 0; font: 600 clamp(calc(1.75 * var(--type-unit)), calc(3.5 * var(--type-vw)), calc(2.75 * var(--type-unit)))/1.08 var(--font-display); letter-spacing: var(--font-tracking-display-section); }

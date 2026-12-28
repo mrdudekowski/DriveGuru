@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { privacyPolicy } from '../../data/contacts'
 import { enableMetrika, getAnalyticsConsent, saveAnalyticsConsent } from '../../services/metrika'
 import './CookieConsent.css'
@@ -9,7 +10,7 @@ export function openCookieSettings() {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(settingsEvent))
 }
 
-export default function CookieConsent() {
+export default function CookieConsent({ bannerHost }) {
   const [visible, setVisible] = useState(false)
   const [ready, setReady] = useState(false)
   const [settingsMode, setSettingsMode] = useState(false)
@@ -61,7 +62,7 @@ export default function CookieConsent() {
       observer.disconnect()
       banner.removeAttribute('data-offscreen')
     }
-  }, [ready, visible, settingsMode])
+  }, [ready, visible, settingsMode, bannerHost])
 
   useLayoutEffect(() => {
     if (!ready || !visible || !settingsMode) return
@@ -149,7 +150,8 @@ export default function CookieConsent() {
 
   if (!ready || !visible) return null
 
-  return <aside ref={settingsPanel} className={`cookie-consent${settingsMode ? ' cookie-consent--settings' : ' cookie-consent--banner'}`} aria-label="Настройки файлов cookie">
+  const inHero = bannerHost && !settingsMode
+  const panel = <aside ref={settingsPanel} className={`cookie-consent${settingsMode ? ' cookie-consent--settings' : ' cookie-consent--banner'}`} aria-label="Настройки файлов cookie">
     <div className="cookie-consent__copy">
       <img src="/icons/cookie.svg" width="40" height="40" alt="" aria-hidden="true" />
       <div>
@@ -159,8 +161,9 @@ export default function CookieConsent() {
       </div>
     </div>
     <div className="cookie-consent__actions">
-      <button className="cookie-consent__accept" type="button" onClick={() => choose(true)}>Принять аналитику</button>
+      <button className="cookie-consent__accept" type="button" onClick={() => choose(true)}>{inHero ? 'Принять' : 'Принять аналитику'}</button>
       <button className="cookie-consent__reject" type="button" onClick={() => choose(false)}>Отклонить</button>
     </div>
   </aside>
+  return inHero ? createPortal(panel, bannerHost) : panel
 }

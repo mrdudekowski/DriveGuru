@@ -9,9 +9,11 @@ import online from '../../src/content/source-sections/online.html?raw'
 import PricingSection from './PricingSection'
 import team from '../../src/content/source-sections/team.html?raw'
 import { founder } from '../../src/content/brand'
+import { formatAmount, programs } from '../../src/content/prices'
 import drug from '../../src/content/source-sections/drug.html?raw'
 import finalCta from '../../src/content/source-sections/final-cta.html?raw'
 import './HomeHero.css'
+import './MobileHero.css'
 import './ReferralBanner.css'
 import './HomeTeam.css'
 import './WhySection.css'
@@ -20,6 +22,7 @@ import './OnlineStory.css'
 import './PriceSection.css'
 import './TrialDriveFeature.css'
 import ContractBanner from './ContractBanner'
+import './MobileSections.css'
 
 function responsiveWebp(src, sizes, deferred = false) {
   const base = src.slice(0, -4)
@@ -56,11 +59,11 @@ function decorateWhySection(markup) {
       return `${opening.replace('class="feat"', `class="feat why-card why-card--${names[slot]}"`)}${media}${message}`
     })
   let headingIndex = 0
-  const withToggles = decorated.replace(/<h3>([\s\S]*?)<\/h3>\s*<p>/g, (_, title) => {
+  const withToggles = decorated.replace(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g, (_, title, description) => {
     const slot = headingIndex++
     const id = `why-copy-${names[slot]}`
     const plainTitle = title.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
-    return `<h3><span>${title}</span><button class="why-card__toggle" type="button" data-why-toggle data-why-title="${plainTitle}" aria-expanded="false" aria-controls="${id}" aria-label="Показать описание: ${plainTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></h3><p id="${id}" aria-hidden="true" inert>`
+    return `<div class="why-card__copy"><h3><span>${title}</span><button class="why-card__toggle" type="button" data-why-toggle data-why-title="${plainTitle}" aria-expanded="false" aria-controls="${id}" aria-label="Показать описание: ${plainTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button></h3><p id="${id}" aria-hidden="true" inert>${description}</p></div>`
   })
   if (index !== names.length) throw new Error(`Expected ${names.length} source benefits in #pochemu, received ${index}`)
   if (headingIndex !== names.length) throw new Error(`Expected ${names.length} source benefit headings in #pochemu, received ${headingIndex}`)
@@ -98,7 +101,16 @@ function decorateTrainingSection(markup) {
 
 function decorateTeamSection(markup) {
   const profileIds = ['ilya', 'dmitry', 'maxim', 'natalya', 'anastasia', 'anna', 'irina']
-  const founderCard = `<article class="team-founder" aria-labelledby="team-founder-name"><figure class="team-founder__photo"><img src="${founder.portrait}" alt="${founder.alt}" loading="lazy" decoding="async"><figcaption class="team-founder__caption"><div><span class="team-founder__role">${founder.role}</span><h3 id="team-founder-name">${founder.name}</h3></div><a class="team-founder__about" href="/o-shkole/"><span>О школе</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a></figcaption></figure></article>`
+  const founderCard = `<article class="team-founder" aria-labelledby="team-founder-name">
+    <figure class="team-founder__photo">
+      <img src="${founder.portrait}" alt="${founder.alt}" loading="lazy" decoding="async">
+      <a class="team-founder__about" href="/o-shkole/"><span>О школе</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+      <figcaption class="team-founder__caption">
+        <h3 id="team-founder-name">${founder.name}</h3>
+        <span class="team-founder__role">${founder.role}</span>
+      </figcaption>
+    </figure>
+  </article>`
   let profileIndex = 0
   const decorated = markup
     .replace('class="sec patterned glow"', 'class="sec home-team"')
@@ -117,11 +129,13 @@ function decorateTeamSection(markup) {
   return decorated
 }
 function composeHomeHero(markup) {
+  const beginnerPrice = Math.min(programs.automatic.amount, programs.manual.amount)
   const scheduleMatch = markup.match(/\s*<div class="starts" id="startsHero"[\s\S]*?<\/div>/)
   const trustMatch = markup.match(/\s*<div class="trust-strip">[\s\S]*?<\/div>/)
   let hero = markup
     .replace(/\s*<a href="#quiz" class="start-pill"[\s\S]*?<\/a>/, '')
     .replace('Автошкола со <em>', 'Автошкола со<br class="hero-title-break"> <em>')
+    .replace('<div class="hero-cta">', `<p class="hero-course-price">Курс с нуля от <strong>${formatAmount(beginnerPrice)}&nbsp;₽</strong></p>$&`)
     .replace(/\s*<div class="starts" id="startsHero"[\s\S]*?<\/div>/, '')
     .replace(/\s*<div class="trust-strip">[\s\S]*?<\/div>/, '')
   const schedule = scheduleMatch?.[0]?.trim()
@@ -131,6 +145,22 @@ function composeHomeHero(markup) {
     : pochemu
   const why = decorateWhySection(whyMarkup)
   return { hero, why }
+}
+
+// Each group owns its selection. A late blur or pointerleave must not close a newer card.
+function exclusiveCards(render) {
+  let active = null
+  return (card, expanded) => {
+    if (expanded) {
+      if (active === card) return
+      if (active) render(active, false)
+      active = card
+    } else {
+      if (active !== card) return
+      active = null
+    }
+    render(card, expanded)
+  }
 }
 
 export default function Page() {
@@ -184,32 +214,14 @@ export default function Page() {
     }
     const whyHoverQuery = window.matchMedia?.('(min-width: 48rem) and (hover: hover) and (pointer: fine)')
     const whyClickQuery = window.matchMedia?.('(max-width: 64rem), (hover: none), (pointer: coarse)')
-    const whyMotionQuery = window.matchMedia?.('(prefers-reduced-motion: no-preference)')
     const whyCards = [...page.querySelectorAll('#pochemu .why-card')]
-    const whyCardAnimations = new WeakMap()
-    const readCssTime = (element, property, fallback) => {
-      const value = getComputedStyle(element).getPropertyValue(property).trim()
-      const amount = Number.parseFloat(value)
-      if (!Number.isFinite(amount)) return fallback
-      return value.endsWith('ms') ? amount : value.endsWith('s') ? amount * 1000 : fallback
-    }
-    const animateContentShift = (elements, before, expanded, timing) => {
-      const duration = readCssTime(timing.element, expanded ? timing.open : timing.close, expanded ? 820 : 360)
-      const easing = expanded ? 'cubic-bezier(.2, .7, .25, 1)' : 'cubic-bezier(.4, 0, 1, 1)'
-      return elements.flatMap(element => {
-        const offset = before.get(element) - element.getBoundingClientRect().top
-        if (Math.abs(offset) < 1) return []
-        return [element.animate(
-          [{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0px)' }],
-          { duration, easing },
-        )]
-      })
-    }
-    const animateWhyCard = (card, expanded) => {
-      if ((card.dataset.whyExpanded === 'true') === expanded) return
-      const elements = [card.querySelector('h3'), card.querySelector('p')].filter(Boolean)
-      const before = new Map(elements.map(element => [element, element.getBoundingClientRect().top]))
-      whyCardAnimations.get(card)?.forEach(animation => animation.cancel())
+    // The mobile title travels exactly the space reserved for the description.
+    const whySizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        target.parentElement.style.setProperty('--why-description-height', target.offsetHeight + 'px')
+      }
+    })
+    const setWhyCardExpanded = exclusiveCards((card, expanded) => {
       if (expanded) card.dataset.whyExpanded = 'true'
       else delete card.dataset.whyExpanded
       const toggle = card.querySelector('[data-why-toggle]')
@@ -218,39 +230,35 @@ export default function Page() {
       toggle?.setAttribute('aria-label', `${expanded ? 'Скрыть описание' : 'Показать описание'}: ${toggle.dataset.whyTitle}`)
       panel?.setAttribute('aria-hidden', String(!expanded))
       panel?.toggleAttribute('inert', !expanded)
-      whyCardAnimations.set(card, whyMotionQuery?.matches ? animateContentShift(elements, before, expanded, {
-        element: card,
-        open: '--why-title-open-duration',
-        close: '--why-title-close-duration',
-      }) : [])
-    }
+    })
     const resetWhyCards = () => {
       whyCards.forEach(card => {
-        animateWhyCard(card, false)
+        setWhyCardExpanded(card, false)
       })
     }
     whyHoverQuery?.addEventListener('change', resetWhyCards)
     whyClickQuery?.addEventListener('change', resetWhyCards)
     const whyCardCleanup = whyCards.map(card => {
+      whySizes?.observe(card.querySelector('p'))
       const onPointerEnter = event => {
         if (!whyHoverQuery?.matches || whyClickQuery?.matches || event.pointerType === 'touch') return
-        animateWhyCard(card, true)
+        setWhyCardExpanded(card, true)
       }
       const onPointerLeave = () => {
         if (!whyHoverQuery?.matches || whyClickQuery?.matches) return
-        animateWhyCard(card, card.matches(':focus-within'))
+        if (!card.matches(':focus-within')) setWhyCardExpanded(card, false)
       }
-      const onFocusIn = () => { if (whyHoverQuery?.matches && !whyClickQuery?.matches) animateWhyCard(card, true) }
+      const onFocusIn = () => { if (whyHoverQuery?.matches && !whyClickQuery?.matches) setWhyCardExpanded(card, true) }
       const onFocusOut = event => {
         if (event.relatedTarget && card.contains(event.relatedTarget)) return
-        animateWhyCard(card, card.matches(':hover') && whyHoverQuery?.matches && !whyClickQuery?.matches)
+        if (whyHoverQuery?.matches && !whyClickQuery?.matches && !card.matches(':hover')) setWhyCardExpanded(card, false)
       }
       card.addEventListener('pointerenter', onPointerEnter)
       card.addEventListener('pointerleave', onPointerLeave)
       card.addEventListener('focusin', onFocusIn)
       card.addEventListener('focusout', onFocusOut)
       const toggle = card.querySelector('[data-why-toggle]')
-      const onToggle = () => animateWhyCard(card, toggle.getAttribute('aria-expanded') !== 'true')
+      const onToggle = () => setWhyCardExpanded(card, toggle.getAttribute('aria-expanded') !== 'true')
       toggle?.addEventListener('click', onToggle)
       return () => {
         card.removeEventListener('pointerenter', onPointerEnter)
@@ -258,7 +266,6 @@ export default function Page() {
         card.removeEventListener('focusin', onFocusIn)
         card.removeEventListener('focusout', onFocusOut)
         toggle?.removeEventListener('click', onToggle)
-        whyCardAnimations.get(card)?.forEach(animation => animation.cancel())
       }
     })
     const detachTrainingCarousel = attachTrainingCarousel(page.querySelector('#etapy .training-story__carousel'))
@@ -271,43 +278,46 @@ export default function Page() {
         target.closest('[data-team-card]').style.setProperty('--team-details-height', target.offsetHeight + 'px')
       }
     })
-    const updateTeamCard = (card, updateState) => {
-      if (!card) return
-      updateState()
-      const expanded = card.classList.contains('is-open') || card.classList.contains('is-hovered') || card.classList.contains('is-focus-revealed')
-      if (expanded === card.classList.contains('is-revealed')) return
+    const setTeamCardExpanded = exclusiveCards((card, expanded) => {
+      if (!expanded) card.classList.remove('is-open', 'is-hovered', 'is-focus-revealed')
       card.classList.add('has-interacted')
       card.classList.toggle('is-revealed', expanded)
+      const button = card.querySelector('[data-team-toggle]')
+      button.setAttribute('aria-expanded', String(expanded))
+      button.setAttribute('aria-label', `${expanded ? 'Скрыть описание' : 'Показать описание'} ${button.dataset.teamName}`)
       card.querySelector('.team-person__details').toggleAttribute('inert', !expanded)
       const panel = card.querySelector('.team-person__bio')
       panel?.setAttribute('aria-hidden', String(!expanded))
       panel?.toggleAttribute('inert', !expanded)
+    })
+    const setTeamState = (card, reason, enabled) => {
+      card.classList.toggle(reason, enabled)
+      setTeamCardExpanded(card, card.matches('.is-open, .is-hovered, .is-focus-revealed'))
     }
     const onTeamPointerEnter = event => {
       if (!teamHoverQuery?.matches || event.pointerType === 'touch') return
-      updateTeamCard(event.currentTarget, () => event.currentTarget.classList.add('is-hovered'))
+      setTeamState(event.currentTarget, 'is-hovered', true)
     }
     const onTeamPointerLeave = event => {
       if (!teamHoverQuery?.matches || event.pointerType === 'touch') return
-      updateTeamCard(event.currentTarget, () => event.currentTarget.classList.remove('is-hovered'))
+      setTeamState(event.currentTarget, 'is-hovered', false)
     }
     const resetTeamHover = () => {
       if (teamHoverQuery?.matches) return
       teamCards.forEach(card => {
         if (card.classList.contains('is-hovered')) {
-          updateTeamCard(card, () => card.classList.remove('is-hovered'))
+          setTeamState(card, 'is-hovered', false)
         }
       })
     }
     teamHoverQuery?.addEventListener('change', resetTeamHover)
     const onTeamFocusIn = event => {
-      if (!event.target.matches(':focus-visible')) return
-      const card = event.currentTarget
-      updateTeamCard(card, () => card.classList.add('is-focus-revealed'))
+      if (event.target !== event.currentTarget || !event.target.matches(':focus-visible')) return
+      setTeamState(event.currentTarget, 'is-focus-revealed', true)
     }
     const onTeamFocusOut = event => {
       if (event.relatedTarget && event.currentTarget.contains(event.relatedTarget)) return
-      updateTeamCard(event.currentTarget, () => event.currentTarget.classList.remove('is-focus-revealed'))
+      setTeamState(event.currentTarget, 'is-focus-revealed', false)
     }
     teamCards.forEach(card => {
       const details = card.querySelector('.team-person__details')
@@ -322,13 +332,8 @@ export default function Page() {
       const button = event.currentTarget
       const expanded = button.getAttribute('aria-expanded') === 'true'
       const card = button.closest('[data-team-card]')
-      const nextExpanded = !expanded
-      button.setAttribute('aria-expanded', String(nextExpanded))
-      button.setAttribute('aria-label', `${nextExpanded ? 'Скрыть описание' : 'Показать описание'} ${button.dataset.teamName}`)
-      updateTeamCard(card, () => {
-        card.classList.toggle('is-open', nextExpanded)
-        if (!nextExpanded) card.classList.remove('is-focus-revealed')
-      })
+      if (expanded) setTeamCardExpanded(card, false)
+      else setTeamState(card, 'is-open', true)
     }
     teamToggles.forEach(button => button.addEventListener('click', toggleTeamBio))
     return () => {
@@ -345,6 +350,7 @@ export default function Page() {
       whyClickQuery?.removeEventListener('change', resetWhyCards)
       detachTrainingCarousel()
       teamToggles.forEach(button => button.removeEventListener('click', toggleTeamBio))
+      whySizes?.disconnect()
       teamSizes?.disconnect()
       teamHoverQuery?.removeEventListener('change', resetTeamHover)
       teamCards.forEach(card => {
@@ -360,7 +366,20 @@ export default function Page() {
   const training = decorateTrainingSection(etapy)
   const homeTeam = decorateTeamSection(team)
   return <div className="home-page source-page" ref={root}>
-    <div className="home-zone" data-home-surface="dark"><SourceSection html={hero} /><section className="home-trial-drive" aria-labelledby="trial-drive-title"><div className="home-trial-drive__copy"><p className="home-eyebrow">Попробуй за рулём</p><h2 id="trial-drive-title">Первое занятие с Гуру</h2><p>60 минут на закрытом автодроме — 1 000 ₽. Познакомишься с инструктором и попробуешь управлять машиной. Если решишь идти на курс, эта сумма засчитывается в стоимость обучения.</p></div><a className="btn btn-primary button-primary" href="/kontakty/?service=trial-drive#request">Записаться на пробное вождение <span aria-hidden="true">→</span></a></section><SourceSection html={why} /></div>
+    <div className="home-zone" data-home-surface="dark">
+      <SourceSection html={hero} />
+      <section className="home-trial-drive" aria-labelledby="trial-drive-title">
+        <div className="home-trial-drive__copy">
+          <p className="home-eyebrow">Попробуй за рулём</p>
+          <h2 id="trial-drive-title">Первое занятие с Гуру</h2>
+          <p><span className="trial-terms">60 минут на закрытом автодроме — <span>1 000 ₽</span>.</span> Познакомишься с инструктором и попробуешь управлять машиной. Если решишь идти на курс, эта сумма засчитывается в стоимость обучения.</p>
+        </div>
+        <a className="btn btn-primary button-primary" href="/kontakty/?service=trial-drive#request" aria-label="Записаться на пробное вождение">
+          <span>Записаться на пробное<span className="trial-label-end"> вождение</span></span> <span aria-hidden="true">→</span>
+        </a>
+      </section>
+      <SourceSection html={why} />
+    </div>
     <div className="home-zone" data-home-surface="light"><SourceSection html={training} className="home-training-story" /><SourceSection html={online} /></div>
     <div className="home-zone" data-home-surface="dark"><GraduateVideoFeature /></div>
     <div className="home-zone" data-home-surface="light"><PricingSection /><ContractBanner /></div>

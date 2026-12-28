@@ -37,6 +37,7 @@
 }
 
 .home-page #team.home-team .team-founder__photo {
+  --founder-inset: clamp(1rem, 1.45vw, 1.5rem);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -51,32 +52,33 @@
 
 .home-page #team.home-team .team-founder__photo::after {
   position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(180deg, transparent, rgb(1 1 1 / 82%));
+  inset: 0;
+  background: linear-gradient(180deg, transparent 44%, rgb(1 1 1 / 90%));
   content: '';
   pointer-events: none;
 }
 
 .home-page #team.home-team .team-founder__photo > img {
   display: block;
-  width: 100%;
+  width: 82%;
   height: 100%;
+  margin-left: auto;
+  /* Leave room for the link when the portrait card is narrower than 16rem. */
+  margin-top: clamp(0px, 16rem - 100%, 2rem);
   object-fit: cover;
-  object-position: center top;
+  object-position: left top;
+  mask-image: linear-gradient(to right, transparent, black 24%), linear-gradient(to bottom, transparent, black 4%);
+  mask-composite: intersect;
 }
 
 .home-page #team.home-team .team-founder__caption {
   position: absolute;
   z-index: 1;
-  inset: auto var(--card-padding-editorial) var(--card-padding-editorial);
+  inset: auto var(--founder-inset) var(--founder-inset);
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-1);
 }
-
-.home-page #team.home-team .team-founder__caption > div { min-width: min(100%, calc(9 * var(--type-unit))); }
 
 .home-page #team.home-team .team-founder__role,
 .home-page #team.home-team .tcard .role {
@@ -86,27 +88,38 @@
 .home-page #team.home-team .team-founder__role { color: var(--color-yellow); }
 
 .home-page #team.home-team .team-founder__caption h3 {
-  margin: var(--space-1) 0 0;
+  flex-basis: 100%;
+  margin: 0;
   font-size: clamp(calc(1.5 * var(--type-unit)), calc(2.2 * var(--type-vw)), calc(2 * var(--type-unit)));
 }
 
 .home-page #team.home-team .team-founder__about {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  left: calc(var(--founder-inset) - var(--space-2));
   display: inline-flex;
-  align-items: flex-end;
-  gap: var(--space-2);
-  min-height: var(--control-height-compact);
-  padding-block: 0 2px;
-  border-bottom: var(--border-width) solid var(--color-light-secondary);
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgb(1 1 1 / 85%);
   color: var(--color-paper);
-  font-size: var(--text-small-size);
-  flex-shrink: 0;
+  font-size: var(--text-meta-size);
+  line-height: 1.2;
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing), transform var(--control-transition-duration) var(--transition-easing);
+  transition: color var(--control-transition-duration) var(--transition-easing), transform var(--control-transition-duration) var(--transition-easing);
+}
+
+.home-page #team.home-team .team-founder__about::after {
+  position: absolute;
+  inset: -6px 0;
+  content: '';
 }
 
 .home-page #team.home-team .team-founder__about svg {
+  color: var(--color-yellow);
   width: calc(1 * var(--scene-unit));
   height: calc(1 * var(--scene-unit));
   fill: none;
@@ -118,7 +131,6 @@
 
 @media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
   .home-page #team.home-team .team-founder__about:hover {
-    border-color: var(--color-yellow);
     color: var(--color-yellow);
     transform: translateY(-2px);
   }
@@ -343,11 +355,6 @@
     grid-row: auto;
   }
 
-  .home-page #team.home-team .team-founder__photo > img {
-    object-fit: cover;
-    object-position: center top;
-  }
-
   /* A single spacer sets the minimum portrait ratio for all equal rows. */
   .home-page #team.home-team .team-founder::before {
     content: "";
@@ -364,11 +371,6 @@
 
   .home-page #team.home-team .home-team__grid {
     grid-template-columns: 1fr;
-  }
-
-  .home-page #team.home-team .team-founder__photo > img {
-    object-fit: cover;
-    object-position: center top;
   }
 
   .home-page #team.home-team .team-founder::before {

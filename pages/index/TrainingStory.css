@@ -75,8 +75,8 @@
 .home-page #etapy .training-story__overlay p {
   max-width: 48ch;
   margin: 0;
-  color: rgb(247 246 241 / 88%);
-  font-size: clamp(calc(1.125 * var(--type-unit)), calc(2 * var(--type-vw)), calc(1.75 * var(--type-unit)));
+  color: #c8c9c9;
+  font-size: clamp(var(--text-body-size), calc(1.5 * var(--type-vw)), calc(1.375 * var(--type-unit)));
   line-height: 1.5;
 }
 .home-page #etapy .training-story__controls {
@@ -155,7 +155,7 @@
   .home-page #etapy .training-story__image::after { background: linear-gradient(#0002, #000b 40%, #000c); }
   .home-page #etapy .training-story__overlay { inset-block-end: calc(5 * var(--scene-unit)); gap: var(--space-2); padding: var(--space-6) var(--space-4); }
   .home-page #etapy .training-story__overlay h3 { font-size: clamp(calc(2 * var(--type-unit)), calc(8.8 * var(--type-vw)), calc(2.75 * var(--type-unit))); }
-  .home-page #etapy .training-story__overlay p { max-width: 34ch; font-size: clamp(calc(1 * var(--type-unit)), calc(4.2 * var(--type-vw)), calc(1.125 * var(--type-unit))); line-height: 1.35; }
+  .home-page #etapy .training-story__overlay p { max-width: 34ch; font-size: clamp(.9375rem, 3.8vw, 1rem); line-height: 1.4; }
   .home-page #etapy .training-story__controls { right: var(--space-4); bottom: var(--space-3); left: var(--space-4); gap: var(--space-3); }
   .home-page #etapy .training-story__progress { flex-basis: clamp(calc(9 * var(--scene-unit)), 44vw, calc(14 * var(--scene-unit))); gap: calc(0.375 * var(--scene-unit)); }
   .home-page #etapy .training-story__progress-button { min-width: calc(1.25 * var(--scene-unit)); min-height: calc(2.75 * var(--scene-unit)); }
