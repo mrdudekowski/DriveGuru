@@ -28,6 +28,10 @@
   align-items: stretch;
 }
 
+.home-page #team.home-team .home-team__carousel-controls {
+  display: none;
+}
+
 .home-page #team.home-team .team-founder {
   position: relative;
   min-width: 0;
@@ -396,7 +400,25 @@
 .home-page #team.home-team [data-team-card="dmitry"] { --team-portrait-scale: 1.22; --team-portrait-position: center 34%; }
 .home-page #team.home-team [data-team-card="maxim"] { --team-portrait-scale: 1.1; }
 .home-page #team.home-team [data-team-card="anastasia"] { --team-portrait-scale: 1.26; }
-.home-page #team.home-team :is([data-team-card="anna"],[data-team-card="irina"]) { --team-portrait-position: center 4%; }
+.home-page #team.home-team [data-team-card="anna"] { --team-portrait-position: center 4%; }
+.home-page #team.home-team [data-team-card="irina"] {
+  --team-portrait-position: center center;
+  --team-portrait-scale: 1;
+  --team-portrait-reveal-scale: 1;
+}
+.home-page #team.home-team [data-team-card="irina"] .ph img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: 90%;
+  max-height: 90%;
+  margin: auto;
+  object-fit: contain;
+  transform-origin: center;
+  mask-image: linear-gradient(to bottom, transparent, black 6%, black 82%, transparent), linear-gradient(to right, transparent, black 9%);
+  mask-composite: intersect;
+}
 .home-page #team.home-team :is([data-team-card="anna"],[data-team-card="irina"]) .role { color: var(--color-yellow); }
 .home-page #team.home-team .home-team__person .ph { overflow: hidden; }
 

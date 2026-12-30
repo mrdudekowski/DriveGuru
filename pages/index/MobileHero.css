@@ -110,10 +110,11 @@
     min-height: 74cqw;
     transform: translate(-64.5%, -50%);
   }
-  #top .hero-cta { grid-area: action; }
+  #top .hero-cta { grid-area: action; justify-content: center; align-items: center; }
   #top .hero-cta .btn {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
     min-height: clamp(3.125rem, 6.7svh, 3.75rem);
     padding-inline: 1.375rem;
     font-size: 1rem;

@@ -188,8 +188,8 @@ body:has(.referral-page) { background: #080808; }
   .referral-lead { font-size: 16px; line-height: 1.35; }
   .referral-options { gap: 9px; font-size: 14px; margin-block: 20px; }
   .referral-options strong { font-size: clamp(20px, 6.15vw, 32px); }
-  .referral-buttons { gap: 8px; }
-  .referral-actions .button-primary { flex: 1; padding-inline: 6px; font-size: 14px; }
+  .referral-buttons { gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .referral-actions .button-primary { flex: 0 1 auto; font-size: 14px; }
   .referral-steps .referral-question { font-size: 14px; }
 }
 
@@ -232,7 +232,7 @@ body:has(.referral-page) { background: #080808; }
   .referral-options { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: block; margin: 0; }
   .referral-options span { display: flex; align-items: center; }
   .referral-options span::after { flex: 1; height: 1px; }
-  .referral-actions .button-primary { font-size: 13px; padding-inline: 6px; flex: 1; }
+  .referral-actions .button-primary { font-size: 13px; flex: 0 1 auto; }
   .referral-buttons { gap: 6px; }
   .referral-actions:has(textarea) { grid-column: 1 / -1; grid-row: 4; }
   body:has(.referral-page) .floating-contact-actions:not(.floating-contact-actions--inline) {

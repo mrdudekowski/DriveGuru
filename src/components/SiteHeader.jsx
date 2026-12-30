@@ -68,10 +68,10 @@ function getOpacityTransitionTime(element) {
   return time > 0 ? time : 300
 }
 
-function NavigationLinks({ links, pathname, hash = '', setHash, onNavigate }) {
+function NavigationLinks({ links, pathname, hash = '', setHash, onNavigate, preferLocation = false }) {
   return links.map(({ href, label, icon, external }) => <a key={`${href}-${label}`} href={href}
     target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
-    aria-current={!external ? (isActiveRoute(pathname, href, hash) || undefined) : undefined}
+    aria-current={!external ? (isActiveRoute(pathname, href, hash, { preferLocation }) || undefined) : undefined}
     onClick={(event) => {
       const [targetPath, fragment] = sitePath(href).split('#', 2)
       if (!external && fragment && (targetPath || '/') === pathname) setHash?.(`#${fragment}`)
@@ -87,6 +87,9 @@ export default function SiteHeader({ mobileHero }) {
   const headerCtaLink = normalizedPath.endsWith('/stoimost')
     ? { href: '/kontakty/#request', label: 'Помочь с выбором' }
     : isHomePage ? { href: '/kontakty/#request', label: 'Записаться' } : defaultCta
+  const menuCtaLink = normalizedPath.endsWith('/stoimost')
+    ? headerCtaLink
+    : { href: '/kontakty/#request', label: 'Записаться на обучение' }
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuPresent, setMenuPresent] = useState(false)
   const [footerAtTop, setFooterAtTop] = useState(false)
@@ -103,7 +106,7 @@ export default function SiteHeader({ mobileHero }) {
   const menuPanel = useRef(null)
   const header = useRef(null)
   const headerTransitionFocus = useRef(null)
-  const previousPath = useRef(urlPathname)
+  const previousPath = useRef(normalizedPath)
   const focusAfterClose = useRef(null)
   const menuRoutePending = useRef(false)
   const viewportResizeInProgress = useRef(false)
@@ -221,8 +224,8 @@ export default function SiteHeader({ mobileHero }) {
   }, [menuOpen, menuPresent, prefersReducedMotion])
 
   useEffect(() => {
-    if (previousPath.current === urlPathname) return
-    previousPath.current = urlPathname
+    if (previousPath.current === normalizedPath) return
+    previousPath.current = normalizedPath
     const menuHadFocus = menuPanel.current?.contains(document.activeElement)
     if (menuHadFocus || (menuRoutePending.current && document.activeElement === document.body)) {
       focusAfterClose.current = () => document.querySelector('main')?.focus({ preventScroll: true })
@@ -230,7 +233,7 @@ export default function SiteHeader({ mobileHero }) {
     menuRoutePending.current = false
     setMenuOpen(false)
     setMenuPresent(false)
-  }, [urlPathname])
+  }, [normalizedPath])
 
   useEffect(() => {
     const bar = header.current.querySelector('.site-header__bar')
@@ -387,6 +390,7 @@ export default function SiteHeader({ mobileHero }) {
       return
     }
     if (window.location.hash !== destination.hash) {
+      destination.pathname = window.location.pathname
       window.history.pushState(window.history.state, '', destination)
       setHash(destination.hash)
     }
@@ -402,11 +406,12 @@ export default function SiteHeader({ mobileHero }) {
 
   const isWideMenu = !isPhoneMenu && !isPrimaryNavHidden && !isCompact
   const addressLink = { href: '/kontakty/#adresa', label: 'Класс и автодром' }
+  const addressGroup = { label: 'Адреса', kind: 'addresses', links: [addressLink, ...mapNavigation] }
   const menuSections = isWideMenu
-    ? [...secondaryNavigationGroups, { label: 'Адреса', links: [addressLink, ...mapNavigation] }]
+    ? [...secondaryNavigationGroups, addressGroup]
     : [
-      { label: 'Основное', links: mobileHero ? [...primaryNavigation, { href: '/#sдали', label: 'Видео выпускников' }] : primaryNavigation },
-      { label: 'Адреса', links: [addressLink, ...mapNavigation] },
+      { label: 'Основное', kind: 'primary', links: mobileHero ? [...primaryNavigation, { href: '/#sдали', label: 'Видео выпускников' }] : primaryNavigation },
+      addressGroup,
       ...secondaryNavigationGroups,
     ]
   const headerClass = [
@@ -445,21 +450,22 @@ export default function SiteHeader({ mobileHero }) {
       role={isPhoneMenu ? 'dialog' : undefined} aria-modal={isPhoneMenu ? 'true' : undefined} aria-label={isPhoneMenu ? 'Навигация' : undefined}
       hidden={!menuPresent} tabIndex={isPhoneMenu ? -1 : undefined}>
       <div className="site-header__menu-inner">
-        <div className="site-header__menu-top site-container">
-          <span className="site-header__menu-label">Навигация</span>
-        </div>
         <nav aria-label="Разделы" inert={!menuOpen}>
-          {mobileHero && <FloatingContactActions inline />}
+          {mobileHero && !isPhoneMenu && <FloatingContactActions inline />}
           <div className="site-header__menu-sections site-container">
-            {menuSections.map(({ label, links }) => <section className="site-header__menu-group" key={label} aria-label={label}>
+            {menuSections.map(({ label, kind, links }) => <section className={`site-header__menu-group${kind ? ` site-header__menu-group--${kind}` : ''}`} key={label} aria-label={label}>
               <h2 className="site-header__menu-group-title">{label}</h2>
               <ul className="site-header__menu-links">
-                {links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLinks links={[link]} pathname={urlPathname} hash={hash} setHash={setHash} onNavigate={navigateFromMenu} /></li>)}
+                {links.map((link) => <li key={`${link.href}-${link.label}`}><NavigationLinks links={[link]} pathname={urlPathname} hash={hash} setHash={setHash} onNavigate={navigateFromMenu} preferLocation={isPhoneMenu} /></li>)}
               </ul>
             </section>)}
+            {isPhoneMenu && <section className="site-header__menu-group site-header__menu-contacts" aria-label="Связаться">
+              <h2 className="site-header__menu-group-title">Связаться</h2>
+              <FloatingContactActions inline />
+            </section>}
           </div>
         </nav>
-        {isPhoneMenu && <a className="button-primary site-header__menu-cta" href={headerCtaLink.href} inert={!menuOpen} onClick={event => navigateFromMenu({ href: headerCtaLink.href, event })}>{headerCtaLink.label}</a>}
+        {isPhoneMenu && <a className="button-primary site-header__menu-cta" href={menuCtaLink.href} inert={!menuOpen} onClick={event => navigateFromMenu({ href: menuCtaLink.href, event })}>{menuCtaLink.label}</a>}
       </div>
     </div>
   </header>

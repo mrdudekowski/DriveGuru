@@ -3,7 +3,7 @@ import React from 'react'
 const actions = {
   'kak-vybrat-avtoshkolu': [
     ['Пробное вождение', '/kontakty/?service=trial-drive#request'],
-    ['Документы школы', '/education/'],
+    ['Документы школы', '/education/index.html'],
   ],
   'kak-vybrat-instruktora': [
     ['Познакомиться с инструкторами', '/#team'],

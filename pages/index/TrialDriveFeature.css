@@ -13,5 +13,5 @@
 .home-trial-drive .btn:focus-visible { outline-color: var(--color-paper); }
 @media (max-width: 40rem) {
   .home-trial-drive { padding: var(--space-4); background-position: center, center, 34% center; background-color: #0006; background-blend-mode: normal, normal, multiply; }
-  .home-trial-drive .btn { width: 100%; padding-inline: var(--space-3); }
+  .home-trial-drive .btn { width: fit-content; justify-self: center; }
 }

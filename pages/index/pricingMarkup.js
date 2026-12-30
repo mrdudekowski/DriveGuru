@@ -1,6 +1,16 @@
 import { canSubmitLead } from '../../src/features/lead/availability'
 import { programs, transmissions, practiceText, formatAmount, paymentPlan, requestHref } from '../../src/content/prices'
 
+const adviceLink = `<a class="pricing-story__advice-link" href="/sovety/">
+  <span class="advice-stack" aria-hidden="true">
+    <img src="/assets/images/generated/advice/evening-768.webp" alt="" loading="lazy">
+    <img src="/images/hero/hero-v3.webp" alt="" loading="lazy">
+    <img src="/assets/images/generated/advice/meeting-768.webp" alt="" loading="lazy">
+  </span>
+  <span class="advice-caption"><strong>Что спросить у&nbsp;автошколы?</strong><span>6 вопросов перед записью</span></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>`
+
 function mobilePrices(paymentDetails, note) {
   const offer = programs.automatic
   return `<div class="wrap mobile-prices" data-box="${offer.id}">
@@ -30,9 +40,9 @@ function mobilePrices(paymentDetails, note) {
       <div>
         ${paymentDetails.join('')}
         ${note}
-        <a href="/sovety/">Советы начинающим <span aria-hidden="true">↗</span></a>
       </div>
     </details>
+    ${adviceLink}
   </div>`
 }
 
@@ -42,7 +52,6 @@ function choice(box) {
   return `<button id="${box === 'manual' ? 'btnMKPP' : 'btnAKPP'}" type="button" aria-pressed="false" aria-controls="pricing-offers">
     <span class="pricing-story__choice-name">${name}</span>
     <span class="pricing-story__choice-detail">${code} · ${offer.practiceHours} ч</span>
-    <strong class="pricing-story__choice-price">${formatAmount(offer.amount)}&nbsp;₽</strong>
   </button>`
 }
 
@@ -123,7 +132,7 @@ export function decoratePricingSection(markup, { pageHeading = false } = {}) {
   const starts = takeElementByClass(content, 'div', 'starts starts-wide pricing-story__starts')
   content = starts.rest
   const note = takeElementByClass(content, 'p', 'price-note pricing-story__note')
-  const support = `<div class="pricing-story__support">${installment.element}${benefits.element}${note.element}<a class="pricing-story__advice-link" href="/sovety/">Советы начинающим <span aria-hidden="true">↗</span></a></div>`
+  const support = `<div class="pricing-story__support">${installment.element}${benefits.element}${note.element}${adviceLink}</div>`
   const selectorArea = `<div class="pricing-story__selector-area"><p class="pricing-story__prompt" id="gearbox-prompt">С нуля · выбери коробку, чтобы увидеть состав курса</p>${switcher.element}<p class="pricing-story__experienced">Уже учился и водил? <strong>${programs.start.practiceHours} ч за ${formatAmount(programs.start.amount)}&nbsp;₽</strong> на любой коробке.</p><div class="pricing-story__offers-reveal">${offers.element}</div></div>`
   const ordered = `${intro.element}${selectorArea}${support}`
   const mobile = pageHeading ? '' : mobilePrices(paymentDetails, note.element)

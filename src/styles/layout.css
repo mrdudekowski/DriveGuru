@@ -36,6 +36,23 @@ html:has(.site-page-content :focus-visible) { scroll-behavior: auto; }
 
 .btn:active, .button-primary:active { transform: scale(.97); }
 .btn:disabled, .button-primary:disabled { background: transparent; border-color: var(--color-divider); color: var(--color-dark-secondary); cursor: default; text-decoration: none; transform: none; }
+
+@media (width <= 64rem) {
+  .site-main :is(.btn, .button-primary, .home-contract-banner__cta, .course-request, .referral-banner__action, .referral-copy) {
+    width: fit-content;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+}
+@media (width < 48rem) {
+  /* Center an action only when there are no other CTA siblings. */
+  .site-main :is(.btn, .button-primary, .home-contract-banner__cta, .course-request, .referral-banner__action, .referral-copy):nth-child(1 of .btn, .button-primary, .home-contract-banner__cta, .course-request, .referral-banner__action, .referral-copy):nth-last-child(1 of .btn, .button-primary, .home-contract-banner__cta, .course-request, .referral-banner__action, .referral-copy) {
+    display: flex;
+    margin-inline: auto;
+    align-self: center;
+    justify-self: center;
+  }
+}
 .skip-link {
   position: absolute;
   top: var(--space-4);

@@ -37,12 +37,15 @@ export const mapNavigation = [
 export const headerCtaLink = { href: '/stoimost/#ceny', label: 'Посмотреть цены' }
 export const costQuizLink = { href: '/stoimost/#ceny', label: 'Посмотреть цены' }
 
-export function isActiveRoute(pathname = '/', href, hash = '') {
+export function isActiveRoute(pathname = '/', href, hash = '', { preferLocation = false } = {}) {
   const [target, fragment] = sitePath(href || '/').split('#', 2)
   const targetPath = target.split('?', 1)[0] || '/'
   const path = (pathname || '/').replace(/\/+$/, '') + '/'
   const samePath = path === targetPath || (targetPath !== '/' && path.startsWith(targetPath))
   if (!samePath) return false
-  if (fragment === 'adresa') return hash === '#adresa' ? 'location' : false
+  if (fragment === 'adresa' || (preferLocation && targetPath === '/' && fragment)) {
+    return hash === `#${fragment}` || hash === `#${encodeURIComponent(fragment)}` ? 'location' : false
+  }
+  if (preferLocation && targetPath === '/kontakty/' && hash === '#adresa') return false
   return 'page'
 }

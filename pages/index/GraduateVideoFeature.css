@@ -9,7 +9,9 @@
 .graduate-videos__tools button { min-height: calc(2.75 * var(--scene-unit)); border: 1px solid var(--color-card-border-on-dark); border-radius: var(--radius-pill); color: var(--color-paper); background: transparent; }
 .graduate-videos__all { min-width: calc(9.5 * var(--scene-unit)); padding: var(--space-2) var(--space-4); font-size: var(--text-small-size); font-weight: 600; }
 .graduate-videos__all span { margin-left: var(--space-2); color: var(--color-yellow); }
-.graduate-videos__arrow { transition: opacity 220ms ease, visibility 0s; display: grid; place-items: center; width: calc(2.75 * var(--scene-unit)); }
+.graduate-videos__arrow { transition: opacity 220ms ease, visibility 0s, color var(--control-transition-duration) var(--transition-easing); display: grid; place-items: center; width: calc(2.75 * var(--scene-unit)); }
+.graduate-videos__tools .graduate-videos__arrow { border: 0; }
+.graduate-videos__arrow:not(:disabled):is(:hover, :active) { color: var(--color-yellow); }
 .graduate-videos__arrow svg, .graduate-player footer svg { width: calc(1.375 * var(--scene-unit)); height: calc(1.375 * var(--scene-unit)); }
 .graduate-videos button:disabled { opacity: .3; cursor: default; }
 .graduate-video-rail { --graduate-gap: var(--space-4); display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * var(--graduate-gap)) / 5); gap: var(--graduate-gap); overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: var(--space-1); margin: calc(-1 * var(--space-1)); }

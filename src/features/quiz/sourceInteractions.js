@@ -56,6 +56,7 @@ export function attachSourceInteractions(root) {
   const pricingStory = root.querySelector('.pricing-story')
   const mobilePrices = root.querySelector('.mobile-prices')
   const pricingOffers = pricingStory?.querySelector('.pricing-story__offers')
+  const mobilePricingQuery = window.matchMedia('(width < 48rem), (pointer: coarse) and (width < 60rem)')
   if (pricingStory && pricingOffers) {
     pricingStory.dataset.selection = 'none'
     pricingStory.querySelector('#btnAKPP')?.setAttribute('aria-pressed', 'false')
@@ -384,7 +385,8 @@ export function attachSourceInteractions(root) {
       })
       if (pricingStory && event.type === 'click') {
         const url = new URL(window.location.href)
-        url.searchParams.set('box', nextSelection)
+        if (mobilePricingQuery.matches) url.searchParams.set('box', nextSelection)
+        else url.searchParams.delete('box')
         url.searchParams.delete('price')
         url.hash = 'ceny'
         window.history.replaceState(window.history.state, '', url)
@@ -444,11 +446,13 @@ export function attachSourceInteractions(root) {
     renderQuestion()
     showGroupInResult()
   }
-  // Keep the visible cards consistent with the URL request context.
+  // Desktop pricing requires a fresh choice on every page load.
   if (root.querySelector('#ceny')) {
     const box = new URLSearchParams(window.location.search).get('box')
     const button = root.querySelector(box === 'manual' ? '#btnMKPP' : '#btnAKPP')
-    if (button && (!pricingStory || box === 'automatic' || box === 'manual')) onClick({ target: button })
+    if (button && (!pricingStory || (mobilePricingQuery.matches && (box === 'automatic' || box === 'manual')))) {
+      onClick({ target: button })
+    }
   }
   root.addEventListener('click', onClick)
   root.addEventListener('input', onInput)

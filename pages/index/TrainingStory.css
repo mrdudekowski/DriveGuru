@@ -61,7 +61,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: clamp(var(--space-6), 5vw, var(--space-16));
+  padding-inline: clamp(var(--space-6), 5vw, var(--space-16));
   pointer-events: none;
 }
 .home-page #etapy .training-story__overlay h3 {
@@ -133,14 +133,14 @@
   height: calc(2.75 * var(--scene-unit));
   place-items: center;
   padding: 0;
-  border: 1px solid rgb(247 246 241 / 55%);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: rgb(10 12 13 / 22%);
+  background: transparent;
   color: var(--color-paper);
   cursor: pointer;
-  transition: color var(--control-transition-duration) var(--transition-easing), background-color var(--control-transition-duration) var(--transition-easing), border-color var(--control-transition-duration) var(--transition-easing);
+  transition: color var(--control-transition-duration) var(--transition-easing);
 }
-.home-page #etapy .training-story__arrow:hover { border-color: var(--color-yellow); background: var(--color-yellow); color: var(--color-graphite); }
+.home-page #etapy .training-story__arrow:is(:hover, :active) { color: var(--color-yellow); }
 .home-page #etapy .training-story__arrow svg { width: calc(1.125 * var(--scene-unit)); height: calc(1.125 * var(--scene-unit)); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .home-page #etapy .training-story__carousel :focus-visible { outline: 2px solid var(--color-yellow); outline-offset: calc(0.1875 * var(--scene-unit)); }
 

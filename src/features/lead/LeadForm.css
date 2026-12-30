@@ -36,7 +36,7 @@
 @media (width < 48rem) {
   .lead-form .lead-form__title { font-size: clamp(calc(1.75 * var(--type-unit)), calc(7 * var(--type-vw)), calc(2 * var(--type-unit))); }
   .lead-form__fields { grid-template-columns: 1fr; }
-  .lead-form .button-primary { width: 100%; }
+  .lead-form .button-primary { width: fit-content; }
 }
 @media (width < 48rem) {
   .mobile-bottom-nav:not([data-keyboard-occluded="true"]) ~ .site-page-content--with-mobile-nav .lead-form {

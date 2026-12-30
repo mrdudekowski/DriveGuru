@@ -58,4 +58,4 @@
 }
 .gift-card h3 { margin-bottom: var(--space-3); }
 .gift-card .btn { margin-top: var(--space-6); }
-@media (max-width: 48rem) { .gift-page .site-container { width: calc(100% - 2 * var(--page-gutter)); } .gift-hero__grid,.gift-delivery__grid,.gift-faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } .gift-hero h1 { font-size: clamp(calc(2.25 * var(--type-unit)), calc(11 * var(--type-vw)), calc(5 * var(--type-unit))); } .gift-card { display: flex; } .gift-card__price { margin-top: var(--space-2); } .gift-card .btn { align-self: stretch; justify-content: center; } .gift-faq { padding-block: var(--space-16); } }
+@media (max-width: 48rem) { .gift-page .site-container { width: calc(100% - 2 * var(--page-gutter)); } .gift-hero__grid,.gift-delivery__grid,.gift-faq { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } .gift-hero h1 { font-size: clamp(calc(2.25 * var(--type-unit)), calc(11 * var(--type-vw)), calc(5 * var(--type-unit))); } .gift-card { display: flex; } .gift-card__price { margin-top: var(--space-2); } .gift-card .btn { align-self: center; justify-content: center; } .gift-faq { padding-block: var(--space-16); } }

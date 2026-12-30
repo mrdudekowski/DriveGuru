@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import SourceSection from '../../src/components/SourceSection'
 import { attachTrainingCarousel } from './trainingCarousel.js'
+import { attachTeamCarousel } from './teamCarousel.js'
 import GraduateVideoFeature from './GraduateVideoFeature'
 import top from '../../src/content/source-sections/top.html?raw'
 import pochemu from '../../src/content/source-sections/pochemu.html?raw'
@@ -101,6 +102,7 @@ function decorateTrainingSection(markup) {
 
 function decorateTeamSection(markup) {
   const profileIds = ['ilya', 'dmitry', 'maxim', 'natalya', 'anastasia', 'anna', 'irina']
+  const profileNames = []
   const founderCard = `<article class="team-founder" aria-labelledby="team-founder-name">
     <figure class="team-founder__photo">
       <img src="${founder.portrait}" alt="${founder.alt}" loading="lazy" decoding="async">
@@ -114,19 +116,23 @@ function decorateTeamSection(markup) {
   let profileIndex = 0
   const decorated = markup
     .replace('class="sec patterned glow"', 'class="sec home-team"')
-    .replace('<div class="team-grid">', `<div class="team-grid home-team__grid">${founderCard}`)
+    .replace('<div class="team-grid">', `<div class="team-grid home-team__grid" id="home-team-profiles">${founderCard}`)
     .replace(/<div class="tcard">[\s\S]*?<\/div>\s*<\/div>/g, card => {
       const name = card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g, '').trim()
       const id = profileIds[profileIndex]
       if (!name || !id) throw new Error('Unexpected team card while decorating #team')
+      profileNames.push(name)
       profileIndex += 1
       return card
-        .replace('<div class="tcard">', `<article class="tcard home-team__person" data-team-card="${id}" tabindex="0">`)
+        .replace('<div class="tcard">', `<article class="tcard home-team__person" data-team-card="${id}"${profileIndex === 1 ? ' data-team-current' : ''} tabindex="0">`)
         .replace(/<h3>([\s\S]*?)<\/h3>(<div class="role">[\s\S]*?<\/div>)/, (_, heading, role) => `<button class="team-bio-toggle" type="button" data-team-toggle data-team-name="${name}" aria-expanded="false" aria-controls="team-bio-${id}" aria-label="Показать описание ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button><div class="team-person__copy"><div class="team-person__heading"><div class="team-person__identity"><h3>${heading}</h3>${role}</div></div>`)
         .replace(/<p>([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>\s*$/, `<div class="team-person__details" inert><p class="team-person__bio" id="team-bio-${id}" aria-hidden="true" inert>$1</p></div></div></div></article>`)
     })
   if (profileIndex !== profileIds.length) throw new Error(`Expected ${profileIds.length} source team profiles, received ${profileIndex}`)
-  return decorated
+  const controls = `<div class="home-team__carousel-controls" role="group" aria-label="Перелистывание команды">
+    ${profileNames.map((name, index) => `<button type="button" data-team-select="${index}" aria-controls="home-team-profiles" aria-label="${name}, ${index + 1} из ${profileIds.length}" aria-pressed="${index === 0}"></button>`).join('')}
+  </div>`
+  return decorated.replace(/(<\/article>\s*<\/div>)(\s*<\/div>\s*<\/section>)/, `$1${controls}$2`)
 }
 function composeHomeHero(markup) {
   const beginnerPrice = Math.min(programs.automatic.amount, programs.manual.amount)
@@ -336,6 +342,10 @@ export default function Page() {
       else setTeamState(card, 'is-open', true)
     }
     teamToggles.forEach(button => button.addEventListener('click', toggleTeamBio))
+    const detachTeamCarousel = attachTeamCarousel(page.querySelector('#team'), (card, expanded) => {
+      if (expanded) setTeamState(card, 'is-open', true)
+      else setTeamCardExpanded(card, false)
+    })
     return () => {
       window.removeEventListener('hashchange', followLegacyHash)
       motionObserver?.disconnect()
@@ -349,6 +359,7 @@ export default function Page() {
       whyHoverQuery?.removeEventListener('change', resetWhyCards)
       whyClickQuery?.removeEventListener('change', resetWhyCards)
       detachTrainingCarousel()
+      detachTeamCarousel()
       teamToggles.forEach(button => button.removeEventListener('click', toggleTeamBio))
       whySizes?.disconnect()
       teamSizes?.disconnect()

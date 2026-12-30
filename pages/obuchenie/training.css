@@ -202,7 +202,7 @@
 .training-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 @media (width < 48rem) {
   .training-summary { grid-template-columns: 1fr; gap: var(--space-4); padding-block: var(--space-8); }
-  .training-actions > a { width: 100%; }
+  .training-actions { justify-content: center; }
 }
 
 .training-invitation {

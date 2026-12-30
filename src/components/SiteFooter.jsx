@@ -50,6 +50,16 @@ export default function SiteFooter({ contacts = [] }) {
       </div>
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Drive Guru</span>
+        <a className="site-footer__credit" href="https://t.me/mrdudekowski" target="_blank" rel="noopener noreferrer">
+          Дизайн и разработка студии{' '}
+          {/* SILA wordmark in Doloto outlines. */}
+          <svg role="img" aria-label="SILA" viewBox="35 -700 825 700" fill="currentColor">
+            <path d="M67-700H226V-445H194L162-509V-636H99V-382H226V-64L194 0H35V-255H67L99-191V-64H162V-318H35V-636Z" />
+            <path d="M334-700H366V-64L334 0H302V-636Z" />
+            <path d="M474-700H503V-64H633L601 0H442V-636Z" />
+            <path fillRule="evenodd" d="M701-700H860V0H796V-319H733V-64L701 0H669V-636ZM796-636H733V-382H796Z" />
+          </svg>
+        </a>
         <button className="site-footer__cookie-settings" type="button" onClick={openCookieSettings}>Настройки cookie</button>
       </div>
     </div>
